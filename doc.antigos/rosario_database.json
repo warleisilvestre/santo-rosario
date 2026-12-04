@@ -1,0 +1,391 @@
+{
+  "misterios": [
+    {
+      "id": 1,
+      "grupo": "Gozosos",
+      "misterio": "1º Gozoso: A Anunciação do Anjo Gabriel a Nossa Senhora",
+      "audio_mp3": "anunciação.mp3",
+      "imagem_existente": "m1.jpg",
+      "sfx": [
+        "O01_sinos_suaves.mp3",
+        "G01_anjo_harpa.mp3",
+        "wind.mp3"
+      ],
+      "bpm": 68,
+      "tonalidade": "Ré Maior",
+      "humor": "Celestial / Sereno / Leve",
+      "instrumentos": "Harpa, Flauta de Madeira, Cordas de Fundo",
+      "estrutura": "Introitus místico -> Flauta de Bloco -> Coda serena",
+      "passagem_biblica": "No sexto mês, o anjo Gabriel foi enviado por Deus a uma cidade da Galileia, chamada Nazaré, a uma virgem prometida em casamento a um homem chamado José... (Lc 1, 26-38)",
+      "prompt_pesado": "Hyper-realistic historical oil painting 9:16 aspect ratio. First-century Nazareth. 14-year-old Jewish virgin Mary in humble un-dyed linen and blue mantle. Angel Gabriel in radiant soft light. Dark lower 35% space."
+    },
+    {
+      "id": 2,
+      "grupo": "Gozosos",
+      "misterio": "2º Gozoso: A Visitação de Maria a sua prima Santa Isabel",
+      "audio_mp3": "visita-isabel.mp3",
+      "imagem_existente": "m2.jpg",
+      "sfx": [
+        "G02_passos_poeira.mp3",
+        "G03_passaros_judeia.mp3",
+        "cricket.mp3"
+      ],
+      "bpm": 72,
+      "tonalidade": "Sol Maior",
+      "humor": "Festivo / Fraterno / Caloroso",
+      "instrumentos": "Alaúde, Pandeiro Suave, Celo, Coro",
+      "estrutura": "Tema acolhedor -> Crescendo jubiloso -> Cadência fina",
+      "passagem_biblica": "Naqueles dias, Maria se levantou e foi apressadamente às montanhas, a uma cidade de Judá... (Lc 1, 39-48)",
+      "prompt_pesado": "Hyper-realistic oil painting 9:16. Judean hill country outdoors. 14-year-old Mary embracing elderly Elizabeth outside stone dwelling. Warm sunlight. Dark lower 35% space."
+    },
+    {
+      "id": 3,
+      "grupo": "Gozosos",
+      "misterio": "3º Gozoso: O Nascimento do Menino Jesus em Belém",
+      "audio_mp3": "nascimento.mp3",
+      "imagem_existente": "m3.jpg",
+      "sfx": [
+        "G04_ovelhas.mp3",
+        "G05_bebe_choro.mp3",
+        "sheep.mp3",
+        "bell1.mp3"
+      ],
+      "bpm": 60,
+      "tonalidade": "Lá Maior",
+      "humor": "Sacro / Terno / Maternidade",
+      "instrumentos": "Harpa, Sinos de Belém, Flauta Doce",
+      "estrutura": "Berceuse acústica -> Desenvolvimento coral -> Fade suave",
+      "passagem_biblica": "Enquanto estavam ali, completaram-se os dias para o parto, e ela deu à luz o seu filho primogênito... (Lc 2, 1-11)",
+      "prompt_pesado": "Hyper-realistic oil painting 9:16. Bethlehem stone cave stable. Young Mary holding newborn Jesus wrapped in swaddling clothes. Young Joseph (22 years old) holding oil lamp. Dark lower 35% space."
+    },
+    {
+      "id": 4,
+      "grupo": "Gozosos",
+      "misterio": "4º Gozoso: A Apresentação do Menino Jesus no Templo",
+      "audio_mp3": "circuncizão-purificação.mp3",
+      "imagem_existente": "m4.jpg",
+      "sfx": [
+        "G06_shofar.mp3",
+        "G07_pombos.mp3",
+        "bell2.mp3"
+      ],
+      "bpm": 65,
+      "tonalidade": "Mi Menor / Sol Maior",
+      "humor": "Solene / Profético",
+      "instrumentos": "Shofar distante, Cordas Graves, Cítara",
+      "estrutura": "Toque ritualístico -> Meditação de cordas",
+      "passagem_biblica": "Quando se completaram os dias para a purificação deles... levaram o Menino a Jerusalém... (Lc 2, 22-35)",
+      "prompt_pesado": "Hyper-realistic oil painting 9:16. Second Temple of Jerusalem interior. Aged Simeon holding baby Jesus with tears of joy. Mary and Joseph holding cage with two doves. Dark lower 35% space."
+    },
+    {
+      "id": 5,
+      "grupo": "Gozosos",
+      "misterio": "5º Gozoso: A Perda e o Encontro do Menino Jesus no Templo",
+      "audio_mp3": "reencontro-notemplo.mp3",
+      "imagem_existente": "m5.jpg",
+      "sfx": [
+        "G08_murmurio_templo.mp3",
+        "G09_sinos_alivio.mp3",
+        "murmur.mp3"
+      ],
+      "bpm": 75,
+      "tonalidade": "Dó Maior",
+      "humor": "Alívio / Sabedoria",
+      "instrumentos": "Flauta, Harpa, Cello",
+      "estrutura": "Tensão inicial de busca -> Resolução festiva em Dó Maior",
+      "passagem_biblica": "Três dias depois, encontraram-no no Templo, sentado no meio dos doutores, escutando-os e fazendo-lhes perguntas... (Lc 2, 41-49)",
+      "prompt_pesado": "Hyper-realistic oil painting 9:16. Temple courtyard in Jerusalem. 12-year-old Jesus with wisdom in his eyes teaching elderly Jewish scholars. Mary and Joseph arriving with immense relief. Dark lower 35% space."
+    },
+    {
+      "id": 6,
+      "grupo": "Luminosos",
+      "misterio": "1º Luminoso: O Batismo de Jesus no Rio Jordão",
+      "audio_mp3": "batismo.mp3",
+      "imagem_existente": "m6.jpg",
+      "sfx": [
+        "L01_agua_jordao.mp3",
+        "L02_trovao_suave.mp3",
+        "water.mp3"
+      ],
+      "bpm": 70,
+      "tonalidade": "Fá Maior",
+      "humor": "Fluido / Purificação",
+      "instrumentos": "Harpa, Sons de Água Cristalina, Coro",
+      "estrutura": "Áudio de água fluindo -> Harmonia de vozes em crescendo",
+      "passagem_biblica": "Assim que Jesus foi batizado, saiu da água. Eis que os céus se abriram e ele viu o Espírito de Deus descendo como pomba... (Mt 3, 13-17)",
+      "prompt_pesado": "Hyper-realistic oil painting 9:16. Jordan river water. 30-year-old Jesus waist-deep in water. John the Baptist pouring water over his head. Light beam from heaven. Dark lower 35% space."
+    },
+    {
+      "id": 7,
+      "grupo": "Luminosos",
+      "misterio": "2º Luminoso: A Auto-revelação de Jesus nas Bodas de Caná",
+      "audio_mp3": "bodas-caná.mp3",
+      "imagem_existente": "m7.jpg",
+      "sfx": [
+        "L03_taculas_vinho.mp3",
+        "L04_festa_galileia.mp3",
+        "murmur.mp3"
+      ],
+      "bpm": 82,
+      "tonalidade": "Ré Maior",
+      "humor": "Celebração / Milagre",
+      "instrumentos": "Percussão Oriental, Alaúde, Flauta Dupla",
+      "estrutura": "Ritmo de dança galileia -> Apogeu do milagre",
+      "passagem_biblica": "Jesus disse aos serventes: 'Enchei as talhas de água.' E eles as encheram até em cima. Depois disse: 'Tirai agora e levai ao mestre-sala.' (Jo 2, 1-11)",
+      "prompt_pesado": "Hyper-realistic oil painting 9:16. Wedding feast in Cana. Servants pouring water from clay jars, transforming into deep crimson wine. Mary watching Jesus with quiet faith. Dark lower 35% space."
+    },
+    {
+      "id": 8,
+      "grupo": "Luminosos",
+      "misterio": "3º Luminoso: O Anúncio do Reino de Deus e o Chamado à Conversão",
+      "audio_mp3": "anuncio-reino.mp3",
+      "imagem_existente": "m8.jpg",
+      "sfx": [
+        "L05_vento_monte.mp3",
+        "L06_multidao.mp3",
+        "wind.mp3"
+      ],
+      "bpm": 78,
+      "tonalidade": "Si Menor",
+      "humor": "Autoridade / Conversão",
+      "instrumentos": "Trompa Sacra, Cordas, Bateria Rústica",
+      "estrutura": "Chamado solene -> Sustentação harmônica",
+      "passagem_biblica": "O tempo se cumpriu e o Reino de Deus está próximo. Convertei-vos e crede no Evangelho! (Mc 1, 14-15)",
+      "prompt_pesado": "Hyper-realistic oil painting 9:16. Galilean hillside. Jesus standing among crowd of fishermen, women, and children, preaching with compassionate authority. Dark lower 35% space."
+    },
+    {
+      "id": 9,
+      "grupo": "Luminosos",
+      "misterio": "4º Luminoso: A Transfiguração de Jesus no Monte Tabor",
+      "audio_mp3": "transfiguração.mp3",
+      "imagem_existente": "m9.jpg",
+      "sfx": [
+        "L07_vento_tabor.mp3",
+        "L08_voz_pai.mp3",
+        "wind.mp3",
+        "thunder1.mp3"
+      ],
+      "bpm": 85,
+      "tonalidade": "Mi Maior",
+      "humor": "Radiante / Êstase Glória",
+      "instrumentos": "Sintetizador Etéreo, Sinos Cristalinos, Coro",
+      "estrutura": "Acorde suspenso -> Explosão de luz sonora",
+      "passagem_biblica": "E ele foi transfigurado diante deles: seu rosto brilhou como o sol e suas vestes tornaram-se brancas como a luz... (Mt 17, 1-9)",
+      "prompt_pesado": "Hyper-realistic oil painting 9:16. Mount Tabor summit. Jesus radiating divine blinding white light. Moses and Elijah appearing beside him in glory. Peter, James, and John shielding eyes. Dark lower 35% space."
+    },
+    {
+      "id": 10,
+      "grupo": "Luminosos",
+      "misterio": "5º Luminoso: A Instituição da Santíssima Eucaristia",
+      "audio_mp3": "eucaristia.mp3",
+      "imagem_existente": "m10.jpg",
+      "sfx": [
+        "L09_calice.mp3",
+        "L10_oracao_ceia.mp3",
+        "bell1.mp3"
+      ],
+      "bpm": 58,
+      "tonalidade": "Lá Menor",
+      "humor": "Sacramental / Amor Supremo",
+      "instrumentos": "Celo Solo, Órgão Suave, Coral Greco",
+      "estrutura": "Melodia de Pange Lingua -> Meditação silenciosa",
+      "passagem_biblica": "Tomai e comei, isto é o meu corpo. Tomai e bebei, isto é o meu sangue da nova e eterna aliança... (Mt 26, 26-29)",
+      "prompt_pesado": "Hyper-realistic oil painting 9:16. Upper Room in Jerusalem. Jesus breaking unleavened bread over clay chalice. Apostles gathered around low wooden table in solemn communion. Dark lower 35% space."
+    },
+    {
+      "id": 11,
+      "grupo": "Dolorosos",
+      "misterio": "1º Doloroso: A Agonia de Jesus no Horto das Oliveiras",
+      "audio_mp3": "agonia.mp3",
+      "imagem_existente": "m11.jpg",
+      "sfx": [
+        "D01_vento_getsemani.mp3",
+        "D02_suor_sangue.mp3",
+        "heart.mp3",
+        "wind.mp3"
+      ],
+      "bpm": 48,
+      "tonalidade": "Ré Menor",
+      "humor": "Sombrio / Agonia / Hematidrose",
+      "instrumentos": "Celo Grave, Batimento Cardíaco (heart.mp3), Vento Sombrio",
+      "estrutura": "Ostinato soturno -> Clímax no suor de sangue",
+      "passagem_biblica": "Em meio à agonia, ele rezava mais intensamente. Seu suor tornou-se como gotas de sangue que caíam no chão (hematidrose)... (Lc 22, 39-45)",
+      "prompt_pesado": "RAW VISCERAL hyper-realistic oil painting 9:16. Gethsemane olive grove at night. Jesus prostrate on cold rock, face strained in crushing agony. Crimson drops of blood dripping from pores on his forehead (hematidrose). Dark lower 35% space."
+    },
+    {
+      "id": 12,
+      "grupo": "Dolorosos",
+      "misterio": "2º Doloroso: A Flagelação de Jesus na Coluna",
+      "audio_mp3": "açoitamento.mp3",
+      "imagem_existente": "m12.jpg",
+      "sfx": [
+        "D03_chicote_romano.mp3",
+        "D04_gemido_cristo.mp3",
+        "nail.mp3"
+      ],
+      "bpm": 52,
+      "tonalidade": "Dó Menor",
+      "humor": "Agressivo / Tensas / Martírio",
+      "instrumentos": "Percussão Metálica, Impacto de Chicote, Cordas Dissonantes",
+      "estrutura": "Ritmo de martírio inexorável -> Respiração pesada",
+      "passagem_biblica": "Pilatos mandar flagelar Jesus... O corpo santo de Cristo foi atado à coluna de pedra e espancado com o flagrum romano de tiras de couro e pontas de chumbo... (Mc 15, 15)",
+      "prompt_pesado": "RAW BRUTAL hyper-realistic oil painting 9:16. Roman Praetorium stone pillar. Jesus bound with heavy iron chains, back lacerated with open bleeding wounds from Roman flagrum. Crimson blood splatter on stone floor. Dark lower 35% space."
+    },
+    {
+      "id": 13,
+      "grupo": "Dolorosos",
+      "misterio": "3º Doloroso: A Coroação de Espinhos",
+      "audio_mp3": "coroação-espinhos.mp3",
+      "imagem_existente": "m13.jpg",
+      "sfx": [
+        "D05_risos_zombarias.mp3",
+        "D06_varada.mp3",
+        "murmur.mp3"
+      ],
+      "bpm": 50,
+      "tonalidade": "Fá Menor",
+      "humor": "Escárnio / Dor Aguda",
+      "instrumentos": "Risos Distantes, Cordas Dissonantes, Trompete Romano",
+      "estrutura": "Clima de zombaria romana -> Clímax de dor na cabeça",
+      "passagem_biblica": "Os soldados teceram uma coroa de espinhos trançados da vegetação desértica e a cravaram na cabeça de Jesus... (Mt 27, 28-30)",
+      "prompt_pesado": "RAW BRUTAL hyper-realistic oil painting 9:16. Jesus seated on rough wooden bench wearing purple rag. Crown of sharp desert thorns crushed deep into scalp, blood trickling down swollen bruised face and eyes. Dark lower 35% space."
+    },
+    {
+      "id": 14,
+      "grupo": "Dolorosos",
+      "misterio": "4º Doloroso: Jesus Carrega a Cruz a Caminho do Calvário",
+      "audio_mp3": "carregando-cruz.mp3",
+      "imagem_existente": "m14.jpg",
+      "sfx": [
+        "D07_passos_poeira_cruz.mp3",
+        "D08_queda_cruz.mp3",
+        "rooster.mp3"
+      ],
+      "bpm": 54,
+      "tonalidade": "Sol Menor",
+      "humor": "Exhaustivo / Pesado / Lamento",
+      "instrumentos": "Passos na Poeira, Marcha, Celo Lento, Coro",
+      "estrutura": "Cadência de caminhada pesada -> Queda -> Reerguimento",
+      "passagem_biblica": "Jesus, carregando a sua própria cruz, saiu para o lugar chamado Caveira, em hebraico Gólgota... (Jo 19, 17)",
+      "prompt_pesado": "RAW VISCERAL hyper-realistic oil painting 9:16. Via Dolorosa dust path. Jesus collapsed under heavy rough wooden cross beam, knees bleeding, dirt and blood mixed on his skin. Simon of Cyrene stepping in. Dark lower 35% space."
+    },
+    {
+      "id": 15,
+      "grupo": "Dolorosos",
+      "misterio": "5º Doloroso: A Crucificação e Morte de Jesus na Cruz",
+      "audio_mp3": "morte.mp3",
+      "imagem_existente": "m15.jpg",
+      "sfx": [
+        "D09_martelo_prego.mp3",
+        "D10_trovao_terremoto.mp3",
+        "thunder1.mp3",
+        "thunder2.mp3",
+        "nail.mp3"
+      ],
+      "bpm": 42,
+      "tonalidade": "Si Menor",
+      "humor": "Trágico / Esmagador / Trevas",
+      "instrumentos": "Trovoada (thunder.mp3), Golpes de Martelo (nail.mp3), Celo",
+      "estrutura": "Batida de pregos -> Sete Palavras -> Terremoto -> Silêncio",
+      "passagem_biblica": "E Jesus, dando um grande brado, disse: 'Pai, em tuas mãos entrego o meu espírito!' Havendo dito isso, expirou. A terra tremeu e o sol se obscureceu... (Lc 23, 33-47)",
+      "prompt_pesado": "RAW TRAGIC hyper-realistic oil painting 9:16. Golgotha under dark storm sky. Jesus dead on central wooden cross, iron nails piercing wrists and feet, blood streaming down cross beam. Mary and John at foot of cross weeping. Dark lower 35% space."
+    },
+    {
+      "id": 16,
+      "grupo": "Gloriosos",
+      "misterio": "1º Glorioso: A Ressurreição de Jesus Cristo",
+      "audio_mp3": "ressurreição.mp3",
+      "imagem_existente": "m16.jpg",
+      "sfx": [
+        "V01_pedra_tumulo.mp3",
+        "V02_trombeta_vitoria.mp3",
+        "bell1.mp3",
+        "bell2.mp3"
+      ],
+      "bpm": 90,
+      "tonalidade": "Dó Maior",
+      "humor": "Triunfante / Luz Gloriosa",
+      "instrumentos": "Trompetes Celestiais, Sinos de Páscoa, Grande Órgão",
+      "estrutura": "Explosão de luz de Ré/Dó Maior -> Tema triunfal",
+      "passagem_biblica": "O anjo disse às mulheres: 'Não tenhais medo! Sei que procurais Jesus, o Crucificado. Ele não está aqui, porque ressuscitou, como tinha dito.' (Mt 28, 1-7)",
+      "prompt_pesado": "Hyper-realistic oil painting 9:16. Empty stone tomb at dawn. Risen Christ standing in glorious light, wounds on hands and side glowing with divine victory, burial linens folded. Dark lower 35% space."
+    },
+    {
+      "id": 17,
+      "grupo": "Gloriosos",
+      "misterio": "2º Glorioso: A Ascensão de Jesus ao Céu",
+      "audio_mp3": "jesus-elevadoaocéu.mp3",
+      "imagem_existente": "m17.jpg",
+      "sfx": [
+        "V03_nuvem_gloria.mp3",
+        "V04_anjo_ascensao.mp3",
+        "wind.mp3"
+      ],
+      "bpm": 76,
+      "tonalidade": "Sol Maior",
+      "humor": "Ascendente / Majestoso",
+      "instrumentos": "Harpas, Coro Ângelico, Cordas Ascendentes",
+      "estrutura": "Movimento melódico ascendente -> Glória eterna",
+      "passagem_biblica": "Enquanto os abençoava, foi-se afastando deles e sendo elevado ao céu. Eles o adoraram e voltaram para Jerusalém com grande alegria... (Lc 24, 50-53)",
+      "prompt_pesado": "Hyper-realistic oil painting 9:16. Mount of Olives. Glorified Christ ascending into bright heavenly cloud, hands raised in blessing. Eleven Apostles and Mary gazing up in awe. Dark lower 35% space."
+    },
+    {
+      "id": 18,
+      "grupo": "Gloriosos",
+      "misterio": "3º Glorioso: A Vinda do Espírito Santo em Pentecostes",
+      "audio_mp3": "pentecostes.mp3",
+      "imagem_existente": "m18.jpg",
+      "sfx": [
+        "V05_vento_impetuoso.mp3",
+        "V06_linguas_fogo.mp3",
+        "wind.mp3",
+        "fire.mp3"
+      ],
+      "bpm": 88,
+      "tonalidade": "Lá Maior",
+      "humor": "Fervoroso / Fogo Divino",
+      "instrumentos": "Vento Forte (wind.mp3), Labaredas (fire.mp3), Coro Jubiloso",
+      "estrutura": "Vento impetuoso -> Estabilidade e fogo divino",
+      "passagem_biblica": "De repente, veio do céu um ruído como de um vento impetuoso. Apareceram línguas como de fogo, que pousaram sobre cada um deles... (At 2, 1-4)",
+      "prompt_pesado": "Hyper-realistic oil painting 9:16. Upper Room. Virgin Mary in center surrounded by Apostles. Tongues of holy fire resting above their heads, faces filled with Holy Spirit courage. Dark lower 35% space."
+    },
+    {
+      "id": 19,
+      "grupo": "Gloriosos",
+      "misterio": "4º Glorioso: A Assunção de Nossa Senhora ao Céu",
+      "audio_mp3": "açunssão-maria.mp3",
+      "imagem_existente": "m19.jpg",
+      "sfx": [
+        "V07_anjos_assuncao.mp3",
+        "V08_perfume_rosas.mp3",
+        "bell1.mp3"
+      ],
+      "bpm": 70,
+      "tonalidade": "Fá Maior",
+      "humor": "Sublime / Triunfo Doce",
+      "instrumentos": "Flauta Traversa, Harpas, Coro Doce de Anjos",
+      "estrutura": "Elevação suave -> Acolhimento nos céus",
+      "passagem_biblica": "Apareceu no céu um grande sinal: uma mulher vestida do sol, com a lua debaixo dos pés e uma coroa de doze estrelas na cabeça... (Ap 12, 1)",
+      "prompt_pesado": "Hyper-realistic oil painting 9:16. Elderly Virgin Mary elevated into golden heavenly light surrounded by choirs of angels bearing white roses. Dark lower 35% space."
+    },
+    {
+      "id": 20,
+      "grupo": "Gloriosos",
+      "misterio": "5º Glorioso: A Coroação de Maria como Rainha do Céu e da Terra",
+      "audio_mp3": "coroação.mp3",
+      "imagem_existente": "m20.jpg",
+      "sfx": [
+        "V09_coroa_ouro.mp3",
+        "V10_aleluia_final.mp3",
+        "bell2.mp3"
+      ],
+      "bpm": 84,
+      "tonalidade": "Ré Maior",
+      "humor": "Realeza Eterna / Rainha",
+      "instrumentos": "Fanfarra de Trompetes, Sinos Festivos, Orquestra",
+      "estrutura": "Entrada triunfal -> Coroação -> Aleluia final",
+      "passagem_biblica": "Tu és a glória de Jerusalém, tu és a alegria de Israel, tu és a honra do nosso povo!... (Jdt 15, 9; Ap 12, 1)",
+      "prompt_pesado": "Hyper-realistic oil painting 9:16. Heavenly throne room. Holy Trinity placing crown of 12 stars on Virgin Mary's head. Choirs of saints in eternal jubilation. Dark lower 35% space."
+    }
+  ]
+}
