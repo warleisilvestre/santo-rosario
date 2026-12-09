@@ -1,0 +1,113 @@
+================================================================================
+SANTO ROSÁRIO — ORAÇÃO CONTEMPLATIVA
+================================================================================
+Criado por: Warlei Silvestre da Costa
+
+1. PROPÓSITO DO APLICATIVO
+--------------------------------------------------------------------------------
+Este aplicativo foi criado para ser uma ferramenta de apoio à contemplação
+profunda dos 20 Mistérios do Santo Rosário. Cada mistério possui sua própria
+atmosfera visual, musical e sonora, com o objetivo de transmitir a mensagem do
+Evangelho através dos sentidos e tocar a alma a cada "Ave-Maria".
+
+Observações importantes sobre o acervo atual:
+- As imagens contemplativas foram geradas por Inteligência Artificial buscando o
+  máximo de fidelidade histórica, cultural e coerência com os textos bíblicos
+  da Judeia e Galileia do século I (sem anacronismos ou exageros).
+- As músicas de fundo atuais não são composições originais definitivas e podem
+  ser substituídas a qualquer momento trocando os arquivos da pasta
+  assets/music/ (m0.mp3 a m19.mp3).
+- Os efeitos sonoros (assets/sfx/) foram selecionados para complementar a cena
+  de forma discreta, sem assustar ou quebrar a concentração durante a oração.
+
+2. FONTES E DOCUMENTOS UTILIZADOS NA CONSTRUÇÃO
+--------------------------------------------------------------------------------
+Todo o conteúdo textual, sonoro e visual foi consolidado a partir dos arquivos
+reunidos no projeto original:
+- "Os 20 Mistérios do Santo Rosário — Narrativa Bíblica.docx": base completa
+  das meditações profundas (narrativa bíblica detalhada) e pedidos finais.
+- "arquivo2.pdf": meditações rápidas (resumo orante de 3 a 4 frases) e pedidos
+  de oração revisados.
+- "Guia_Definitivo_Rosario_App.pdf": especificação de engenharia de som, paleta
+  de cores, arquitetura de telas e pedidos reescritos.
+- "prompts_misterios_rosario.pdf" e "prompts_audio_misterios_rosario.pdf":
+  diretrizes visuais (proporção 9:16, área inferior calma para texto) e regras
+  de áudio (loop contínuo sem cortes, -20 LUFS, fades e espaçamento de SFX).
+- "rosario_database.json", "misterios.csv" e "efeitos_sonoros.csv": metadados
+  dos 20 mistérios e mapeamento dos 17 efeitos sonoros.
+- "app_v2.html": protótipo base de interface, partículas e estrutura de navegação.
+
+3. ARQUITETURA E ESTRATÉGIAS TÉCNICAS (POO)
+--------------------------------------------------------------------------------
+O aplicativo foi construído em HTML5, CSS3 e JavaScript moderno utilizando
+Programação Orientada a Objetos (POO), onde todas as 24 telas são instâncias da
+classe base `Tela`:
+
+- `Tela` (classe base): gerencia criação do elemento DOM, imagem de fundo,
+  paleta de cores, posicionamento em carrossel horizontal e ciclo de entrada.
+- `TelaMisterio` (herda de `Tela`): representa cada um dos 20 mistérios.
+  * Alternância instantânea entre "Meditação Rápida" e "Meditação Profunda"
+    (preservando o progresso da oração).
+  * Pool unificado e sem duplicatas de pedidos de oração por mistério, sorteando
+    aleatoriamente 1 ou 2 pedidos abaixo da meditação a cada abertura.
+  * Contador discreto de 10 Ave-Marias com persistência em `localStorage`.
+- `TelaOracao` (herda de `Tela`): representa as telas de oração fora dos
+  mistérios ("dia", "ora", "med" [Salve-Rainha] e "fim"):
+  * Tela Inicial ("dia"): orações da manhã e preparação para a Palavra, seguida
+    do texto completo da Liturgia do Dia (1ª Leitura, Salmo, 2ª Leitura e
+    Evangelho) carregado via API em português (com cache diário offline).
+  * Ordem automática: inicia sempre pelo mistério do dia da semana (Dom/Qua:
+    Gloriosos; Seg/Sáb: Gozosos; Ter/Sex: Dolorosos; Qui: Luminosos) e segue na
+    sequência Gozoso -> Luminoso -> Doloroso -> Glorioso.
+  * Tela Salve-Rainha ("med", entre grupos): Glória ao Pai, Ó meu Jesus,
+    intercessão aleatória de um Santo ou Aparição Mariana ("rogai por nós"),
+    Infinitas graças vos damos, Salve-Rainha e botão [AMÉM!].
+  * Tela Final ("fim", após o último [AMÉM!]): todas as orações finais de
+    agradecimento, entrega, proteção (São Miguel Arcanjo) e oração da noite.
+- `GerenciadorAudio`: reproduz as 20 músicas reais (`assets/music/m0.mp3` a
+  `m19.mp3`) tratadas com crossfade de 4 s entre fim e início e normalização
+  em -20 LUFS (MP3 estéreo, 44,1 kHz, 192 kbps). Dispara loops leves de
+  ambiência e os 17 SFX de forma espaçada (35–75 s; 20–50 s nos Dolorosos),
+  sem repetir o mesmo efeito em sequência. O som de ovelhas (`sheep.mp3`) toca
+  exclusivamente no 3º Mistério Gozoso (Nascimento em Belém).
+- `LocutorVoz`: leitura por síntese de voz (Web Speech API) e reconhecimento de
+  voz pelo microfone (`pt-BR`):
+  * Ao reconhecer a 1ª parte da Ave-Maria: se o locutor estiver ligado, o app
+    reza a 2ª parte e soma +1 conta; se estiver desligado, aguarda o usuário
+    rezar a 2ª parte e então soma +1 conta.
+  * Ao completar 10 Ave-Marias, avança automaticamente para a próxima tela.
+  * Na tela de Salve-Rainha ("med"), ao reconhecer "Ó meu Jesus...", aguarda
+    ~2 segundos e avança automaticamente (ou avança manualmente pelo botão).
+- `ParticulasCanvas`: renderiza partículas sutis em `<canvas>` conforme o grupo
+  (pétalas nos Gozosos, luzes e folhas nos Luminosos, gotas nos Dolorosos,
+  nuvens e brilho nos Gloriosos).
+
+4. ESTRUTURA DE PASTAS DO PROJETO
+--------------------------------------------------------------------------------
+- index.html               -> Aplicativo completo em POO (com imagens embutidas)
+- LEIA-ME.txt              -> Esta documentação técnica e conceitual
+- rosario_database_v2.json -> Banco estruturado dos 20 mistérios e pedidos
+- manifest.json / sw.js    -> Configuração PWA para instalação sem navegador
+- package.json / capacitor.config.json -> Base pronta para gerar APK Android
+- assets/img/              -> 24 imagens selecionadas (dia, ora, med, fim, m0..m19)
+- assets/music/            -> 20 trilhas MP3 em loop contínuo (m0.mp3..m19.mp3)
+- assets/sfx/              -> 17 efeitos sonoros MP3
+
+5. COMO SUBSTITUIR MÚSICAS OU IMAGENS NO FUTURO
+--------------------------------------------------------------------------------
+- Músicas: substitua o arquivo correspondente em `assets/music/mX.mp3` (onde
+  m0 = 1º Gozoso até m19 = 5º Glorioso), mantendo o mesmo nome.
+- Imagens: substitua em `assets/img/` (ou atualize `IMG_DATA` no `index.html`).
+================================================================================
+
+6. PERSONALIZAÇÃO LOCAL (INDEXEDDB) E IMAGENS RESERVAS
+--------------------------------------------------------------------------------
+- Personalização individual: pelo menu (⋯ > "Personalizar esta tela"), cada
+  usuário pode escolher imagens da galeria ou arquivos de áudio do próprio
+  aparelho. Tudo fica salvo apenas no IndexedDB daquele celular, sem alterar o
+  app de outras pessoas.
+- Cache offline no PWA: o `sw.js` e o botão "Salvar áudios offline" permitem
+  baixar as 20 músicas e 17 efeitos no cache do aparelho para uso sem internet.
+- Pasta `imagens_reservas/`: contém todas as variações alternativas geradas
+  anteriormente, já renomeadas no padrão do app (`dia_alt1.jpg`, `fim_alt1.jpg`,
+  `med_alt1.jpg`, `m0_alt1.jpg` ... `m19_alt4.jpg`) para troca rápida.

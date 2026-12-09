@@ -1,0 +1,9 @@
+{
+  "name": "Santo Rosário — Oração Contemplativa",
+  "short_name": "Santo Rosário",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070605",
+  "theme_color": "#0a0806",
+  "orientation": "portrait"
+}
