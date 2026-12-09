@@ -1,8 +1,0 @@
-{
-  "appId": "br.com.santorosario.contemplativo",
-  "appName": "Santo Rosário",
-  "webDir": "www",
-  "server": {
-    "androidScheme": "https"
-  }
-}
