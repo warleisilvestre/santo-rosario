@@ -888,11 +888,6 @@ class LocutorVoz {
         this._micHist = (this._micHist || []).filter(x => agora - x.ts < 14000);
         this._micHist.push({ t, ts: agora });
         const janela = this._micHist.map(x => x.t).join(' ');
-        if (!this._ultimoStatusTs || agora - this._ultimoStatusTs > 500) {
-          this._ultimoStatusTs = agora;
-          const resumo = t.length > 26 ? '…' + t.slice(-26) : t;
-          this._setStatusMic(`🎙 Ouvi: "${resumo}"`);
-        }
         const tela = this.app.telas[this.app.cur];
         if (!tela) return;
 
@@ -902,12 +897,11 @@ class LocutorVoz {
         // Na tela de Mistério: exige "na hora da nossa morte" (na janela recente de 14s) + "amém" + 3s
         const temMorte = /(?:hora da nossa morte|nossa morte|da nossa morte|hora da morte|hora de nossa morte|agora e na hora)/.test(janela);
         const temAmem = /\b(?:amem|amen|alem|a mem|a mim)\b/.test(t);
-        if (temMorte && temAmem && idx !== this._ultimoIdxContado && !this._amemTimer && (agora - this._ultimoEvento > 2500)) {
+        if (temMorte && temAmem && idx !== this._ultimoIdxContado && !this._amemTimer && (agora - this._ultimoEvento > 1000)) {
           this._ultimoIdxContado = idx;
           this._micHist = [];
-          this._setStatusMic('🎙 Mic: "Amém" ouvido (+3s)...');
           const cntTxt = document.querySelector('#cntTxt');
-          if (cntTxt) cntTxt.textContent = `${Math.min(10, (this.app.estado.counts[tela.chaveContagem()] || 0))}/10 · Amém (+3s)...`;
+          if (cntTxt) cntTxt.textContent = `${Math.min(10, (this.app.estado.counts[tela.chaveContagem()] || 0))}/10 · Amém...`;
           this._amemTimer = setTimeout(() => {
             this._amemTimer = null;
             this._ultimoEvento = Date.now();
@@ -915,7 +909,7 @@ class LocutorVoz {
               this._setStatusMic('🎙 Microfone: ouvindo');
               this.app.avancarAveMaria(false);
             }
-          }, 3000);
+          }, 800);
         }
       };
       rec.onerror = ev => {
