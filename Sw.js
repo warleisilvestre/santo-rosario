@@ -1,5 +1,5 @@
-const CACHE = 'rosario-v3';
-const CORE = ['./', './index.html', './manifest.json', './rosario_database_v2.json'];
+const CACHE = 'rosario-v4';
+const CORE = ['./', './index.html', './rosario_textos.js', './manifest.json', './rosario_database_v2.json'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)));
