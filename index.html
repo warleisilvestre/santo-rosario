@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0806">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Santo Rosário — Oração Contemplativa</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='8' r='3' fill='%23c8a25a'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23c8a25a'/%3E%3Ccircle cx='16' cy='24' r='3' fill='%23c8a25a'/%3E%3Cpath d='M16 2v6M16 16v8M13 5h6' stroke='%23c8a25a' stroke-width='1.6'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#070605;color:#f3ead9;font-family:Georgia,'Times New Roman',serif;-webkit-tap-highlight-color:transparent;touch-action:pan-y;user-select:none}
+:root{--fs:17px;--c:#c8a25a;--c2:#f0d9a8}
+#app{position:fixed;inset:0}
+.pg{position:absolute;inset:0;overflow:hidden;background:#070605;transition:transform .55s cubic-bezier(.32,.72,.22,1);visibility:hidden;pointer-events:none}
+.pg.visivel{visibility:visible;pointer-events:auto;will-change:transform}
+.pg:not(.visivel) .bg,.pg:not(.visivel) .bg2{animation:none}
+.nt .pg{transition:none}
+.bg,.bg2{position:absolute;inset:0;background-size:cover;background-position:center 22%;animation:kb 38s ease-in-out infinite alternate;transition:opacity 2.2s ease-in-out}
+.bg2{opacity:0;pointer-events:none}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.03) translate(-.4%,-.4%)}}
+.grade{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;opacity:.14}
+.glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 45%,transparent 55%,var(--c) 140%);opacity:.16}
+.sh{position:absolute;inset:0;background:linear-gradient(transparent 48%,rgba(5,4,3,.52) 74%,rgba(5,4,3,.86) 100%)}
+.sh.top{background:linear-gradient(rgba(5,4,3,.26) 0%,rgba(5,4,3,.12) 42%,rgba(5,4,3,.72) 92%)}
+.tx{position:absolute;left:0;right:0;bottom:0;max-height:48%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;touch-action:pan-y;padding:18px 20px calc(78px + env(safe-area-inset-bottom));font-size:var(--fs);line-height:1.62;text-shadow:0 1px 8px rgba(0,0,0,.95);scrollbar-width:thin}
+.tx::-webkit-scrollbar{width:4px}.tx::-webkit-scrollbar-thumb{background:rgba(240,217,168,.25);border-radius:4px}
+.hide .tx{opacity:0;pointer-events:none}
+.tx h2{font-size:1.28em;font-weight:normal;letter-spacing:.05em;margin-bottom:.35em;color:var(--c2)}
+.tx h3{font-size:.95em;font-weight:normal;color:var(--c2);letter-spacing:.14em;text-transform:uppercase;opacity:.92;margin:1.25em 0 .35em}
+.tx p{margin-bottom:.78em}
+.tx small{font-size:.64em;letter-spacing:.2em;opacity:.7;text-transform:uppercase}
+.tx .s{font-size:.9em;opacity:.84;font-style:italic;margin-bottom:.9em}
+.tx .q{font-style:italic;opacity:.96;padding:.35em 0 .35em .95em;border-left:2px solid var(--c2)}
+.tx .ped{padding:.55em .8em;border:1px solid color-mix(in srgb,var(--c2) 34%,transparent);border-radius:12px;background:rgba(0,0,0,.38);margin-bottom:.7em}
+.tx .ped small{display:block;margin-bottom:.25em;opacity:.72}
+/* Telas iniciais, intermediárias e finais (.full): fundo nítido e luminoso */
+.full .grade{opacity:.16}
+.full .sh{background:linear-gradient(rgba(6,5,4,.18) 0%,rgba(6,5,4,.42) 45%,rgba(6,5,4,.74) 100%)}
+.full .tx{top:0;bottom:0;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-top:calc(56px + env(safe-area-inset-top));padding-bottom:calc(88px + env(safe-area-inset-bottom));background:transparent}
+.full .tx h2{font-size:1.5em;margin-bottom:.6em}
+.am{display:block;margin:1.3em auto .6em;padding:.78em 2.5em;border:1px solid var(--c2);border-radius:30px;background:rgba(0,0,0,.52);color:var(--c2);font:inherit;letter-spacing:.18em;cursor:pointer}
+.mtog{display:inline-flex;gap:4px;background:rgba(0,0,0,.35);border:1px solid rgba(240,217,168,.24);border-radius:999px;padding:3px;margin:6px 0 12px}
+.mtog button{border:0;background:transparent;color:rgba(255,255,255,.76);font:inherit;font-size:12px;padding:5px 12px;border-radius:999px;cursor:pointer;transition:.2s}
+.mtog button.on{background:var(--c2);color:#14100c;font-weight:600}
+.med-prof p{margin-bottom:10px;line-height:1.65}
+.lit-sec{margin:12px 0;padding:12px 14px;border-radius:12px;background:rgba(0,0,0,.34);border:1px solid rgba(240,217,168,.2)}
+.lit-sec h4{font-size:.82em;letter-spacing:.14em;text-transform:uppercase;color:var(--c2);margin-bottom:6px}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:3}
+#mb{position:fixed;top:calc(8px + env(safe-area-inset-top));right:10px;z-index:9;width:42px;height:42px;border:0;background:rgba(0,0,0,.42);color:#f0d9a8;font-size:22px;border-radius:50%;opacity:.55;cursor:pointer}
+#mb:hover{opacity:.9}
+#pn{position:fixed;top:calc(58px + env(safe-area-inset-top));right:10px;z-index:9;display:none;flex-direction:column;gap:6px;padding:10px;border-radius:14px;background:rgba(8,7,5,.94);border:1px solid rgba(240,217,168,.22);font-size:14px;min-width:215px}
+#pn.on{display:flex}
+#pn button{padding:9px 14px;border:1px solid rgba(255,255,255,.14);border-radius:9px;background:none;color:#f3ead9;font:inherit;text-align:left;cursor:pointer}
+#pn .r{display:flex;gap:6px}#pn .r button{flex:1;text-align:center}
+/* Barra de volume retrátil simples (apenas controle deslizante) */
+.vol-pop{display:none;align-items:center;gap:8px;padding:8px 10px;border:1px solid rgba(240,217,168,.28);border-radius:10px;background:rgba(24,20,15,.98);animation:fadeIn .16s ease-out}
+.vol-pop.on{display:flex}
+.vol-pop input[type=range]{flex:1;accent-color:var(--c2);height:6px;cursor:pointer;min-width:130px}
+.vol-pop .vpct{font-size:12px;color:var(--c2);min-width:34px;text-align:right}
+/* Gradientes das telas de Glória ao Pai (sem imagem padrão, cor conforme o mistério rezado) */
+.pg.gloria-g0{background:linear-gradient(155deg,#4b2032 0%,#9b4f6e 48%,#e4a3bc 100%)}
+.pg.gloria-g1{background:linear-gradient(155deg,#2b3814 0%,#86992c 48%,#e0c354 100%)}
+.pg.gloria-g2{background:linear-gradient(155deg,#1d0816 0%,#52122e 48%,#632263 100%)}
+.pg.gloria-g3{background:linear-gradient(155deg,#274766 0%,#83b2dc 52%,#f4efe0 100%)}
+.pg.gloria-screen .sh{background:linear-gradient(rgba(6,5,4,.30) 0%,rgba(6,5,4,.44) 55%,rgba(6,5,4,.70) 100%)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+#cnt{position:fixed;left:50%;bottom:calc(6px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:7px;opacity:.42;font-size:11px;letter-spacing:.08em;color:#f0d9a8;pointer-events:none}
+#cnt .beads{display:flex;gap:3px}
+#cnt .bd{width:6px;height:6px;border-radius:50%;background:#f0d9a8}
+#cnt .bd.on{background:#fff2c8;box-shadow:0 0 5px #f0d9a8}
+#gName{position:fixed;top:calc(10px + env(safe-area-inset-top));left:12px;z-index:8;font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.62;color:var(--c2);text-shadow:0 1px 4px #000}
+.nav-btn{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));z-index:8;width:42px;height:42px;border:1px solid rgba(240,217,168,.28);border-radius:50%;background:rgba(8,7,5,.72);color:var(--c2);font-size:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.72;transition:opacity .2s,background .2s}
+.nav-btn:hover,.nav-btn:active{opacity:1;background:rgba(8,7,5,.85)}
+.nav-btn.off{opacity:0;pointer-events:none}
+#navPrev{left:12px}#navNext{left:62px}
+#persModal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.76);backdrop-filter:blur(6px);padding:18px}
+#persModal.on{display:flex}
+#persBox{width:100%;max-width:360px;background:#14110d;border:1px solid rgba(240,217,168,.28);border-radius:16px;padding:18px;color:#f3ead9;box-shadow:0 14px 40px rgba(0,0,0,.7)}
+#persBox h3{font-size:1.05em;color:var(--c2);margin-bottom:6px;letter-spacing:.06em}
+#persBox p{font-size:.86em;opacity:.8;line-height:1.45;margin-bottom:14px}
+#persBox label.pbtn{display:block;width:100%;padding:10px 12px;margin-bottom:8px;border:1px solid rgba(240,217,168,.28);border-radius:10px;background:rgba(255,255,255,.05);color:#f3ead9;font-size:.9em;cursor:pointer;text-align:center}
+#persBox input[type=file]{display:none}
+#persBox .prow{display:flex;gap:8px;margin-top:10px}
+#persBox .prow button{flex:1;padding:9px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#f3ead9;font:inherit;font-size:.86em;cursor:pointer}
+#persBox .prow button.pri{background:var(--c2);color:#14100c;border-color:var(--c2);font-weight:600}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<canvas id="fx"></canvas>
+<div id="gName"></div>
+<div id="cnt"><span class="beads" id="beads"></span><span id="cntTxt"></span></div>
+<button id="navPrev" class="nav-btn" aria-label="Tela anterior">‹</button>
+<button id="navNext" class="nav-btn" aria-label="Próxima tela">›</button>
+<button id="mb" aria-label="Opções">⋯</button>
+<div id="pn">
+  <button id="bm">♪ Música: 25%</button>
+  <div class="vol-pop" id="volMBar">
+    <input type="range" id="volM" min="0" max="100" value="25">
+    <span class="vpct" id="volMLbl">25%</span>
+  </div>
+  <button id="be">✦ Efeitos: 10%</button>
+  <div class="vol-pop" id="volEBar">
+    <input type="range" id="volE" min="0" max="100" value="10">
+    <span class="vpct" id="volELbl">10%</span>
+  </div>
+  <button id="bv">🔊 Locutor: 10%</button>
+  <div class="vol-pop" id="volVBar">
+    <input type="range" id="volV" min="0" max="100" value="10">
+    <span class="vpct" id="volVLbl">10%</span>
+  </div>
+  <button id="bvSpd">⏩ Velocidade: Normal</button>
+  <button id="bmic">🎙 Microfone: ligado</button>
+  <div class="r"><button id="fm">A−</button><button id="fp">A+</button></div>
+  <button id="bpers">🎨 Personalizar esta tela</button>
+  <button id="boff">📥 Salvar áudios offline</button>
+  <button id="bi">Ir ao início</button>
+</div>
+<div id="persModal">
+  <div id="persBox">
+    <h3 id="persTitle">Personalizar tela</h3>
+    <p>As alterações ficam salvas apenas no seu aparelho (sem afetar outras pessoas).</p>
+    <label class="pbtn">🖼 Escolher imagem da galeria<input type="file" id="inImg" accept="image/*"></label>
+    <label class="pbtn" id="lblAud">🎵 Escolher música (.mp3 / áudio)<input type="file" id="inAud" accept="audio/*"></label>
+    <div class="prow">
+      <button type="button" id="persReset">Restaurar padrão</button>
+      <button type="button" class="pri" id="persClose">Fechar</button>
+    </div>
+  </div>
+</div>
+<script src="rosario_textos.js"></script>
+<script>
+
+
+/**
+ * ============================================================================
+ * SANTO ROSÁRIO — ARQUITETURA ORIENTADA A OBJETOS (POO)
+ * ============================================================================
+ * Classes principais:
+ *  - PersonalizadorDB : persistência local (IndexedDB) de imagens e músicas por tela
+ *  - GerenciadorAudio : música de fundo + SFX + fallback suave em TODAS as telas
+ *  - ParticulasCanvas : partículas sutis por grupo de mistérios
+ *  - LocutorVoz       : leitura em voz humana/aparelho + reconhecimento da Ave-Maria
+ *  - Tela             : classe base com suporte unificado a fundo, música e voz
+ *  - TelaMisterio     : subclasse dos 20 submistérios (Rápida/Profunda + pedidos)
+ *  - TelaJaculatoria  : subclasse entre submistérios (Glória ao Pai, Ó meu Jesus, Santo)
+ *  - TelaOracao       : subclasse para Manhã/Liturgia, Preparação, Salve-Rainha e Fim
+ *  - SantoRosarioApp  : controlador principal de estado, navegação, UI e gestos
+ * ============================================================================
+ */
+
+class PersonalizadorDB {
+  constructor() {
+    this.dbPromise = new Promise(resolve => {
+      if (!window.indexedDB) return resolve(null);
+      const req = indexedDB.open('rosario_custom_db', 1);
+      req.onupgradeneeded = e => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains('midia')) db.createObjectStore('midia');
+      };
+      req.onsuccess = e => resolve(e.target.result);
+      req.onerror = () => resolve(null);
+    });
+  }
+
+  async salvar(chave, blob) {
+    const db = await this.dbPromise;
+    if (!db) return false;
+    return new Promise(res => {
+      const tx = db.transaction('midia', 'readwrite');
+      tx.objectStore('midia').put(blob, chave);
+      tx.oncomplete = () => res(true);
+      tx.onerror = () => res(false);
+    });
+  }
+
+  async obter(chave) {
+    const db = await this.dbPromise;
+    if (!db) return null;
+    return new Promise(res => {
+      const tx = db.transaction('midia', 'readonly');
+      const req = tx.objectStore('midia').get(chave);
+      req.onsuccess = () => res(req.result || null);
+      req.onerror = () => res(null);
+    });
+  }
+
+  async remover(chave) {
+    const db = await this.dbPromise;
+    if (!db) return false;
+    return new Promise(res => {
+      const tx = db.transaction('midia', 'readwrite');
+      tx.objectStore('midia').delete(chave);
+      tx.oncomplete = () => res(true);
+      tx.onerror = () => res(false);
+    });
+  }
+}
+
+class GerenciadorAudio {
+  constructor(app) {
+    this.app = app;
+    this.AC = null;
+    this.MG = null;
+    this.EG = null;
+    this.musicaAtualChave = '';
+    this._musicaToken = 0;
+    this.musicaEl = null;
+    this._musicaViaFallback = false;
+    this.loopEls = {};
+    this.evPool = {};
+    this.fxTimer = null;
+    this._synthNodes = [];
+    this._synthTimer = null;
+
+    this.SFX = {
+      wind:['wind',.06], birds:['birds',.08], dove:['dove',.16], wings:['wings',.18],
+      water:['water',.08], sheep:['sheep',.16], fire:['fire',.08],
+      cricket:['cricket',.14], heart:['heart',.28], whip:['whip',.48], nail:['nail',.45],
+      creak:['creak',.22], rooster:['rooster',.18], thunder1:['thunder1',.50], thunder2:['thunder2',.45],
+      bell1:['bell1',.24], bell2:['bell2',.22], drops:['drops',.16],
+      baby_cry:['baby_cry',.14], angel_shimmer:['angel_shimmer',.12]
+    };
+    this.LOOP_AMBIENTE = {
+      0: ['birds','wind'],
+      1: ['water','birds','wind'],
+      2: ['wind'],
+      3: ['wind','birds'],
+      4: ['wind']
+    };
+    this.EVFX = [
+      ['angel_shimmer','wind','wings','birds'], ['birds','wind'], ['baby_cry','angel_shimmer','sheep','fire'],
+      ['dove','bell1'], ['creak','bell1'],
+      ['water','wings','angel_shimmer','drops'], ['water','birds'], ['birds','wind'],
+      ['angel_shimmer','bell1','wind'], ['fire','bell1'],
+      ['cricket','wind','heart'], ['whip','heart'], ['creak','wind'],
+      ['creak','heart','wind'], ['nail','thunder1','thunder2','heart'],
+      ['angel_shimmer','birds','bell1'], ['angel_shimmer','wind','birds','bell2'],
+      ['wind','fire','wings'], ['angel_shimmer','birds','bell2'], ['angel_shimmer','bell1','bell2','wings','birds']
+    ];
+  }
+
+  inicializar() {
+    if (!this.AC) {
+      this.AC = new (window.AudioContext || window.webkitAudioContext)();
+      this.MG = this.AC.createGain();
+      this.MG.gain.value = this.app.estado.m ? ((this.app.estado.volM ?? 20) / 100) * 0.52 : 0;
+      this.MG.connect(this.AC.destination);
+
+      this.EG = this.AC.createGain();
+      this.EG.gain.value = this.app.estado.e ? ((this.app.estado.volE ?? 10) / 100) * 0.85 : 0;
+      this.EG.connect(this.AC.destination);
+    }
+    if (this.AC.state === 'suspended') this.AC.resume();
+  }
+
+  /** Reproduz música de fundo de QUALQUER tela (personalizada > assets/music/<chave>.mp3 > sintetizador suave) */
+  async tocarMusicaTela(tela, fadeSeg = 2.2) {
+    if (!this.AC || !tela) return;
+    const chaveTrack = tela.chaveMusica || tela.id;
+    const chaveCustom = `aud_${tela.id}`;
+    const chaveGrupo = `aud_${chaveTrack}`;
+
+    const token = ++this._musicaToken;
+    let srcUrl = `assets/music/${chaveTrack}.mp3`;
+    let temCustom = false;
+
+    if (this.app.personalizador) {
+      const b1 = await this.app.personalizador.obter(chaveCustom);
+      const b2 = b1 || (chaveCustom !== chaveGrupo ? await this.app.personalizador.obter(chaveGrupo) : null);
+      if (token !== this._musicaToken) return;
+      if (b2) {
+        srcUrl = URL.createObjectURL(b2);
+        temCustom = true;
+      }
+    }
+
+    const idUnico = temCustom ? `${tela.id}_custom` : chaveTrack;
+    if (this.musicaAtualChave === idUnico && (this.musicaEl || this._synthNodes.length)) return;
+
+    this.pararMusica(false);
+    this._musicaToken = token;
+    this.musicaAtualChave = idUnico;
+
+    const a = new Audio(srcUrl);
+    a.loop = true;
+    a.playbackRate = 0.88;
+    a.preservesPitch = true;
+
+    let fallbackAtivado = false;
+    const ativarFallback = () => {
+      if (fallbackAtivado || token !== this._musicaToken) return;
+      fallbackAtivado = true;
+      this.musicaEl = null;
+      this._musicaGainNode = null;
+      this._tocarSintetizadorSuave(tela.grupo ?? 4);
+    };
+    a.onerror = ativarFallback;
+    this._musicaViaFallback = false;
+
+    try {
+      const src = this.AC.createMediaElementSource(a);
+      const gn = this.AC.createGain();
+      gn.gain.setValueAtTime(0, this.AC.currentTime);
+      gn.gain.linearRampToValueAtTime(1, this.AC.currentTime + fadeSeg);
+      src.connect(gn);
+      gn.connect(this.MG);
+      this._musicaGainNode = gn;
+    } catch (e) {
+      this._musicaViaFallback = true;
+      this._musicaGainNode = null;
+      a.volume = this.app.estado.m ? ((this.app.estado.volM ?? 25) / 100) * 0.52 : 0;
+    }
+
+    this.musicaEl = a;
+    a.play().catch(ativarFallback);
+  }
+
+  /** Transição suave (crossfade): música anterior vai sumindo devagar enquanto a próxima sobe devagar */
+  async transicionarMusicaCrossfade(proximaTela, duracaoSeg = 5.5) {
+    if (!this.AC || !proximaTela) return;
+    const elAntigo = this.musicaEl;
+    const gnAntigo = this._musicaGainNode;
+    if (elAntigo) {
+      if (gnAntigo) {
+        const agora = this.AC.currentTime;
+        try {
+          gnAntigo.gain.cancelScheduledValues(agora);
+          gnAntigo.gain.setValueAtTime(gnAntigo.gain.value, agora);
+          gnAntigo.gain.linearRampToValueAtTime(0.0001, agora + duracaoSeg);
+        } catch (_) {}
+      } else {
+        const stepMs = 100, steps = Math.max(1, (duracaoSeg * 1000) / stepMs), v0 = elAntigo.volume;
+        let k = 0;
+        const iv = setInterval(() => {
+          k++; elAntigo.volume = Math.max(0, v0 * (1 - k / steps));
+          if (k >= steps) clearInterval(iv);
+        }, stepMs);
+      }
+      setTimeout(() => { try { elAntigo.pause(); } catch (_) {} }, duracaoSeg * 1000 + 150);
+      this.musicaEl = null;
+      this._musicaGainNode = null;
+      this.musicaAtualChave = '';
+    }
+    await this.tocarMusicaTela(proximaTela, duracaoSeg);
+  }
+
+  _tocarSintetizadorSuave(g = 4) {
+    if (!this.AC) return;
+    this._pararSintetizador();
+    const MU = [
+      {bpm:48, chords:[[62,66,69],[57,61,64],[59,62,66],[55,59,62]], pad:.045},
+      {bpm:60, chords:[[67,71,74],[62,66,71],[64,67,71],[62,66,71]], pad:.04},
+      {bpm:40, chords:[[50,53,57],[48,53,56],[45,50,53],[43,47,50]], pad:.035},
+      {bpm:52, chords:[[60,64,67],[55,59,62],[57,60,64],[60,64,67]], pad:.04},
+      {bpm:46, chords:[[60,64,67],[57,60,64],[53,57,60],[55,59,62]], pad:.036}
+    ];
+    const m = MU[g] || MU[4];
+    const mf = n => 440 * Math.pow(2, (n - 69) / 12);
+    const t0 = this.AC.currentTime + 0.05;
+    const pg = this.AC.createGain();
+    pg.gain.setValueAtTime(0, t0);
+    pg.gain.linearRampToValueAtTime(1, t0 + 2.6);
+    const lp = this.AC.createBiquadFilter();
+    lp.type = 'lowpass'; lp.frequency.value = 600;
+    pg.connect(lp); lp.connect(this.MG);
+    this._synthNodes = [pg, lp];
+    const spb = 60 / m.bpm;
+    let nx = t0 + 0.1, bar = 0;
+    const step = () => {
+      if (!this.AC) return;
+      m.chords[bar % 4].forEach(n => {
+        const o = this.AC.createOscillator(), gn = this.AC.createGain();
+        o.type = 'sine'; o.frequency.value = mf(n);
+        gn.gain.setValueAtTime(0, nx);
+        gn.gain.linearRampToValueAtTime(m.pad, nx + spb * 1.5);
+        gn.gain.linearRampToValueAtTime(0.0001, nx + spb * 4);
+        o.connect(gn); gn.connect(pg);
+        o.start(nx); o.stop(nx + spb * 4 + 0.2);
+        this._synthNodes.push(o, gn);
+      });
+      bar++; nx += spb * 4;
+    };
+    step();
+    this._synthTimer = setInterval(step, spb * 4 * 1000);
+  }
+
+  _pararSintetizador() {
+    clearInterval(this._synthTimer);
+    this._synthNodes.forEach(n => { try { n.stop ? n.stop() : n.disconnect(); } catch (e) {} });
+    this._synthNodes = [];
+  }
+
+  pararMusica(invalidarToken = true) {
+    if (invalidarToken) this._musicaToken++;
+    this.musicaAtualChave = '';
+    this._pararSintetizador();
+    if (this.musicaEl) { try { this.musicaEl.pause(); } catch (e) {} this.musicaEl = null; }
+  }
+
+  iniciarLoopsAmbiente(grupo = 4) {
+    this.pararLoopsAmbiente();
+    if (!this.app.estado.e || !this.AC) return;
+    (this.LOOP_AMBIENTE[grupo] || []).forEach(nome => {
+      let a = this.loopEls[nome];
+      if (!a) {
+        a = new Audio(`assets/sfx/${this.SFX[nome][0]}.mp3`);
+        a.loop = true;
+        try {
+          const src = this.AC.createMediaElementSource(a), gn = this.AC.createGain();
+          gn.gain.value = this.SFX[nome][1];
+          src.connect(gn); gn.connect(this.EG);
+        } catch (e) {}
+        this.loopEls[nome] = a;
+      }
+      a.volume = this.SFX[nome][1];
+      a.play().catch(() => {});
+    });
+  }
+
+  pararLoopsAmbiente() {
+    Object.values(this.loopEls).forEach(a => { try { a.pause(); } catch (e) {} });
+  }
+
+  tocarSfx(nome) {
+    if (!this.app.estado.e || !this.AC || !this.SFX[nome]) return;
+    const volE = (this.app.estado.volE ?? 10) / 100;
+    if (volE <= 0) return;
+    // Garante apenas 1 efeito por vez
+    if (this._sfxAtivo && !this._sfxAtivo.paused) {
+      try { this._sfxAtivo.pause(); this._sfxAtivo.currentTime = 0; } catch (_) {}
+    }
+    const f = this.SFX[nome];
+    let a = this.evPool[nome];
+    if (!a) { a = new Audio(`assets/sfx/${f[0]}.mp3`); this.evPool[nome] = a; }
+    a.volume = Math.min(1, f[1] * volE * 2.2);
+    a.currentTime = 0;
+    this._sfxAtivo = a;
+    a.play().catch(() => {});
+  }
+
+  agendarSfx(tela) {
+    clearTimeout(this.fxTimer);
+    if (!tela || tela.tipo !== 'misterio') return;
+    const lista = this.EVFX[tela.indiceMisterio] || [];
+    let ultimoSfx = '';
+    const tick = () => {
+      if (this.app.estado.e && (this.app.estado.volE ?? 10) > 0 && lista.length) {
+        const cands = lista.length > 1 ? lista.filter(x => x !== ultimoSfx) : lista;
+        const esc = cands[Math.floor(Math.random() * cands.length)];
+        ultimoSfx = esc;
+        this.tocarSfx(esc);
+      }
+      this.fxTimer = setTimeout(tick, 10000);
+    };
+    this.fxTimer = setTimeout(tick, 3000);
+  }
+
+  atualizarVolumeMusica(ativo) {
+    const alvo = ativo ? ((this.app.estado.volM ?? 20) / 100) * 0.52 : 0;
+    if (this.MG && this.AC) this.MG.gain.setTargetAtTime(alvo, this.AC.currentTime, 0.06);
+    if (this.musicaEl && this._musicaViaFallback) this.musicaEl.volume = alvo;
+  }
+
+  atualizarVolumeEfeitos(ativo, telaAtual) {
+    const volE = (this.app.estado.volE ?? 10) / 100;
+    const alvo = (ativo && volE > 0) ? volE * 0.85 : 0;
+    if (this.EG && this.AC) this.EG.gain.setTargetAtTime(alvo, this.AC.currentTime, 0.06);
+    if (this._sfxAtivo && !ativo) { try { this._sfxAtivo.pause(); } catch (_) {} }
+    if (!ativo || volE <= 0) this.pararLoopsAmbiente();
+    else if (this.AC && telaAtual) this.iniciarLoopsAmbiente(telaAtual.grupo);
+  }
+}
+
+class ParticulasCanvas {
+  constructor(canvas) {
+    this.cv = canvas; this.x = canvas.getContext('2d');
+    this.ps = []; this.mode = 4; this.ci = -1; this.lt = 0;
+    this.RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this._redimensionar();
+    addEventListener('resize', () => this._redimensionar());
+    this._prepararSprites();
+    requestAnimationFrame(t => this._tick(t));
+  }
+
+  _redimensionar() { this.cv.width = innerWidth; this.cv.height = innerHeight; }
+  _mk(w, h, fn) { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); return c; }
+
+  _prepararSprites() {
+    const R = Math.random;
+    const pet = (a, b) => this._mk(80, 86, g => {
+      const r = g.createRadialGradient(40,52,3,40,46,42); r.addColorStop(0,a); r.addColorStop(1,b);
+      g.fillStyle = r; g.beginPath(); g.moveTo(40,4); g.bezierCurveTo(76,26,70,74,40,82); g.bezierCurveTo(10,74,4,26,40,4); g.fill();
+    });
+    const leaf = (a, b) => this._mk(70, 70, g => {
+      const r = g.createLinearGradient(8,8,62,62); r.addColorStop(0,a); r.addColorStop(1,b);
+      g.fillStyle = r; g.beginPath(); g.moveTo(8,62); g.bezierCurveTo(12,18,48,8,62,10); g.bezierCurveTo(58,48,30,64,8,62); g.fill();
+    });
+    this.drop = this._mk(26, 64, g => {
+      const gr = g.createLinearGradient(0,0,0,64); gr.addColorStop(0,'rgba(150,10,22,.15)'); gr.addColorStop(1,'rgba(190,26,38,.85)');
+      g.fillStyle = gr; g.beginPath(); g.moveTo(13,2); g.bezierCurveTo(24,26,22,50,13,60); g.bezierCurveTo(4,50,2,26,13,2); g.fill();
+    });
+    this.cloud = this._mk(300, 130, g => {
+      for (let i = 0; i < 16; i++) {
+        const cx = 30+R()*240, cy = 40+R()*55, r = 26+R()*38, q = g.createRadialGradient(cx,cy,0,cx,cy,r);
+        q.addColorStop(0,'rgba(255,255,255,.45)'); q.addColorStop(1,'rgba(220,232,250,0)');
+        g.fillStyle = q; g.fillRect(cx-r,cy-r,r*2,r*2);
+      }
+    });
+    this.mote = this._mk(40, 40, g => {
+      const q = g.createRadialGradient(20,20,0,20,20,20); q.addColorStop(0,'rgba(255,240,190,.85)'); q.addColorStop(1,'rgba(255,220,140,0)');
+      g.fillStyle = q; g.fillRect(0,0,40,40);
+    });
+    this.SP = [[pet('#ffe1ea','#e58aa8'), pet('#fff4f7','#f2b6c8')], [leaf('#fff2ae','#cf9a22'), leaf('#e8f3c8','#9ab96a')], [this.drop], [this.cloud]];
+  }
+
+  definirCena(mode, ci) { this.mode = mode; this.ci = ci; this.ps = []; }
+
+  _tick(t) {
+    if (document.hidden || (t - this.lt < 32)) {
+      requestAnimationFrame(nt => this._tick(nt));
+      return;
+    }
+    const dt = Math.min(.05, (t - this.lt) / 1000 || 0); this.lt = t;
+    const W = this.cv.width, H = this.cv.height, x = this.x, R = Math.random, sp = r => R() < r * dt;
+    x.clearRect(0, 0, W, H);
+    if (!this.RM) {
+      if (this.mode === 0 && sp(.5)) this.ps.push({k:'p',i:R()*2|0,x:R()*W,y:-50,vy:32+R()*26,vx:-12-R()*14,s:28+R()*30,r:R()*6,w:R()*6,f:R()*6,a:.5+R()*.35});
+      if (this.mode === 1) {
+        if (sp(.35)) this.ps.push({k:'e',x:R()*W,y:H+10,vy:-(10+R()*16),s:10+R()*20,w:R()*6});
+        if (sp(.12)) this.ps.push({k:'l',i:R()*2|0,x:R()*W+40,y:-40,vy:26+R()*18,vx:-34-R()*22,s:26+R()*20,r:R()*6,w:R()*6});
+      }
+      if (this.mode === 2 && sp(.07)) this.ps.push({k:'b',x:W*.08+R()*W*.84,y:-10,vy:18+R()*22,len:0});
+      if (this.mode === 3) {
+        if (sp(.05)) this.ps.push({k:'c',x:-360,y:R()*H*.42,v:8+R()*8,s:.9+R()*.7});
+        if (sp(.3)) this.ps.push({k:'e',x:R()*W,y:H+10,vy:-(12+R()*18),s:12+R()*22,w:R()*6});
+      }
+      if (this.mode === 4 && sp(.22)) this.ps.push({k:'e',x:R()*W,y:H+10,vy:-(8+R()*12),s:10+R()*18,w:R()*6});
+    }
+    this.ps = this.ps.filter(q => {
+      if (q.k === 'p' || q.k === 'l') {
+        q.w += dt*1.6; q.f += dt*2.2; q.x += (q.vx||0)*dt + Math.sin(q.w)*24*dt; q.y += q.vy*dt; q.r += dt*(Math.sin(q.w)*.9+.4);
+        x.save(); x.globalAlpha = q.a || .68; x.translate(q.x, q.y); x.rotate(q.r); x.scale(1, .35 + .65*Math.abs(Math.cos(q.f)));
+        x.drawImage(this.SP[this.mode][q.i], -q.s/2, -q.s/2, q.s, q.s); x.restore();
+        return q.y < H + 80 && q.x > -120;
+      }
+      if (q.k === 'e') {
+        q.y += q.vy*dt; q.x += Math.sin(q.w||0)*8*dt; x.globalAlpha = .48;
+        x.drawImage(this.mote, q.x-q.s/2, q.y-q.s/2, q.s, q.s); x.globalAlpha = 1;
+        return q.y > -60;
+      }
+      if (q.k === 'b') {
+        q.vy += dt*22; q.y += q.vy*dt; q.len = Math.min(q.len + q.vy*dt*1.2, 220);
+        const g = x.createLinearGradient(0, q.y-q.len, 0, q.y);
+        g.addColorStop(0,'rgba(110,0,8,0)'); g.addColorStop(1,'rgba(160,12,24,.72)');
+        x.strokeStyle = g; x.lineWidth = 4; x.lineCap = 'round';
+        x.beginPath(); x.moveTo(q.x, q.y-q.len); x.lineTo(q.x, q.y); x.stroke();
+        return q.y - q.len < H;
+      }
+      if (q.k === 'c') {
+        q.x += q.v*dt; x.globalAlpha = .45;
+        x.drawImage(this.cloud, q.x, q.y, 300*q.s*1.4, 130*q.s*1.4); x.globalAlpha = 1;
+        return q.x < W + 160;
+      }
+      return false;
+    });
+    requestAnimationFrame(nt => this._tick(nt));
+  }
+}
+
+class LocutorVoz {
+  constructor(app) {
+    this.app = app;
+    this.vt = null;
+    this.rec = null;
+    this.vozEl = null;
+    this._amemTimer = null;
+    this._ultimoIdxContado = -1;
+    this._ultimoEvento = 0;
+    this._pausadoPorFala = false;
+    this._filaFala = [];
+    this._falaToken = 0;
+    if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
+      speechSynthesis.onvoiceschanged = () => this._vozPT();
+    }
+  }
+
+  _vozPT() {
+    const vs = speechSynthesis.getVoices() || [];
+    const pts = vs.filter(z => /^pt[-_]BR/i.test(z.lang));
+    const pool = pts.length ? pts : vs.filter(z => /^pt/i.test(z.lang));
+    if (!pool.length) return null;
+    if (this.app.estado.v === 2) {
+      const pref = pool.find(z => /antonio|daniel|felipe|ricardo|thiago|natural|neural|wavenet/i.test(z.name));
+      if (pref) return pref;
+    }
+    return pool.find(z => /google|natural|neural|francisca|antonio|luciana/i.test(z.name)) || pool[0];
+  }
+
+  _garantirPontuacao(txt) {
+    const t = txt.replace(/^PEÇO AO SENHOR/i, 'Peço ao Senhor:').replace(/\s+/g, ' ').trim();
+    if (!t) return '';
+    return /[.!?:;…]$/.test(t) ? t : t + '.';
+  }
+
+  _falarProximoDaFila(token) {
+    if (token !== this._falaToken || !this._filaFala.length) return;
+    const item = this._filaFala.shift();
+    const v = this._vozPT();
+    const vMode = this.app.estado.v;
+    const pitch = vMode === 2 ? 0.88 : vMode === 3 ? 1.04 : 0.96;
+    const rate = [0.88, 1.00, 1.15][this.app.estado.vSpd ?? 1] || 1.00;
+    const u = new SpeechSynthesisUtterance(item.texto);
+    u.lang = 'pt-BR';
+    if (v) u.voice = v;
+    u.pitch = pitch;
+    u.rate = rate;
+    u.volume = Math.max(0, Math.min(1, (this.app.estado.volV ?? 10) / 100));
+    const avancar = () => {
+      if (token !== this._falaToken) return;
+      this.vt = setTimeout(() => this._falarProximoDaFila(token), item.pausa || 650);
+    };
+    u.onend = avancar;
+    u.onerror = avancar;
+    speechSynthesis.speak(u);
+    speechSynthesis.resume();
+  }
+
+  pararFala() {
+    this._falaToken = (this._falaToken || 0) + 1;
+    this._filaFala = [];
+    clearTimeout(this.vt);
+    if (this.vozEl) {
+      try { this.vozEl.pause(); this.vozEl.currentTime = 0; } catch (_) {}
+      this.vozEl = null;
+    }
+    try { speechSynthesis.cancel(); } catch (_) {}
+  }
+
+  _tocarAudioHumano(url, onFallback, onDone) {
+    const token = this._falaToken;
+    const a = new Audio(url);
+    const spds = [0.90, 1.05, 1.20];
+    a.playbackRate = spds[this.app.estado.vSpd ?? 1] || 1.05;
+    a.preservesPitch = true;
+    a.volume = Math.max(0, Math.min(1, (this.app.estado.volV ?? 10) / 100));
+    let falhou = false;
+    const fallback = () => {
+      if (falhou || token !== this._falaToken) return;
+      falhou = true;
+      this.vozEl = null;
+      if (onFallback) onFallback();
+    };
+    a.onerror = fallback;
+    a.onended = () => {
+      if (this.vozEl === a) this.vozEl = null;
+      if (onDone) onDone();
+    };
+    this.vozEl = a;
+    a.play().catch(fallback);
+  }
+
+  falarTela(tela) {
+    this.pararFala();
+    const vMode = this.app.estado.v;
+    if (!vMode || !tela || !tela.elementoDOM || !tela.permiteLocucao()) return;
+
+    const falarSintetizador = () => {
+      const ehOracaoFixa = tela.omiteTitulosNaVoz();
+      const sel = ehOracaoFixa ? '.tx h4, .tx p' : '.tx h2, .tx h3, .tx h4, .tx p';
+      const nodes = [...tela.elementoDOM.querySelectorAll(sel)].filter(n => {
+        const txt = n.textContent.trim();
+        return txt.length > 1 && !n.closest('.mtog');
+      });
+      const fila = [];
+      nodes.forEach(n => {
+        const tag = n.tagName.toLowerCase();
+        const bruto = this._garantirPontuacao(n.textContent);
+        if (!bruto) return;
+        if (tag === 'h2') {
+          fila.push({ texto: bruto, pausa: 900 });
+        } else if (tag === 'h3' || tag === 'h4') {
+          fila.push({ texto: bruto, pausa: 700 });
+        } else if (n.querySelector('small') && n.textContent === n.querySelector('small').textContent) {
+          fila.push({ texto: bruto, pausa: 800 });
+        } else {
+          const frases = bruto.match(/[^.!?:;]+[.!?:;]*/g) || [bruto];
+          frases.forEach((f, idx) => {
+            const limpo = f.trim();
+            if (limpo) fila.push({ texto: limpo, pausa: idx === frases.length - 1 ? (ehOracaoFixa ? 2000 : 750) : 420 });
+          });
+        }
+      });
+      if (!fila.length) return;
+      this._filaFala = fila;
+      const token = this._falaToken;
+      this.vt = setTimeout(() => this._falarProximoDaFila(token), 450);
+    };
+
+    const arq = tela.obterArquivoVoz();
+    if (vMode === 1 && arq) {
+      this._tocarAudioHumano(arq, falarSintetizador);
+    } else {
+      falarSintetizador();
+    }
+  }
+
+  falarSegundaParteAveMaria(onDone) {
+    this.pararFala();
+    this._pausadoPorFala = true;
+    const falarSint = () => {
+      const u = new SpeechSynthesisUtterance('Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém.');
+      u.lang = 'pt-BR';
+      const v = this._vozPT(); if (v) u.voice = v;
+      const vMode = this.app.estado.v;
+      u.pitch = vMode === 2 ? 0.88 : vMode === 3 ? 1.04 : 0.96;
+      u.rate = [0.88, 1.00, 1.15][this.app.estado.vSpd ?? 1] || 1.00;
+      u.volume = Math.max(0, Math.min(1, (this.app.estado.volV ?? 10) / 100));
+      u.onend = () => { this._pausadoPorFala = false; if (onDone) onDone(); };
+      u.onerror = () => { this._pausadoPorFala = false; if (onDone) onDone(); };
+      speechSynthesis.speak(u);
+    };
+    if (this.app.estado.v === 1) {
+      this._tocarAudioHumano('assets/voice/ave2.mp3', falarSint, () => {
+        this._pausadoPorFala = false;
+        if (onDone) onDone();
+      });
+    } else {
+      falarSint();
+    }
+  }
+
+  atualizarVolumeVoz() {
+    const vol = Math.max(0, Math.min(1, (this.app.estado.volV ?? 10) / 100));
+    if (this.vozEl) this.vozEl.volume = vol;
+  }
+
+  resetarCiclo() {
+    clearTimeout(this._amemTimer);
+    this._amemTimer = null;
+    this._pausadoPorFala = false;
+    this._consumido = {};
+    this._parcialPorIdx = {};
+    this._histAnterior = [];
+  }
+
+  _setStatusMic(txt) {
+    this._micStatusTxt = txt;
+    const el = document.querySelector('#bmic');
+    if (el) el.textContent = txt;
+  }
+
+  iniciarReconhecimento() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!this.app.estado.mic) { this.pararReconhecimento(); this._setStatusMic('🎙 Microfone: desligado'); return; }
+    const seguro = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    if (!seguro) { this._setStatusMic('🎙 Mic: abra via localhost ou HTTPS'); return; }
+    if (!SR) { this._setStatusMic('🎙 Mic: não suportado neste navegador'); return; }
+    this._querRec = true;
+    if (this._recAtivo) return;
+    try {
+      const rec = new SR();
+      rec.lang = 'pt-BR';
+      rec.continuous = true;
+      rec.interimResults = true;
+      this.rec = rec;
+      rec.onstart = () => {
+        const agora = Date.now();
+        this._recAtivo = true;
+        if (this._parcialPorIdx) {
+          const prevs = Object.values(this._parcialPorIdx).filter(x => agora - x.ts < 20000);
+          this._histAnterior = (this._histAnterior || []).filter(x => agora - x.ts < 20000).concat(prevs);
+        }
+        this._consumido = {};
+        this._parcialPorIdx = {};
+        this._setStatusMic('🎙 Microfone: ouvindo');
+      };
+      rec.onresult = e => {
+        if (this._pausadoPorFala) return;
+        const agora = Date.now();
+        this._consumido = this._consumido || {};
+        this._parcialPorIdx = this._parcialPorIdx || {};
+        this._histAnterior = (this._histAnterior || []).filter(x => agora - x.ts < 20000);
+        const inicio = Math.max(0, e.resultIndex ?? (e.results.length - 1));
+        let trechoNovo = '';
+        const comprimentos = {};
+        for (let i = inicio; i < e.results.length; i++) {
+          const res = e.results[i];
+          if (!res) continue;
+          const bruto = (res[0] && res[0].transcript) || '';
+          const txt = bruto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+          comprimentos[i] = txt.length;
+          let cons = this._consumido[i] || 0;
+          if (txt.length < cons) cons = 0;
+          const novo = txt.slice(cons).trim();
+          if (novo) {
+            this._parcialPorIdx[i] = { t: novo, ts: agora };
+            trechoNovo += ' ' + novo;
+          }
+        }
+        const t = trechoNovo.trim();
+        if (!t) return;
+        const partesRecentes = [
+          ...this._histAnterior.map(x => x.t),
+          ...Object.keys(this._parcialPorIdx).sort((a, b) => a - b).map(k => this._parcialPorIdx[k]).filter(x => agora - x.ts < 20000).map(x => x.t)
+        ];
+        const janela = partesRecentes.join(' ');
+        const tela = this.app.telas[this.app.cur];
+        if (!tela || !(tela instanceof TelaMisterio)) return;
+
+        // Na tela de Mistério: ao ouvir "hora da nossa morte", incrementa instantaneamente
+        const temMorte = /(?:hora da nossa morte|nossa morte|da nossa morte|hora da morte|hora de nossa morte)/.test(janela);
+        if (temMorte && (agora - this._ultimoEvento > 2500)) {
+          Object.keys(comprimentos).forEach(k => { this._consumido[k] = comprimentos[k]; });
+          this._parcialPorIdx = {};
+          this._histAnterior = [];
+          this._ultimoEvento = agora;
+          this.app.avancarAveMaria(false);
+        }
+      };
+      rec.onerror = ev => {
+        if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
+          this._querRec = false;
+          this._recAtivo = false;
+          this._setStatusMic('🎙 Mic: permissão negada');
+        }
+      };
+      rec.onend = () => {
+        this._recAtivo = false;
+        if (this._querRec && this.app.estado.mic) {
+          setTimeout(() => { if (this._querRec) this.iniciarReconhecimento(); }, 120);
+        }
+      };
+      rec.start();
+    } catch (e) {
+      this._recAtivo = false;
+      this._setStatusMic('🎙 Mic: erro ao iniciar');
+    }
+  }
+
+  pararReconhecimento() {
+    this._querRec = false;
+    this._recAtivo = false;
+    clearTimeout(this._amemTimer);
+    this._amemTimer = null;
+    if (this.rec) { try { this.rec.stop(); } catch (e) {} }
+    this.rec = null;
+  }
+}
+
+/** Classe base Tela: todas as telas suportam fundo animado, música de fundo, efeitos e locução */
+class Tela {
+  constructor({ id, tipo, grupo = 4, chaveMusica, chaveVoz, corPrincipal, corSecundaria, caminhoImagem, imagensVariantes = [], ehFull = true, app }) {
+    this.id = id;
+    this.tipo = tipo;
+    this.grupo = grupo;
+    this.chaveMusica = chaveMusica || tipo || id;
+    this.chaveVoz = chaveVoz || tipo || id;
+    this.corPrincipal = corPrincipal;
+    this.corSecundaria = corSecundaria;
+    this.caminhoImagem = caminhoImagem;
+    this.imagens = [caminhoImagem, ...imagensVariantes];
+    this.ehFull = ehFull;
+    this.imgIdx = 0;
+    this._camadaAtiva = 1;
+    this._rotTimer = null;
+    this.customizada = false;
+    this.app = app;
+    this.elementoDOM = null;
+  }
+
+  obterTituloBarra() { return ''; }
+  obterArquivoVoz() { return this.chaveVoz ? `assets/voice/${this.chaveVoz}.mp3` : null; }
+  permiteLocucao() { return true; }
+  omiteTitulosNaVoz() { return true; }
+  usaMicrofone() { return false; }
+
+  construirElemento(container) {
+    const e = document.createElement('div');
+    const extraCls = this.tipo === 'gloria' ? ` gloria-screen gloria-g${this.grupo}` : '';
+    e.className = 'pg' + (this.ehFull ? ' full' : '') + (this.tipo === 'med' ? ' top' : '') + extraCls;
+    e.style.setProperty('--c', this.corPrincipal);
+    e.style.setProperty('--c2', this.corSecundaria);
+    const bgStyle = this.caminhoImagem ? `background-image:url('${this.caminhoImagem}')` : 'background-image:none';
+    e.innerHTML =
+      `<div class="bg" style="${bgStyle}"></div>` +
+      `<div class="bg2"></div>` +
+      `<div class="grade" style="background:${this.corPrincipal}"></div>` +
+      `<div class="glow"></div>` +
+      `<div class="sh${this.tipo === 'med' ? ' top' : ''}"></div>` +
+      `<div class="tx">${this.renderizarConteudo()}</div>`;
+    container.appendChild(e);
+    this.elementoDOM = e;
+    this.vincularEventos();
+    return e;
+  }
+
+  trocarImagemSuave(novoIdx) {
+    if (this.customizada || !this.elementoDOM || !this.imagens.length) return;
+    const alvoIdx = Math.max(0, Math.min(this.imagens.length - 1, novoIdx));
+    if (alvoIdx === this.imgIdx) return;
+    const url = this.imagens[alvoIdx];
+    const probe = new Image();
+    probe.onload = () => {
+      if (this.customizada || !this.elementoDOM) return;
+      this.imgIdx = alvoIdx;
+      const b1 = this.elementoDOM.querySelector('.bg');
+      const b2 = this.elementoDOM.querySelector('.bg2');
+      if (!b1 || !b2) return;
+      if (this._camadaAtiva === 1) {
+        b2.style.backgroundImage = `url('${url}')`;
+        b2.style.opacity = '1'; b1.style.opacity = '0'; this._camadaAtiva = 2;
+      } else {
+        b1.style.backgroundImage = `url('${url}')`;
+        b1.style.opacity = '1'; b2.style.opacity = '0'; this._camadaAtiva = 1;
+      }
+    };
+    probe.src = url;
+  }
+
+  iniciarRotacaoImagem() {
+    this.pararRotacaoImagem();
+    // Mistérios não alternam por tempo; alternam apenas por conta de Ave-Maria com microfone ativo
+    if (this.tipo === 'misterio' || this.customizada || this.imagens.length <= 1) return;
+    this._rotTimer = setInterval(() => {
+      if (this.customizada || !this.elementoDOM || this.app.telas[this.app.cur] !== this) return;
+      this.trocarImagemSuave((this.imgIdx + 1) % this.imagens.length);
+    }, 30000);
+  }
+
+  pararRotacaoImagem() {
+    clearInterval(this._rotTimer);
+    this._rotTimer = null;
+  }
+
+  renderizarConteudo() { return ''; }
+  vincularEventos() {}
+
+  atualizarConteudo() {
+    if (!this.elementoDOM) return;
+    const tx = this.elementoDOM.querySelector('.tx');
+    if (tx) { tx.innerHTML = this.renderizarConteudo(); this.vincularEventos(); }
+  }
+
+  definirPosicao(offset, dx = 0) {
+    if (!this.elementoDOM) return;
+    this.elementoDOM.style.transform = `translateX(calc(${offset * 100}% + ${dx}px))`;
+    this.elementoDOM.classList.toggle('visivel', Math.abs(offset) <= 1);
+  }
+
+  /** Comportamento padrão unificado: TODAS as telas tocam música de fundo e ambiente */
+  aoEntrar() {
+    this.app.audio.tocarMusicaTela(this);
+    this.app.audio.iniciarLoopsAmbiente(this.grupo);
+    this.app.audio.agendarSfx(this);
+  }
+}
+
+class TelaMisterio extends Tela {
+  constructor(opts) {
+    super({ ...opts, ehFull: false, chaveMusica: `m${opts.indiceMisterio}` });
+    this.indiceMisterio = opts.indiceMisterio;
+    this.dadosRapida = opts.dadosRapida;
+    this.dadosProfunda = opts.dadosProfunda;
+    this.pedidosPool = opts.pedidosPool || [];
+    this.pedidosSorteados = this.sortearPedidos();
+  }
+
+  obterTituloBarra() { return `Mistério ${(this.indiceMisterio % 5) + 1} · ${this.app.GN[this.grupo]}`; }
+  obterArquivoVoz() {
+    const suf = this.app.estado.medMode === 'profunda' ? 'p' : 'r';
+    return `assets/voice/m${this.indiceMisterio}_${suf}.mp3`;
+  }
+  omiteTitulosNaVoz() { return false; }
+  usaMicrofone() { return true; }
+
+  sortearPedidos() {
+    if (!this.pedidosPool.length) return [];
+    const emb = [...this.pedidosPool].sort(() => Math.random() - 0.5);
+    return emb.slice(0, Math.min(this.pedidosPool.length, Math.random() < 0.5 ? 1 : 2));
+  }
+
+  chaveContagem() { return `${this.grupo}-${this.indiceMisterio % 5}`; }
+
+  renderizarConteudo() {
+    const isProf = this.app.estado.medMode === 'profunda';
+    const tog =
+      `<div class="mtog">` +
+      `<button type="button" class="${!isProf ? 'on' : ''}" data-med="rapida">Meditação Rápida</button>` +
+      `<button type="button" class="${isProf ? 'on' : ''}" data-med="profunda">Meditação Profunda</button>` +
+      `</div>`;
+    const corpo = isProf
+      ? `<div class="med-prof">` + this.dadosProfunda.map(par => `<p class="n">${par}</p>`).join('') + `</div>`
+      : this.dadosRapida.x.map(l => `<p class="${l[0]}">${l[1]}</p>`).join('');
+    const peds = this.pedidosSorteados.map(q => `<p class="ped"><small>PEÇO AO SENHOR</small>${q}</p>`).join('');
+    return `<h2>${this.dadosRapida.t}</h2><p><small>${this.dadosRapida.r.toUpperCase()}</small></p>${tog}${corpo}${peds}`;
+  }
+
+  vincularEventos() {
+    if (!this.elementoDOM) return;
+    this.elementoDOM.querySelectorAll('.mtog button').forEach(btn => {
+      btn.onclick = ev => { ev.stopPropagation(); this.app.definirModoMeditacao(btn.dataset.med); };
+    });
+  }
+
+  atualizarImagemPorContagem() {
+    if (!this.app.estado.mic || this.customizada) return;
+    const c = this.app.estado.counts[this.chaveContagem()] || 0;
+    const alvo = c >= 6 ? 2 : c >= 3 ? 1 : 0;
+    this.trocarImagemSuave(alvo);
+  }
+
+  aoEntrar() {
+    super.aoEntrar();
+    this.atualizarImagemPorContagem();
+    if (this.indiceMisterio === 14) setTimeout(() => this.app.audio.tocarSfx('thunder1'), 2200);
+    if (this.indiceMisterio === 17) setTimeout(() => this.app.audio.tocarSfx('fire'), 1600);
+  }
+}
+
+/** TelaJaculatoria: exibida entre cada submistério (sem imagem padrão, gradiente do grupo + crossfade musical) */
+class TelaJaculatoria extends Tela {
+  constructor(opts) {
+    super({ ...opts, tipo: 'gloria', chaveMusica: 'gloria', chaveVoz: 'gloria', caminhoImagem: '', imagensVariantes: [], ehFull: true });
+    this.santoAleatorio = opts.santoAleatorio || 'Nossa Senhora Aparecida';
+    this.subNumero = opts.subNumero || 1;
+  }
+
+  obterTituloBarra() { return `Glória e Jaculatórias · ${this.app.GN[this.grupo]}`; }
+  obterArquivoVoz() { return null; }
+  permiteLocucao() { return false; }
+  usaMicrofone() { return true; }
+
+  aoEntrar() {
+    const prox = this.app.telas[this.app.cur + 1];
+    if (prox) this.app.audio.transicionarMusicaCrossfade(prox, 10);
+    else this.app.audio.tocarMusicaTela(this);
+    this.app.audio.iniciarLoopsAmbiente(this.grupo);
+    this.app.audio.agendarSfx(this);
+  }
+
+  renderizarConteudo() {
+    return `<h2>Glória ao Pai e Jaculatórias</h2>` +
+      `<h3>Glória ao Pai</h3><p>Glória ao Pai, ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.</p>` +
+      `<h3>Ó meu Jesus</h3><p>Ó meu Jesus, perdoai-nos e livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem da vossa misericórdia.</p>` +
+      `<h3>Intercessão</h3><p class="q">${this.santoAleatorio}, rogai por nós!<br>Divino Jesus, iluminai-nos.</p>`;
+  }
+}
+
+class TelaOracao extends Tela {
+  constructor(opts) {
+    super({ ...opts, ehFull: true });
+    this.blocos = opts.blocos || [];
+    this.santoAleatorio = opts.santoAleatorio || 'Nossa Senhora Aparecida';
+  }
+
+  obterTituloBarra() {
+    if (this.tipo === 'dia') return 'Manhã e Palavra do dia';
+    if (this.tipo === 'ora') return 'Preparação do terço';
+    if (this.tipo === 'med') return `Salve-Rainha · ${this.app.GN[this.grupo]}`;
+    return 'Orações finais';
+  }
+  usaMicrofone() { return this.tipo === 'med'; }
+
+  renderizarConteudo() {
+    const pr = l => l.map(x => {
+      if (x[1] === 'ROGAI_DYNAMIC') {
+        return `<h3>Intercessão</h3><p class="q">${this.santoAleatorio}, rogai por nós!</p>`;
+      }
+      return `<h3>${x[0]}</h3><p>${x[1]}</p>`;
+    }).join('');
+
+    if (this.tipo === 'dia') {
+      return `<h2>Oração da Manhã e Palavra do Dia</h2>` + pr(this.blocos) +
+        `<h3>Liturgia do Dia</h3><div id="ev"><p class="s">Carregando o Evangelho e as leituras de hoje…</p></div>`;
+    }
+    if (this.tipo === 'ora') return `<h2>Preparar o Santo Terço</h2>` + pr(this.blocos);
+    if (this.tipo === 'med') return `<h2>Salve-Rainha</h2>` + pr(this.blocos) + `<button class="am" id="btnAmem">AMÉM!</button>`;
+    return `<h2>Orações Finais e Ação de Graças</h2>` + pr(this.blocos);
+  }
+
+  vincularEventos() {
+    const btn = this.elementoDOM && this.elementoDOM.querySelector('#btnAmem');
+    if (btn) btn.onclick = () => this.app.irPara(this.app.cur + 1);
+  }
+
+  aoEntrar() {
+    super.aoEntrar();
+    if (this.tipo === 'dia') this.carregarLiturgiaDia();
+  }
+
+  async carregarLiturgiaDia() {
+    const el = this.elementoDOM && this.elementoDOM.querySelector('#ev');
+    if (!el) return;
+    const d = new Date(), k = 'liturgia_pt_' + d.toDateString();
+    const renderLit = o => {
+      let out = o.liturgia ? `<p><small>${o.liturgia.toUpperCase()}</small></p>` : '';
+      if (o.primeiraLeitura) out += `<div class="lit-sec"><h4>1ª Leitura · ${o.primeiraLeitura.referencia || ''}</h4><p>${o.primeiraLeitura.texto}</p></div>`;
+      if (o.salmo) {
+        out += `<div class="lit-sec"><h4>Salmo · ${o.salmo.referencia || ''}</h4>` +
+          (o.salmo.refrao ? `<p class="q">${o.salmo.refrao}</p>` : '') +
+          `<p>${o.salmo.texto}</p></div>`;
+      }
+      if (o.segundaLeitura && o.segundaLeitura.texto) out += `<div class="lit-sec"><h4>2ª Leitura · ${o.segundaLeitura.referencia || ''}</h4><p>${o.segundaLeitura.texto}</p></div>`;
+      if (o.evangelho) out += `<div class="lit-sec"><h4>Evangelho · ${o.evangelho.referencia || ''}</h4><p>${o.evangelho.texto}</p></div>`;
+      out += `<p class="s">Guarde estas palavras no coração ao iniciar o Santo Terço.</p>`;
+      el.innerHTML = out;
+    };
+
+    try {
+      const cached = localStorage.getItem(k);
+      if (cached) { renderLit(JSON.parse(cached)); return; }
+
+      let data = null;
+      try {
+        const res = await fetch('https://liturgia.up.railway.app/v2/');
+        if (res.ok) {
+          const j = await res.json();
+          const l1 = j.leituras && j.leituras.primeiraLeitura && j.leituras.primeiraLeitura[0];
+          const sl = j.leituras && j.leituras.salmo && j.leituras.salmo[0];
+          const l2 = j.leituras && j.leituras.segundaLeitura && j.leituras.segundaLeitura[0];
+          const ev = j.leituras && j.leituras.evangelho && j.leituras.evangelho[0];
+          if (ev && ev.texto) data = { liturgia: j.liturgia || '', primeiraLeitura: l1, salmo: sl, segundaLeitura: l2, evangelho: ev };
+        }
+      } catch (_) {}
+
+      if (!data) {
+        const res1 = await fetch('https://liturgia.up.railway.app/');
+        if (res1.ok) {
+          const j1 = await res1.json();
+          if (j1.evangelho && j1.evangelho.texto) data = j1;
+        }
+      }
+
+      if (!data) throw new Error('offline');
+      try { localStorage.setItem(k, JSON.stringify(data)); } catch (_) {}
+      renderLit(data);
+      if (this.app.estado.v > 0 && this.app.cur === 0) this.app.locutor.falarTela(this);
+    } catch (e) {
+      el.innerHTML = `<p class="s">Sem conexão com a internet neste momento para baixar o texto da Liturgia de hoje. Você pode rezar o Santo Terço normalmente offline.</p>`;
+    }
+  }
+}
+
+class SantoRosarioApp {
+  constructor() {
+    this.GN = ["Gozosos", "Luminosos", "Dolorosos", "Gloriosos"];
+    this.C = ["#ff9ebb", "#ffd76a", "#9c2236", "#9fd3ff"];
+    this.A = ["#ffd9e6", "#ffe9b0", "#e8a0a8", "#cfe8ff"];
+    this.X = {
+      dia: ["#e8c98a", "#f0dfb8"],
+      ora: ["#f0c98a", "#f6e6bd"],
+      med: ["#9fc6f0", "#d8e9fb"],
+      fim: ["#f0b96a", "#ffe3b0"]
+    };
+    this.estado = Object.assign(
+      { m: 1, e: 1, v: 1, vSpd: 1, mic: 1, fs: 17, volM: 20, volE: 10, volV: 10, medMode: 'rapida', counts: {} },
+      JSON.parse(localStorage.getItem('rosario3') || '{}')
+    );
+    if (this.estado.v > 0) this.estado.v = 1;
+    this.estado.counts = {};
+
+    this.rootEl = document.querySelector('#app');
+    this.personalizador = new PersonalizadorDB();
+    this.audio = new GerenciadorAudio(this);
+    this.particulas = new ParticulasCanvas(document.querySelector('#fx'));
+    this.locutor = new LocutorVoz(this);
+    this._volTimers = { m: null, e: null, v: null };
+
+    this.telas = this._criarTelas();
+    this.telas.forEach(t => t.construirElemento(this.rootEl));
+    this.cur = -1;
+
+    this._vincularControles();
+    this._vincularGestos();
+    this.atualizarLabels();
+    this.irPara(0);
+    this._aplicarImagensCustomizadas();
+  }
+
+  _sortearSanto() {
+    return SANTOS[Math.floor(Math.random() * SANTOS.length)];
+  }
+
+  async _aplicarImagensCustomizadas() {
+    for (const t of this.telas) {
+      const chave = `img_${t.id}`;
+      const blob = await this.personalizador.obter(chave);
+      if (blob && t.elementoDOM) {
+        const bg = t.elementoDOM.querySelector('.bg');
+        t.customizada = true;
+        t.pararRotacaoImagem();
+        if (bg) bg.style.backgroundImage = `url('${URL.createObjectURL(blob)}')`;
+      }
+    }
+  }
+
+  async _baixarAudiosOffline() {
+    const btn = document.querySelector('#boff');
+    if (!('caches' in window) || !location.protocol.startsWith('http')) {
+      if (btn) btn.textContent = '📥 Disponível via link/PWA';
+      return;
+    }
+    const urls = [];
+    for (let i = 0; i < 20; i++) urls.push(`assets/music/m${i}.mp3`);
+    ['dia','ora','gloria','med','fim'].forEach(k => urls.push(`assets/music/${k}.mp3`));
+    Object.values(this.audio.SFX).forEach(s => urls.push(`assets/sfx/${s[0]}.mp3`));
+    ['ave2','dia','ora','med','fim'].forEach(v => urls.push(`assets/voice/${v}.mp3`));
+    for (let i = 0; i < 20; i++) { urls.push(`assets/voice/m${i}_r.mp3`); urls.push(`assets/voice/m${i}_p.mp3`); }
+    try {
+      const cache = await caches.open('rosario-v2');
+      let ok = 0;
+      for (const u of urls) {
+        if (btn) btn.textContent = `📥 Salvando ${++ok}/${urls.length}...`;
+        try { await cache.add(u); } catch (_) {}
+      }
+      if (btn) btn.textContent = '✅ Áudios salvos offline!';
+    } catch (e) {
+      if (btn) btn.textContent = '📥 Erro ao salvar offline';
+    }
+  }
+
+  salvarEstado() {
+    try { localStorage.setItem('rosario3', JSON.stringify(this.estado)); } catch (e) {}
+  }
+
+  _criarTelas() {
+    const telas = [];
+    const s0 = [3, 0, 2, 3, 1, 2, 0][new Date().getDay()];
+
+    telas.push(new TelaOracao({
+      id: 'dia', tipo: 'dia', grupo: 4, chaveMusica: 'dia', chaveVoz: 'dia',
+      corPrincipal: this.X.dia[0], corSecundaria: this.X.dia[1],
+      caminhoImagem: IMG_MAIN.dia, imagensVariantes: IMG_RESERVAS['dia'] || [],
+      blocos: D.pre.dia, app: this
+    }));
+
+    telas.push(new TelaOracao({
+      id: 'ora', tipo: 'ora', grupo: 4, chaveMusica: 'ora', chaveVoz: 'ora',
+      corPrincipal: this.X.ora[0], corSecundaria: this.X.ora[1],
+      caminhoImagem: IMG_MAIN.ora,
+      blocos: D.pre.ora, app: this
+    }));
+
+    for (let j = 0; j < 4; j++) {
+      const g = (s0 + j) % 4;
+      for (let n = 0; n < 5; n++) {
+        const idxM = g * 5 + n;
+        telas.push(new TelaMisterio({
+          id: `m${idxM}`, tipo: 'misterio', grupo: g, indiceMisterio: idxM,
+          corPrincipal: this.C[g], corSecundaria: this.A[g],
+          caminhoImagem: IMG_MAIN[`m${idxM}`],
+          imagensVariantes: IMG_RESERVAS[`m${idxM}`] || [],
+          dadosRapida: D.m[idxM],
+          dadosProfunda: EXTRA_DATA[idxM].profunda,
+          pedidosPool: EXTRA_DATA[idxM].pedidos,
+          app: this
+        }));
+
+        // Entre cada submistério (1->2, 2->3, 3->4, 4->5): Glória ao Pai, Ó meu Jesus e Santo(a) rogai por nós
+        if (n < 4) {
+          telas.push(new TelaJaculatoria({
+            id: `gloria_${idxM}`, grupo: g, subNumero: n + 1,
+            corPrincipal: this.C[g], corSecundaria: this.A[g],
+            santoAleatorio: this._sortearSanto(),
+            app: this
+          }));
+        }
+      }
+
+      // A cada 5 submistérios (1 mistério completo): tela de Salve-Rainha para transição entre mistérios
+      telas.push(new TelaOracao({
+        id: `med_${g}`, tipo: 'med', grupo: g, chaveMusica: 'med', chaveVoz: 'med',
+        corPrincipal: this.X.med[0], corSecundaria: this.X.med[1],
+        caminhoImagem: IMG_MAIN.med,
+        imagensVariantes: IMG_RESERVAS['med'] || [],
+        blocos: D.pre.med, santoAleatorio: this._sortearSanto(), app: this
+      }));
+    }
+
+    telas.push(new TelaOracao({
+      id: 'fim', tipo: 'fim', grupo: 4, chaveMusica: 'fim', chaveVoz: 'fim',
+      corPrincipal: this.X.fim[0], corSecundaria: this.X.fim[1],
+      caminhoImagem: IMG_MAIN.fim, imagensVariantes: IMG_RESERVAS['fim'] || [],
+      blocos: D.pre.fim, app: this
+    }));
+
+    return telas;
+  }
+
+  definirModoMeditacao(mode) {
+    if (this.estado.medMode === mode) return;
+    this.estado.medMode = mode;
+    this.salvarEstado();
+    this.telas.forEach(t => { if (t instanceof TelaMisterio) t.atualizarConteudo(); });
+    if (this.telas[this.cur] instanceof TelaMisterio && this.estado.v > 0) this.locutor.falarTela(this.telas[this.cur]);
+  }
+
+  nxi() { return this.telas.length ? (this.cur + 1) % this.telas.length : -1; }
+  pvi() { return this.cur > 0 ? this.cur - 1 : -1; }
+
+  posicionar(dx = 0) {
+    const n = this.nxi(), v = this.pvi();
+    this.telas.forEach((t, i) => {
+      const o = i === this.cur ? 0 : i === n ? 1 : i === v ? -1 : (i < this.cur ? -3 : 3);
+      t.definirPosicao(o, dx);
+    });
+  }
+
+  irPara(n) {
+    if (n < 0 || n >= this.telas.length) return;
+    const adj = this.cur < 0 || n === this.nxi() || n === this.pvi();
+    if (!adj) this.rootEl.classList.add('nt');
+    this.cur = n;
+    this.posicionar();
+    if (!adj) { this.rootEl.offsetWidth; this.rootEl.classList.remove('nt'); }
+    this.entrarTelaAtual();
+  }
+
+  entrarTelaAtual() {
+    this.estado.counts = {};
+    const t = this.telas[this.cur];
+    const g = t.tipo === 'misterio' || t.tipo === 'gloria' ? t.grupo : 4;
+    const ci = t.tipo === 'misterio' ? t.indiceMisterio : -1;
+    this.particulas.definirCena(g, ci);
+    this.telas.forEach(x => x.pararRotacaoImagem());
+    t.iniciarRotacaoImagem();
+    this.locutor.resetarCiclo();
+    this.rootEl.classList.remove('hide');
+    document.querySelector('#pn').classList.remove('on');
+    this._fecharBarrasVolume();
+    document.querySelector('#gName').textContent = t.obterTituloBarra();
+
+    if (this.audio.AC) t.aoEntrar();
+    else if (t.tipo === 'dia') t.carregarLiturgiaDia();
+
+    const bp = document.querySelector('#navPrev'), bn = document.querySelector('#navNext');
+    if (bp) bp.classList.toggle('off', this.pvi() < 0);
+    if (bn) bn.classList.toggle('off', this.nxi() < 0);
+
+    this.renderizarContador(t);
+    this.locutor.falarTela(t);
+    if (t.usaMicrofone() && this.estado.mic) this.locutor.iniciarReconhecimento();
+    else this.locutor.pararReconhecimento();
+  }
+
+  renderizarContador(tela) {
+    const wrap = document.querySelector('#cnt');
+    if (!(tela instanceof TelaMisterio)) { wrap.style.display = 'none'; return; }
+    const key = tela.chaveContagem();
+    wrap.style.display = 'flex';
+    const c = Math.min(10, this.estado.counts[key] || 0);
+    document.querySelector('#cntTxt').textContent = `${c}/10 Ave-Marias`;
+    document.querySelector('#beads').innerHTML = Array.from({ length: 10 }, (_, i) => `<span class="bd${i < c ? ' on' : ''}"></span>`).join('');
+  }
+
+  avancarAveMaria(falarResposta = true) {
+    const t = this.telas[this.cur];
+    if (!(t instanceof TelaMisterio)) return;
+    const key = t.chaveContagem();
+    const atual = this.estado.counts[key] || 0;
+    if (atual >= 10 && !falarResposta) return;
+    const novo = atual >= 10 ? 1 : atual + 1;
+    this.estado.counts[key] = novo;
+    this.salvarEstado();
+    this.renderizarContador(t);
+    t.atualizarImagemPorContagem();
+    if (falarResposta && this.estado.v > 0) this.locutor.falarSegundaParteAveMaria();
+    if (novo >= 10) {
+      setTimeout(() => {
+        if (this.telas[this.cur] === t) {
+          const n = this.nxi();
+          if (n >= 0) this.irPara(n);
+        }
+      }, 2000);
+    }
+  }
+
+  atualizarLabels() {
+    const vm = this.estado.volM ?? 20, ve = this.estado.volE ?? 10, vv = this.estado.volV ?? 10;
+    const spds = ['Lenta', 'Normal', 'Rápida'];
+    document.querySelector('#bm').textContent = '♪ Música: ' + (this.estado.m && vm > 0 ? `${vm}%` : 'silenciada');
+    document.querySelector('#be').textContent = '✦ Efeitos: ' + (this.estado.e && ve > 0 ? `${ve}%` : 'silenciados');
+    document.querySelector('#bv').textContent = '🔊 Locutor: ' + (this.estado.v > 0 && vv > 0 ? `${vv}%` : 'desligado');
+    document.querySelector('#bvSpd').textContent = '⏩ Velocidade: ' + (spds[this.estado.vSpd ?? 1] || 'Normal');
+    document.querySelector('#bmic').textContent = this.estado.mic ? (this.locutor._micStatusTxt || '🎙 Microfone: ligado') : '🎙 Microfone: desligado';
+    document.documentElement.style.setProperty('--fs', this.estado.fs + 'px');
+
+    const sM = document.querySelector('#volM'), lM = document.querySelector('#volMLbl');
+    if (sM) sM.value = vm; if (lM) lM.textContent = vm + '%';
+    const sE = document.querySelector('#volE'), lE = document.querySelector('#volELbl');
+    if (sE) sE.value = ve; if (lE) lE.textContent = ve + '%';
+    const sV = document.querySelector('#volV'), lV = document.querySelector('#volVLbl');
+    if (sV) sV.value = vv; if (lV) lV.textContent = vv + '%';
+  }
+
+  _fecharBarrasVolume() {
+    clearTimeout(this._volTimers.m);
+    clearTimeout(this._volTimers.e);
+    clearTimeout(this._volTimers.v);
+    document.querySelector('#volMBar').classList.remove('on');
+    document.querySelector('#volEBar').classList.remove('on');
+    document.querySelector('#volVBar').classList.remove('on');
+  }
+
+  _agendarFecharBarra(tipo, ms = 900) {
+    clearTimeout(this._volTimers[tipo]);
+    const sel = tipo === 'm' ? '#volMBar' : tipo === 'e' ? '#volEBar' : '#volVBar';
+    this._volTimers[tipo] = setTimeout(() => {
+      document.querySelector(sel).classList.remove('on');
+    }, ms);
+  }
+
+  _garantirAudioIniciado() {
+    if (!this.audio.AC) {
+      this.audio.inicializar();
+      this.telas[this.cur].aoEntrar();
+    } else if (this.audio.AC.state === 'suspended') {
+      this.audio.AC.resume();
+    }
+  }
+
+  _vincularControles() {
+    document.querySelector('#mb').onclick = () => {
+      this._fecharBarrasVolume();
+      document.querySelector('#pn').classList.toggle('on');
+    };
+
+    const vincularVol = (btnSel, barSel, inputSel, key, onValor) => {
+      const bar = document.querySelector(barSel), inp = document.querySelector(inputSel);
+      document.querySelector(btnSel).onclick = () => {
+        this._garantirAudioIniciado();
+        ['#volMBar', '#volEBar', '#volVBar'].forEach(s => { if (s !== barSel) document.querySelector(s).classList.remove('on'); });
+        const abriu = !bar.classList.contains('on');
+        bar.classList.toggle('on', abriu);
+        if (abriu) clearTimeout(this._volTimers[key]);
+      };
+      inp.oninput = e => {
+        this._garantirAudioIniciado();
+        clearTimeout(this._volTimers[key]);
+        onValor(Number(e.target.value));
+        this.salvarEstado(); this.atualizarLabels();
+      };
+      ['pointerup', 'touchend', 'change'].forEach(ev => inp.addEventListener(ev, () => this._agendarFecharBarra(key, 800)));
+    };
+    vincularVol('#bm', '#volMBar', '#volM', 'm', v => {
+      this.estado.volM = v; this.estado.m = v > 0 ? 1 : 0; this.audio.atualizarVolumeMusica(this.estado.m);
+    });
+    vincularVol('#be', '#volEBar', '#volE', 'e', v => {
+      this.estado.volE = v; this.estado.e = v > 0 ? 1 : 0; this.audio.atualizarVolumeEfeitos(this.estado.e, this.telas[this.cur]);
+    });
+    vincularVol('#bv', '#volVBar', '#volV', 'v', v => {
+      this.estado.volV = v;
+      if (v > 0 && this.estado.v === 0) { this.estado.v = 1; this.locutor.falarTela(this.telas[this.cur]); }
+      else if (v === 0) { this.estado.v = 0; this.locutor.pararFala(); }
+      this.locutor.atualizarVolumeVoz();
+    });
+
+    document.querySelector('#bvSpd').onclick = () => {
+      this._garantirAudioIniciado();
+      this.estado.vSpd = ((this.estado.vSpd ?? 1) + 1) % 3;
+      this.salvarEstado(); this.atualizarLabels();
+      const spds = [0.90, 1.05, 1.20];
+      if (this.locutor.vozEl) this.locutor.vozEl.playbackRate = spds[this.estado.vSpd] || 1.05;
+      else if (this.estado.v > 0) this.locutor.falarTela(this.telas[this.cur]);
+    };
+    document.querySelector('#bmic').onclick = () => {
+      this.estado.mic = !this.estado.mic; this.salvarEstado(); this.atualizarLabels();
+      const t = this.telas[this.cur];
+      if (this.estado.mic && t.usaMicrofone()) this.locutor.iniciarReconhecimento();
+      else this.locutor.pararReconhecimento();
+    };
+    document.querySelector('#fm').onclick = () => { this.estado.fs = Math.max(14, this.estado.fs - 1); this.salvarEstado(); this.atualizarLabels(); };
+    document.querySelector('#fp').onclick = () => { this.estado.fs = Math.min(25, this.estado.fs + 1); this.salvarEstado(); this.atualizarLabels(); };
+    document.querySelector('#bi').onclick = () => { this._garantirAudioIniciado(); this.irPara(0); };
+    document.querySelector('#navPrev').onclick = e => { e.stopPropagation(); this._garantirAudioIniciado(); const p = this.pvi(); if (p >= 0) this.irPara(p); };
+    document.querySelector('#navNext').onclick = e => { e.stopPropagation(); this._garantirAudioIniciado(); const n = this.nxi(); if (n >= 0) this.irPara(n); };
+    document.querySelector('#boff').onclick = () => this._baixarAudiosOffline();
+
+    // Personalização unificada: imagem e música para TODAS as telas
+    const modal = document.querySelector('#persModal');
+    document.querySelector('#bpers').onclick = () => {
+      document.querySelector('#pn').classList.remove('on');
+      this._fecharBarrasVolume();
+      const t = this.telas[this.cur];
+      document.querySelector('#persTitle').textContent = 'Personalizar: ' + (t instanceof TelaMisterio ? t.dadosRapida.t : t.obterTituloBarra());
+      document.querySelector('#lblAud').style.display = 'block';
+      modal.classList.add('on');
+    };
+    document.querySelector('#persClose').onclick = () => modal.classList.remove('on');
+    document.querySelector('#inImg').onchange = async e => {
+      const file = e.target.files && e.target.files[0]; if (!file) return;
+      const t = this.telas[this.cur];
+      await this.personalizador.salvar(`img_${t.id}`, file);
+      const url = URL.createObjectURL(file);
+      const bg = t.elementoDOM && t.elementoDOM.querySelector('.bg');
+      t.customizada = true;
+      t.pararRotacaoImagem();
+      if (bg) bg.style.backgroundImage = `url('${url}')`;
+      e.target.value = ''; modal.classList.remove('on');
+    };
+    document.querySelector('#inAud').onchange = async e => {
+      const file = e.target.files && e.target.files[0]; if (!file) return;
+      const t = this.telas[this.cur];
+      await this.personalizador.salvar(`aud_${t.id}`, file);
+      this.audio.pararMusica();
+      this._garantirAudioIniciado();
+      this.audio.tocarMusicaTela(t);
+      e.target.value = ''; modal.classList.remove('on');
+    };
+    document.querySelector('#persReset').onclick = async () => {
+      const t = this.telas[this.cur];
+      await this.personalizador.remover(`img_${t.id}`);
+      await this.personalizador.remover(`aud_${t.id}`);
+      const bg = t.elementoDOM && t.elementoDOM.querySelector('.bg');
+      t.customizada = false;
+      if (bg) bg.style.backgroundImage = t.caminhoImagem ? `url('${t.caminhoImagem}')` : 'none';
+      if (this.telas[this.cur] === t) t.iniciarRotacaoImagem();
+      this.audio.pararMusica();
+      if (this.audio.AC) this.audio.tocarMusicaTela(t);
+      modal.classList.remove('on');
+    };
+  }
+
+  _vincularGestos() {
+    let sx, sy, dx = 0, dr = 0, lk = 0;
+    this.rootEl.addEventListener('pointerdown', e => {
+      this._garantirAudioIniciado();
+      document.querySelector('#pn').classList.remove('on');
+      this._fecharBarrasVolume();
+      sx = e.clientX; sy = e.clientY; dx = 0; dr = 1; lk = 0;
+    });
+    this.rootEl.addEventListener('pointermove', e => {
+      if (!dr) return;
+      const a = e.clientX - sx, b = e.clientY - sy;
+      if (!lk) {
+        if (Math.abs(a) > 12 && Math.abs(a) > Math.abs(b) * 1.4) lk = 1;
+        else if (Math.abs(b) > 12) dr = 0;
+      }
+      if (lk) { dx = a; this.rootEl.classList.add('nt'); this.posicionar(dx); }
+    });
+    const up = e => {
+      if (!dr) return; dr = 0; this.rootEl.classList.remove('nt');
+      if (lk) {
+        lk = 0;
+        if (dx < -60 && this.nxi() >= 0) this.irPara(this.nxi());
+        else if (dx > 60 && this.pvi() >= 0) this.irPara(this.pvi());
+        else this.posicionar();
+      } else if (e.type === 'pointerup' && Math.abs(e.clientX - sx) < 8 && !e.target.closest('a,button,.mtog')) {
+        this.rootEl.classList.toggle('hide');
+      }
+    };
+    this.rootEl.addEventListener('pointerup', up);
+    this.rootEl.addEventListener('pointercancel', up);
+    addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { const n = this.nxi(); if (n >= 0) this.irPara(n); }
+      if (e.key === 'ArrowLeft') { const p = this.pvi(); if (p >= 0) this.irPara(p); }
+    });
+  }
+}
+
+new SantoRosarioApp();
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});
+}
+</script>
+</body>
+</html>
