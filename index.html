@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0806">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Santo Rosário — Oração Contemplativa</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='8' r='3' fill='%23c8a25a'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23c8a25a'/%3E%3Ccircle cx='16' cy='24' r='3' fill='%23c8a25a'/%3E%3Cpath d='M16 2v6M16 16v8M13 5h6' stroke='%23c8a25a' stroke-width='1.6'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#070605;color:#f3ead9;font-family:Georgia,'Times New Roman',serif;-webkit-tap-highlight-color:transparent;touch-action:pan-y;user-select:none}
+:root{--fs:17px;--c:#c8a25a;--c2:#f0d9a8}
+#app{position:fixed;inset:0}
+.pg{position:absolute;inset:0;overflow:hidden;background:#070605;transition:transform .55s cubic-bezier(.32,.72,.22,1);will-change:transform}
+.nt .pg{transition:none}
+.bg,.bg2{position:absolute;inset:0;background-size:cover;background-position:center 22%;animation:kb 38s ease-in-out infinite alternate;transition:opacity 2.2s ease-in-out}
+.bg2{opacity:0;pointer-events:none}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.03) translate(-.4%,-.4%)}}
+.grade{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;opacity:.14}
+.glow{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 90px 10px var(--c);opacity:.18;animation:gl 6s ease-in-out infinite alternate}
+@keyframes gl{to{opacity:.08}}
+.sh{position:absolute;inset:0;background:linear-gradient(transparent 48%,rgba(5,4,3,.52) 74%,rgba(5,4,3,.86) 100%)}
+.sh.top{background:linear-gradient(rgba(5,4,3,.26) 0%,rgba(5,4,3,.12) 42%,rgba(5,4,3,.72) 92%)}
+.tx{position:absolute;left:0;right:0;bottom:0;max-height:48%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;touch-action:pan-y;padding:18px 20px calc(78px + env(safe-area-inset-bottom));font-size:var(--fs);line-height:1.62;text-shadow:0 1px 8px rgba(0,0,0,.95);scrollbar-width:thin}
+.tx::-webkit-scrollbar{width:4px}.tx::-webkit-scrollbar-thumb{background:rgba(240,217,168,.25);border-radius:4px}
+.hide .tx{opacity:0;pointer-events:none}
+.tx h2{font-size:1.28em;font-weight:normal;letter-spacing:.05em;margin-bottom:.35em;color:var(--c2)}
+.tx h3{font-size:.95em;font-weight:normal;color:var(--c2);letter-spacing:.14em;text-transform:uppercase;opacity:.92;margin:1.25em 0 .35em}
+.tx p{margin-bottom:.78em}
+.tx small{font-size:.64em;letter-spacing:.2em;opacity:.7;text-transform:uppercase}
+.tx .s{font-size:.9em;opacity:.84;font-style:italic;margin-bottom:.9em}
+.tx .q{font-style:italic;opacity:.96;padding:.35em 0 .35em .95em;border-left:2px solid var(--c2)}
+.tx .ped{padding:.55em .8em;border:1px solid color-mix(in srgb,var(--c2) 34%,transparent);border-radius:12px;background:rgba(0,0,0,.38);margin-bottom:.7em}
+.tx .ped small{display:block;margin-bottom:.25em;opacity:.72}
+/* Telas iniciais, intermediárias e finais (.full): fundo nítido e luminoso */
+.full .grade{opacity:.16}
+.full .sh{background:linear-gradient(rgba(6,5,4,.18) 0%,rgba(6,5,4,.42) 45%,rgba(6,5,4,.74) 100%)}
+.full .tx{top:0;bottom:0;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-top:calc(56px + env(safe-area-inset-top));padding-bottom:calc(88px + env(safe-area-inset-bottom));background:transparent}
+.full .tx h2{font-size:1.5em;margin-bottom:.6em}
+.am{display:block;margin:1.3em auto .6em;padding:.78em 2.5em;border:1px solid var(--c2);border-radius:30px;background:rgba(0,0,0,.52);color:var(--c2);font:inherit;letter-spacing:.18em;cursor:pointer}
+.mtog{display:inline-flex;gap:4px;background:rgba(0,0,0,.35);border:1px solid rgba(240,217,168,.24);border-radius:999px;padding:3px;margin:6px 0 12px}
+.mtog button{border:0;background:transparent;color:rgba(255,255,255,.76);font:inherit;font-size:12px;padding:5px 12px;border-radius:999px;cursor:pointer;transition:.2s}
+.mtog button.on{background:var(--c2);color:#14100c;font-weight:600}
+.med-prof p{margin-bottom:10px;line-height:1.65}
+.lit-sec{margin:12px 0;padding:12px 14px;border-radius:12px;background:rgba(0,0,0,.34);border:1px solid rgba(240,217,168,.2)}
+.lit-sec h4{font-size:.82em;letter-spacing:.14em;text-transform:uppercase;color:var(--c2);margin-bottom:6px}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:3}
+#mb{position:fixed;top:calc(8px + env(safe-area-inset-top));right:10px;z-index:9;width:42px;height:42px;border:0;background:rgba(0,0,0,.42);color:#f0d9a8;font-size:22px;border-radius:50%;opacity:.55;cursor:pointer}
+#mb:hover{opacity:.9}
+#pn{position:fixed;top:calc(58px + env(safe-area-inset-top));right:10px;z-index:9;display:none;flex-direction:column;gap:6px;padding:10px;border-radius:14px;background:rgba(8,7,5,.94);border:1px solid rgba(240,217,168,.22);font-size:14px;min-width:215px}
+#pn.on{display:flex}
+#pn button{padding:9px 14px;border:1px solid rgba(255,255,255,.14);border-radius:9px;background:none;color:#f3ead9;font:inherit;text-align:left;cursor:pointer}
+#pn .r{display:flex;gap:6px}#pn .r button{flex:1;text-align:center}
+/* Barra de volume retrátil simples (apenas controle deslizante) */
+.vol-pop{display:none;align-items:center;gap:8px;padding:8px 10px;border:1px solid rgba(240,217,168,.28);border-radius:10px;background:rgba(24,20,15,.98);animation:fadeIn .16s ease-out}
+.vol-pop.on{display:flex}
+.vol-pop input[type=range]{flex:1;accent-color:var(--c2);height:6px;cursor:pointer;min-width:130px}
+.vol-pop .vpct{font-size:12px;color:var(--c2);min-width:34px;text-align:right}
+/* Gradientes das telas de Glória ao Pai (sem imagem padrão, cor conforme o mistério rezado) */
+.pg.gloria-g0{background:linear-gradient(155deg,#4b2032 0%,#9b4f6e 48%,#e4a3bc 100%)}
+.pg.gloria-g1{background:linear-gradient(155deg,#2b3814 0%,#86992c 48%,#e0c354 100%)}
+.pg.gloria-g2{background:linear-gradient(155deg,#1d0816 0%,#52122e 48%,#632263 100%)}
+.pg.gloria-g3{background:linear-gradient(155deg,#274766 0%,#83b2dc 52%,#f4efe0 100%)}
+.pg.gloria-screen .sh{background:linear-gradient(rgba(6,5,4,.30) 0%,rgba(6,5,4,.44) 55%,rgba(6,5,4,.70) 100%)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+#cnt{position:fixed;left:50%;bottom:calc(6px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:7px;opacity:.42;font-size:11px;letter-spacing:.08em;color:#f0d9a8;pointer-events:none}
+#cnt .beads{display:flex;gap:3px}
+#cnt .bd{width:6px;height:6px;border-radius:50%;background:#f0d9a8}
+#cnt .bd.on{background:#fff2c8;box-shadow:0 0 5px #f0d9a8}
+#gName{position:fixed;top:calc(10px + env(safe-area-inset-top));left:12px;z-index:8;font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.62;color:var(--c2);text-shadow:0 1px 4px #000}
+.nav-btn{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));z-index:8;width:42px;height:42px;border:1px solid rgba(240,217,168,.28);border-radius:50%;background:rgba(8,7,5,.58);color:var(--c2);font-size:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.68;transition:opacity .2s,background .2s;backdrop-filter:blur(4px)}
+.nav-btn:hover,.nav-btn:active{opacity:1;background:rgba(8,7,5,.85)}
+.nav-btn.off{opacity:0;pointer-events:none}
+#navPrev{left:12px}#navNext{left:62px}
+#persModal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.76);backdrop-filter:blur(6px);padding:18px}
+#persModal.on{display:flex}
+#persBox{width:100%;max-width:360px;background:#14110d;border:1px solid rgba(240,217,168,.28);border-radius:16px;padding:18px;color:#f3ead9;box-shadow:0 14px 40px rgba(0,0,0,.7)}
+#persBox h3{font-size:1.05em;color:var(--c2);margin-bottom:6px;letter-spacing:.06em}
+#persBox p{font-size:.86em;opacity:.8;line-height:1.45;margin-bottom:14px}
+#persBox label.pbtn{display:block;width:100%;padding:10px 12px;margin-bottom:8px;border:1px solid rgba(240,217,168,.28);border-radius:10px;background:rgba(255,255,255,.05);color:#f3ead9;font-size:.9em;cursor:pointer;text-align:center}
+#persBox input[type=file]{display:none}
+#persBox .prow{display:flex;gap:8px;margin-top:10px}
+#persBox .prow button{flex:1;padding:9px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#f3ead9;font:inherit;font-size:.86em;cursor:pointer}
+#persBox .prow button.pri{background:var(--c2);color:#14100c;border-color:var(--c2);font-weight:600}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<canvas id="fx"></canvas>
+<div id="gName"></div>
+<div id="cnt"><span class="beads" id="beads"></span><span id="cntTxt"></span></div>
+<button id="navPrev" class="nav-btn" aria-label="Tela anterior">‹</button>
+<button id="navNext" class="nav-btn" aria-label="Próxima tela">›</button>
+<button id="mb" aria-label="Opções">⋯</button>
+<div id="pn">
+  <button id="bm">♪ Música: 25%</button>
+  <div class="vol-pop" id="volMBar">
+    <input type="range" id="volM" min="0" max="100" value="25">
+    <span class="vpct" id="volMLbl">25%</span>
+  </div>
+  <button id="be">✦ Efeitos: 10%</button>
+  <div class="vol-pop" id="volEBar">
+    <input type="range" id="volE" min="0" max="100" value="10">
+    <span class="vpct" id="volELbl">10%</span>
+  </div>
+  <button id="bv">🔊 Locutor: 10%</button>
+  <div class="vol-pop" id="volVBar">
+    <input type="range" id="volV" min="0" max="100" value="10">
+    <span class="vpct" id="volVLbl">10%</span>
+  </div>
+  <button id="bvSpd">⏩ Velocidade: Normal</button>
+  <button id="bmic">🎙 Microfone: ligado</button>
+  <div class="r"><button id="fm">A−</button><button id="fp">A+</button></div>
+  <button id="bpers">🎨 Personalizar esta tela</button>
+  <button id="boff">📥 Salvar áudios offline</button>
+  <button id="bi">Ir ao início</button>
+</div>
+<div id="persModal">
+  <div id="persBox">
+    <h3 id="persTitle">Personalizar tela</h3>
+    <p>As alterações ficam salvas apenas no seu aparelho (sem afetar outras pessoas).</p>
+    <label class="pbtn">🖼 Escolher imagem da galeria<input type="file" id="inImg" accept="image/*"></label>
+    <label class="pbtn" id="lblAud">🎵 Escolher música (.mp3 / áudio)<input type="file" id="inAud" accept="audio/*"></label>
+    <div class="prow">
+      <button type="button" id="persReset">Restaurar padrão</button>
+      <button type="button" class="pri" id="persClose">Fechar</button>
+    </div>
+  </div>
+</div>
+<script>
+const EXTRA_DATA = [{"profunda": ["No sexto mês da gravidez de Isabel, Deus enviou o anjo Gabriel a Nazaré, pequena cidade da Galileia, a uma jovem virgem chamada Maria, prometida em casamento a José, da casa de Davi. O anjo entrou onde ela estava e disse: “Alegra-te, cheia de graça, o Senhor está contigo!” Maria ficou perturbada com essas palavras e se perguntava que saudação seria aquela.", "O anjo a tranquilizou: “Não tenhas medo, Maria, porque encontraste graça diante de Deus. Conceberás e darás à luz um filho, e lhe porás o nome de Jesus. Ele será grande, será chamado Filho do Altíssimo, e o Senhor Deus lhe dará o trono de Davi, seu pai. Reinará para sempre, e seu reino não terá fim.”", "Maria perguntou: “Como será isso, se não conheço homem algum?” Gabriel respondeu: “O Espírito Santo virá sobre ti, e o poder do Altíssimo te cobrirá com sua sombra. Por isso o santo que nascer será chamado Filho de Deus. Também Isabel, tua parente, concebeu um filho na velhice, e já está no sexto mês aquela que diziam ser estéril, pois para Deus nada é impossível.”", "Então Maria disse: “Eis aqui a serva do Senhor; faça-se em mim segundo a tua palavra.” E o anjo se retirou."], "pedidos": ["Maria, tu que não entendeste tudo e mesmo assim disseste “faça-se”, ensina-me a servir a Deus sem exigir explicações, com o amor de quem confia, e a me reconhecer pequeno diante dos planos dele.", "Senhor, abençoa as gestantes e as mães que esperam um filho com medo ou com alegria.", "Que eu também diga sim aos teus planos, mesmo sem entender tudo.", "Que eu também diga sim aos teus planos, mesmo sem compreender todos os caminhos.", "Senhor, abençoa as mães que esperam um filho, com alegria ou com medo.", "Quero dizer “sim” à tua vontade, mesmo quando eu não entender tudo.", "Senhor, dá-me um coração disponível como o de Maria para dizer 'sim' aos teus planos, mesmo quando eu não entender tudo.", "Ajuda-me a confiar que nada é impossível para Ti nos momentos difíceis da minha vida.", "Ensina-me a ouvir a tua voz no silêncio do dia a dia e a responder com fé e coragem.", "Abençoa minha família para que nossa casa seja um lugar de paz, respeito e acolhimento da tua vontade."]}, {"profunda": ["Naqueles dias, Maria se pôs a caminho e foi depressa às montanhas, a uma cidade de Judá. Entrou na casa de Zacarias e saudou Isabel. Mal Isabel ouviu a saudação de Maria, a criança estremeceu em seu ventre, e Isabel ficou cheia do Espírito Santo.", "Em alta voz, exclamou: “Bendita és tu entre as mulheres, e bendito é o fruto do teu ventre! Como posso merecer que a mãe do meu Senhor venha me visitar? Pois assim que tua saudação chegou aos meus ouvidos, a criança saltou de alegria em meu ventre. Feliz aquela que acreditou, porque se cumprirá o que o Senhor lhe disse!”", "Então Maria proclamou: “A minha alma engrandece o Senhor, e o meu espírito exulta em Deus, meu Salvador, porque olhou para a humildade de sua serva. Doravante todas as gerações me chamarão bem-aventurada, porque o Poderoso fez em mim maravilhas: santo é o seu nome! Sua misericórdia se estende de geração em geração sobre os que o temem. Derrubou os poderosos de seus tronos e elevou os humildes; encheu de bens os famintos e despediu os ricos de mãos vazias.”", "Maria ficou com Isabel cerca de três meses e depois voltou para casa."], "pedidos": ["Maria, que atravessaste as montanhas para servir Isabel sem esperar ser chamada, faz-me perceber quem precisa de mim hoje e ir ao seu encontro com amor, ficando o tempo que for preciso, como ficaste três meses.", "Que eu me coloque a serviço, como Maria se colocou, sem esperar ser chamado.", "Que a minha alegria de ter Jesus contagie quem está cansado ao meu redor.", "Que eu me coloque a serviço do próximo com prontidão, assim como Maria se colocou.", "Que a alegria da presença de Jesus em minha vida contagie quem está desanimado ao meu redor.", "Senhor, que eu me ponha a servir o próximo, sem esperar ser chamado.", "Senhor, dá-me olhos atentos para perceber quem precisa da minha ajuda hoje, assim como Maria foi ao encontro de Isabel.", "Coloca alegria verdadeira no meu coração para servir às pessoas sem esperar nada em troca.", "Abençoa todas as mães, gestantes e crianças da minha família, protegendo cada vida com teu amor.", "Que a minha presença leve paz e esperança para dentro da minha casa e do meu trabalho."]}, {"profunda": ["Naqueles dias, o imperador César Augusto publicou um decreto ordenando o recenseamento de todo o mundo habitado. Todos iam se registrar, cada um em sua cidade. José, por ser da casa e família de Davi, subiu de Nazaré para Belém, na Judeia, a fim de se registrar com Maria, sua esposa, que estava grávida.", "Enquanto estavam ali, completaram-se os dias para o parto. Maria deu à luz seu filho primogênito, envolveu-o em faixas e o deitou numa manjedoura, porque não havia lugar para eles na hospedaria.", "Havia na região pastores que passavam a noite nos campos guardando seus rebanhos. De repente, um anjo do Senhor apareceu diante deles, e a glória do Senhor os envolveu em luz. Eles ficaram muito assustados, mas o anjo disse: “Não tenhais medo! Eis que vos anuncio uma grande alegria para todo o povo: hoje, na cidade de Davi, nasceu para vós o Salvador, que é o Cristo Senhor. Isto vos servirá de sinal: encontrareis um recém-nascido envolto em faixas e deitado numa manjedoura.”", "Subitamente, juntou-se ao anjo uma multidão do exército celeste, louvando a Deus: “Glória a Deus no mais alto dos céus, e paz na terra aos homens por ele amados!”", "Os pastores foram depressa a Belém e encontraram Maria, José e o menino deitado na manjedoura. Contaram o que lhes fora dito, e todos se admiraram. Maria guardava todas essas coisas, meditando-as em seu coração. Os pastores voltaram glorificando e louvando a Deus por tudo o que tinham ouvido e visto."], "pedidos": ["Maria e José, que acolhestes Deus numa manjedoura, livrai-me do desejo de ser notado e ensinai-me a servir em silêncio, com o amor que não precisa de lugar de honra.", "Senhor, nasce no meu coração, ainda que ele seja pobre e desarrumado como uma estrebaria.", "Abençoa as famílias que não têm onde morar e os recém-nascidos do mundo inteiro.", "Abençoa as famílias sem moradia e protege todos os recém-nascidos do mundo.", "Senhor, nasce também no meu coração, ainda que ele seja pobre e desarrumado.", "Menino Jesus, nasce hoje no meu coração e transforma o que está frio ou duro dentro de mim.", "Ensina-me a viver com simplicidade e gratidão, valorizando o amor acima das coisas materiais.", "Olha com carinho pelos mais pobres, pelos que passam frio, fome ou solidão nesta noite.", "Dá-me a humildade dos pastores para reconhecer a tua presença nas coisas simples da vida."]}, {"profunda": ["Quando se completaram os dias da purificação, segundo a Lei de Moisés, Maria e José levaram o menino a Jerusalém para apresentá-lo ao Senhor, como está escrito na Lei: todo primogênito do sexo masculino será consagrado ao Senhor. Ofereceram também o sacrifício prescrito: um par de rolinhas ou dois pombinhos.", "Havia em Jerusalém um homem justo e piedoso chamado Simeão, que esperava a consolação de Israel. O Espírito Santo estava sobre ele e lhe havia revelado que não veria a morte antes de ver o Cristo do Senhor. Movido pelo Espírito, foi ao Templo. Quando os pais trouxeram o menino Jesus, Simeão o tomou nos braços e bendisse a Deus: “Agora, Senhor, podes deixar teu servo ir em paz, segundo a tua palavra, porque meus olhos viram a tua salvação, que preparaste diante de todos os povos: luz para iluminar as nações e glória de teu povo, Israel.”", "O pai e a mãe de Jesus estavam admirados com o que se dizia dele. Simeão os abençoou e disse a Maria: “Este menino será sinal de contradição, e uma espada transpassará a tua alma, para que se revelem os pensamentos de muitos corações.”", "Estava ali também a profetisa Ana, de idade avançada, que não deixava o Templo, servindo a Deus noite e dia em jejum e oração. Chegando naquele momento, louvava a Deus e falava do menino a todos os que esperavam a libertação de Jerusalém."], "pedidos": ["Maria e José, que oferecestes o Menino sem reter nada, ensinai-me a entregar a Deus o que mais amo, com humildade, e a continuar amando mesmo quando a dor chegar como espada.", "Senhor, eu te apresento meus filhos, minha família e minha vida. Faz de tudo isto o que quiseres.", "Dá-me a serenidade de Maria diante do que eu não posso mudar.", "Senhor, eu te apresento minha vida e minha família: faz de nós o que for da tua vontade.", "Concede-me a serenidade de Maria diante das provações que não posso alterar.", "Senhor, eu te apresento a minha família e a minha vida; faze delas o que quiseres.", "Senhor, consagro a Ti a minha vida, minha família e todos os meus planos de hoje.", "Dá-me paciência e fé para esperar o teu tempo agir, como o velho Simeão esperou com confiança.", "Fortalece meu coração nas horas de dor ou preocupação, sabendo que Tu caminhas comigo.", "Que a tua luz ilumine minhas decisões para que eu escolha sempre o caminho do bem."]}, {"profunda": ["Todos os anos, os pais de Jesus iam a Jerusalém para a festa da Páscoa. Quando Jesus completou doze anos, subiram como de costume. Terminados os dias da festa, voltaram, mas o menino Jesus ficou em Jerusalém sem que os pais percebessem. Pensando que ele estivesse na caravana, caminharam um dia inteiro, procurando-o entre parentes e conhecidos.", "Não o encontrando, voltaram a Jerusalém à sua procura. Depois de três dias, encontraram-no no Templo, sentado entre os doutores, ouvindo-os e fazendo-lhes perguntas. Todos os que o ouviam ficavam admirados com sua inteligência e suas respostas.", "Ao vê-lo, seus pais ficaram espantados, e sua mãe lhe disse: “Filho, por que fizeste isso conosco? Teu pai e eu te procurávamos aflitos.” Ele respondeu: “Por que me procuráveis? Não sabíeis que devo estar na casa de meu Pai?” Mas eles não compreenderam o que lhes dizia.", "Desceu então com eles para Nazaré e lhes era submisso. Sua mãe guardava todas essas coisas em seu coração. E Jesus crescia em sabedoria, em estatura e em graça diante de Deus e dos homens."], "pedidos": ["Maria e José, que procurastes Jesus por três dias sem desistir, ajudai-me a buscá-lo com o mesmo amor quando eu o perder de vista, e a obedecer-lhe com a humildade com que ele obedeceu em Nazaré.", "Que eu volte correndo para o Senhor sempre que me perder na caminhada.", "Ajuda os pais que procuram um filho perdido, e os filhos que se afastaram da fé.", "Ajuda os pais que procuram filhos perdidos e os jovens que se afastaram da verdade.", "Quando me afasto de ti, Senhor, faze que eu volte depressa para o teu encontro.", "Ajuda os pais que sofrem por um filho perdido, e acolhe os que se afastaram da fé.", "Jesus, quando eu me sentir perdido ou distante de Ti, ajuda-me a te encontrar na oração e na Igreja.", "Abençoa os pais que se preocupam com os filhos e dá sabedoria e diálogo às famílias.", "Ensina-me a colocar Deus em primeiro lugar na minha vida, sem deixar de amar e cuidar dos meus.", "Dá-me um coração humilde para aprender sempre mais sobre a tua Palavra."]}, {"profunda": ["Naquele tempo, Jesus veio da Galileia ao rio Jordão para ser batizado por João. Mas João queria impedi-lo, dizendo: “Eu é que preciso ser batizado por ti, e tu vens a mim?” Jesus respondeu: “Deixa por enquanto, pois convém que assim cumpramos toda a justiça.” Então João consentiu.", "Depois de batizado, Jesus saiu da água. Enquanto orava, os céus se abriram, e ele viu o Espírito de Deus descer como uma pomba e vir sobre ele. E uma voz do céu disse: “Tu és o meu Filho amado, em quem me comprazo.”"], "pedidos": ["Jesus, que entraste na água sem precisar de perdão para te unires a nós, renova em mim a graça do meu batismo e converte meu coração, para que eu viva como filho amado do Pai.", "João batizava com água, mas tu batizas com o Espírito. Batiza-me, Senhor, e faz de mim uma obra nova.", "Renova em mim a graça do meu batismo.", "Renova em mim a graça e os compromissos do meu próprio batismo.", "João batizava com água; batiza-me também com o teu Espírito Santo, Senhor.", "Renova em mim a graça do meu batismo e faz de mim uma nova criatura.", "Senhor, renova em mim a graça do meu Batismo e afasta todo pecado que me distancia de Ti.", "Enche o meu coração com a força do Espírito Santo para viver como verdadeiro filho de Deus.", "Ajuda-me a lembrar, nos dias difíceis, que sou amado por Ti e que Tu caminhas ao meu lado.", "Dá-me coragem para testemunhar a minha fé com atitudes de bondade, honestidade e paz."]}, {"profunda": ["Três dias depois, houve um casamento em Caná da Galileia, e a mãe de Jesus estava lá. Jesus também foi convidado com seus discípulos. Faltou vinho, e a mãe de Jesus lhe disse: “Eles não têm mais vinho.” Jesus respondeu: “Mulher, que temos nós com isso? Minha hora ainda não chegou.” Sua mãe disse aos serventes: “Fazei tudo o que ele vos disser.”", "Havia ali seis talhas de pedra, usadas para as purificações dos judeus, com capacidade de duas a três medidas cada uma. Jesus disse: “Enchei as talhas de água.” Eles as encheram até a borda. Então disse: “Agora tirai e levai ao mestre-sala.” Eles levaram.", "O mestre-sala provou a água transformada em vinho, sem saber de onde vinha, embora os serventes soubessem. Chamou o noivo e disse: “Todos servem primeiro o vinho bom e, depois que os convidados bebem, o pior. Tu guardaste o vinho bom até agora!”", "Este foi o primeiro sinal de Jesus, em Caná da Galileia. Ele manifestou sua glória, e seus discípulos creram nele."], "pedidos": ["Jesus, transforma em vinho novo a água morna da minha vida e converte meu coração, para que eu faça, como os serventes, tudo o que me disseres, mesmo sem entender o porquê.", "Como nas bodas de Caná, transforma também o meu coração, Senhor.", "Maria, leva a Jesus as faltas da minha casa, da minha família e do meu casamento.", "Maria, leva a Jesus as necessidades e carências da minha família e do meu lar.", "Senhor, como transformaste a água em vinho, transforma também o meu coração.", "Senhor, quando faltar alegria, paciência ou esperança na minha casa, transforma a nossa água em vinho novo.", "Virgem Maria, intercede pelas necessidades da minha família que muitas vezes nem sei explicar com palavras.", "Ensina-me a fazer tudo o que Jesus pedir, confiando que Ele cuida dos detalhes da minha vida.", "Abençoa os casamentos e as famílias, renovando o amor, o perdão e a união entre todos."]}, {"profunda": ["Depois que João foi preso, Jesus foi à Galileia proclamando o Evangelho de Deus: “O tempo se cumpriu, o Reino de Deus está próximo. Convertei-vos e crede no Evangelho.”", "Vendo as multidões, subiu à montanha, sentou-se, e os discípulos se aproximaram. Então ensinou: “Bem-aventurados os pobres em espírito, porque deles é o Reino dos céus. Bem-aventurados os mansos, porque herdarão a terra. Bem-aventurados os que choram, porque serão consolados. Bem-aventurados os que têm fome e sede de justiça, porque serão saciados. Bem-aventurados os misericordiosos, porque alcançarão misericórdia. Bem-aventurados os puros de coração, porque verão a Deus. Bem-aventurados os pacificadores, porque serão chamados filhos de Deus.”", "Em Cafarnaum, quatro homens trouxeram a Jesus um paralítico numa maca. Como não conseguiam chegar até ele por causa da multidão, abriram o telhado e desceram o leito. Vendo a fé deles, Jesus disse ao paralítico: “Filho, teus pecados estão perdoados.” E depois: “Levanta-te, toma a tua maca e vai para casa.” O homem se levantou, pegou a maca e saiu diante de todos, que glorificavam a Deus."], "pedidos": ["Jesus, como o paralítico levado pelos amigos, cura-me do que me paralisa; converte meu coração à tua Palavra e renova em mim o desejo de viver as bem-aventuranças.", "Senhor, eu quero me converter e viver para te agradar aqui, para um dia estar contigo no céu.", "Perdoa meus pecados e dá-me a coragem de recomeçar.", "Perdoa meus pecados e concede-me a coragem e a graça de recomeçar a cada dia.", "Senhor, converte o meu coração todos os dias e ajuda-me a abandonar tudo o que não vem de Ti.", "Dá-me um coração manso, paciente e pronto para perdoar quem me machucou.", "Faz de mim um instrumento de paz onde houver briga, fofoca ou divisão.", "Aumenta a minha fé no Evangelho para que eu viva o amor ao próximo na prática."]}, {"profunda": ["Cerca de oito dias depois dessas palavras, Jesus tomou consigo Pedro, Tiago e João e subiu ao monte para rezar. Enquanto rezava, seu rosto mudou de aparência e suas vestes ficaram brancas e resplandecentes como a luz.", "E eis que dois homens conversavam com ele: Moisés e Elias, que apareceram em glória e falavam de sua partida, que ele iria cumprir em Jerusalém. Pedro e seus companheiros estavam pesados de sono, mas, ao despertarem, viram a glória de Jesus e os dois homens ao seu lado.", "Quando eles iam se afastando, Pedro disse: “Mestre, como é bom estarmos aqui! Façamos três tendas: uma para ti, uma para Moisés e outra para Elias.” Mal falava, uma nuvem luminosa os cobriu, e os discípulos ficaram com medo ao entrar na nuvem. Da nuvem saiu uma voz: “Este é o meu Filho, o Escolhido; escutai-o!”", "Quando a voz cessou, Jesus estava sozinho. Ele tocou nos discípulos caídos de medo e disse: “Levantai-vos, não tenhais medo.” Eles ficaram em silêncio e, naqueles dias, não contaram a ninguém o que haviam visto."], "pedidos": ["Jesus, que mostraste tua glória antes da cruz, converte meu coração para escutar-te acima de todas as vozes e renova minha esperança quando eu descer do monte e voltar ao dia a dia.", "Senhor, nas minhas noites escuras, lembra-me da luz que já vi em ti.", "Ensina-me a ouvir-te de verdade, mais do que a falar.", "Ensina-me a ouvir a tua voz com fidelidade no silêncio da minha oração.", "Senhor, nos momentos de cansaço e dúvida, mostra-me a tua luz para que eu não perca o ânimo.", "Ajuda-me a subir ao monte da oração todos os dias, nem que seja por alguns minutos de silêncio contigo.", "Dá-me forças para descer do momento de oração e enfrentar os desafios do dia sem medo.", "Ensina-me a ouvir a voz de Jesus acima do barulho e das preocupações do mundo."]}, {"profunda": ["Chegada a hora, Jesus se sentou à mesa com os apóstolos e lhes disse: “Desejei ardentemente comer convosco esta Páscoa antes de sofrer.” Sabendo que havia chegado a sua hora de passar deste mundo ao Pai, tendo amado os seus, amou-os até o fim. Levantou-se da mesa, tirou o manto, cingiu-se com uma toalha, derramou água numa bacia e começou a lavar os pés dos discípulos. Disse-lhes: “Dei-vos o exemplo, para que também façais como eu fiz.”", "Durante a ceia, tomou o pão, deu graças, partiu-o e o deu a eles, dizendo: “Isto é o meu corpo, que é dado por vós; fazei isto em memória de mim.” Do mesmo modo, depois da ceia, tomou o cálice e disse: “Este cálice é a nova aliança no meu sangue, que é derramado por vós.”"], "pedidos": ["Jesus, que te deste em pão e lavaste os pés dos discípulos, converte meu coração para receber-te com fé em cada comunhão e renova em mim o desejo de servir até o fim.", "Senhor, dá-me deste pão e deste vinho, pois eu quero viver em comunhão contigo.", "Eu não sou digno de que entres em minha morada, mas dizei só uma palavra e serei salvo.", "Senhor, dá-me deste Pão da Vida e deste Vinho de Salvação, pois quero viver em comunhão contigo.", "Jesus, aumenta o meu amor pela Eucaristia e dá-me sempre sede de te receber com o coração limpo.", "Ensina-me a servir as pessoas com humildade, assim como lavaste os pés dos teus amigos.", "Abençoa os padres e todos os que servem no altar e cuidam do teu povo.", "Faz da minha casa uma mesa de partilha, gratidão e perdão."]}, {"profunda": ["Depois da ceia, Jesus saiu e foi, como de costume, para o Monte das Oliveiras, e os discípulos o seguiram. Chegando a um lugar chamado Getsêmani, disse-lhes: “Sentai-vos aqui enquanto eu vou ali rezar.” Levou consigo Pedro, Tiago e João e começou a sentir tristeza e angústia. Disse-lhes: “A minha alma está triste até a morte; ficai aqui e vigiai comigo.”", "Afastou-se um pouco, caiu com o rosto em terra e rezou: “Pai meu, se é possível, afasta de mim este cálice! Contudo, não seja como eu quero, mas como tu queres.” Apareceu-lhe então um anjo do céu para confortá-lo. Em agonia, rezava com mais insistência, e seu suor tornou-se como gotas de sangue que corriam até o chão.", "Voltando aos discípulos, encontrou-os adormecidos de tristeza. Disse a Pedro: “Então não pudestes vigiar uma hora comigo? Vigiai e orai para não cairdes em tentação; o espírito está pronto, mas a carne é fraca.” Retirou-se pela segunda e pela terceira vez, rezando as mesmas palavras. Depois voltou e disse: “Levantai-vos, vamos! Eis que chegou aquele que me vai entregar.”"], "pedidos": ["Jesus, perdoa-me por ter dormido quando devia vigiar contigo, e dá-me arrependimento sincero e a coragem de dizer “seja feita a tua vontade” quando o cálice for pesado.", "Senhor, quando tu me procuraste eu estava dormindo. Perdoa-me.", "Dá-me um coração que vigie e reze contigo, principalmente quando o medo chegar.", "Senhor, quando tu me procuraste no silêncio da noite, eu estava adormecido no pecado. Perdoa-me.", "Dá-me um coração vigilante que reze contigo nas horas de medo, solidão e tentação.", "Senhor, quando a angústia e o medo apertarem o meu peito, segura a minha mão e não me deixes cair.", "Dá-me força para rezar e vigiar, mesmo quando o corpo e a mente estiverem cansados.", "Ensina-me a dizer com sinceridade: 'seja feita a tua vontade', confiando no teu amor de Pai.", "Conforta hoje todas as pessoas que passam por tristeza profunda, ansiedade ou solidão."]}, {"profunda": ["Levaram Jesus de Caifás ao pretório, ainda de madrugada. Pilatos saiu e perguntou: “Que acusação trazeis contra este homem?” Interrogou Jesus e, voltando aos judeus, disse: “Não encontro nele crime algum.” Mas, como era costume soltar um prisioneiro na Páscoa, ofereceu à multidão a escolha entre Jesus e Barrabás, um bandido. A multidão, instigada pelos chefes, gritou: “Solta-nos Barrabás!”", "Pilatos insistiu: “Que farei então de Jesus, chamado Cristo?” Todos gritaram: “Seja crucificado!” Ele perguntou: “Que mal fez?” Mas gritavam ainda mais forte: “Seja crucificado!” Vendo que nada conseguia e que o tumulto aumentava, Pilatos pediu água e lavou as mãos diante da multidão, dizendo: “Estou inocente do sangue deste justo; isso é convosco.”", "Soltou Barrabás e, depois de mandar flagelar Jesus, entregou-o para ser crucificado. Jesus, o inocente, o Filho de Deus, foi despido e açoitado; seu corpo ficou ferido, e as chagas se abriram em sofrimento, silenciosa e voluntariamente oferecidas pelos nossos pecados. “Pelas suas chagas fomos curados”, anunciara o profeta."], "pedidos": ["Jesus, que foste ferido por mim, perdoa os pecados da carne e do egoísmo que abriram tuas chagas, e dá-me um arrependimento que se transforme em mudança de vida.", "Por mim, o Senhor derramou seu sangue, sangue inocente e santo. Perdoa-me, meu Deus, pois tu não merecias isto.", "Senhor, tem piedade de mim e de todos os que sofrem violência e injustiça.", "Senhor, o teu corpo foi maltratado por mim; perdoa-me, meu Deus.", "Tem piedade de todos os que hoje sofrem violência e injustiça.", "Jesus, cura as feridas da minha alma e limpa o meu coração de todo egoísmo e maldade.", "Dá-me paciência e mansidão para suportar as dificuldades sem devolver o mal com o mal.", "Olha pelos doentes e por todos os que sofrem dores físicas neste momento, trazendo alívio e cura.", "Ajuda-me a cuidar do meu corpo e da minha mente como templos do teu Espírito."]}, {"profunda": ["Os soldados do governador levaram Jesus para dentro do pretório e reuniram toda a coorte em volta dele. Tiraram-lhe as vestes e puseram-lhe um manto vermelho. Depois, trançaram uma coroa de espinhos e a colocaram sobre sua cabeça; na mão direita, puseram-lhe um caniço.", "Dobrando os joelhos diante dele, zombavam: “Salve, rei dos judeus!” Cuspiam nele, tomavam o caniço e batiam-lhe na cabeça. Os espinhos feriam sua fronte, e o sangue escorria pelo seu rosto. O Rei do universo suportava, em silêncio e mansidão, a zombaria dos homens.", "Pilatos saiu de novo e disse: “Vou trazê-lo para fora, para que saibais que não encontro nele crime algum.” Jesus saiu, com a coroa de espinhos e o manto vermelho. Pilatos disse: “Eis o homem!”"], "pedidos": ["Jesus, coroado de espinhos, perdoa-me o orgulho e as palavras que feriram o próximo; arrependido, peço-te que reines mansamente em meu coração.", "Senhor, eu me arrependo dos meus pecados e da dor que te fiz sofrer.", "Cura minha língua e meu orgulho, para que eu jamais zombe de quem sofre.", "Senhor, eu me arrependo profundamente dos meus pecados e de toda a dor que fiz o teu coração sofrer.", "Cura minha língua e livra-me do orgulho, para que eu jamais zombe ou julgue aquele que sofre.", "Arrependo-me, Senhor, da dor que causei ao teu coração.", "Tira de mim o orgulho e a zombaria; ensina-me a respeitar quem sofre.", "Senhor, perdoa meus pensamentos de orgulho, vaidade e julgamento contra os outros.", "Dá-me serenidade quando eu for criticado, injustiçado ou mal compreendido.", "Reina nos meus pensamentos para que minha mente seja cheia de paz e caridade.", "Ensina-me a guardar o silêncio diante das provocações, confiando que Tu defendes quem é justo."]}, {"profunda": ["Quando o levavam, tomaram um certo Simão de Cirene, que voltava do campo, e puseram-lhe a cruz nos ombros para que a carregasse atrás de Jesus. Jesus, ferido e exausto, carregando a cruz, saiu para o lugar chamado Calvário, em hebraico Gólgota.", "Seguia-o uma grande multidão do povo e mulheres que batiam no peito e lamentavam por ele. Jesus se voltou para elas e disse: “Filhas de Jerusalém, não choreis por mim; chorai antes por vós mesmas e por vossos filhos.” Levavam também com ele outros dois malfeitores para serem executados.", "A tradição recorda que Maria, sua mãe, o encontrou pelo caminho, e seus olhares, cheios de dor e amor, se cruzaram no silêncio. Jesus caminhava para dar a vida, passo a passo, sob o peso da cruz que era o peso dos pecados de toda a humanidade."], "pedidos": ["Jesus, que caíste e te levantaste carregando a cruz, perdoa-me quando fujo da minha ou jogo meu peso sobre os outros, e dá-me arrependimento para te seguir cada dia.", "Tu carregaste uma pesada cruz, e eu me queixo de uma pequena provação. Perdoa-me, Senhor.", "Quero ser forte para ti, como foste forte por mim.", "Tu carregaste uma pesada cruz por minha causa, enquanto eu reclamo de pequenas provações: perdoa-me, Senhor.", "Quero ser forte para ti como foste forte por mim: ajuda-me a carregar a minha cruz a cada dia.", "Tu carregaste a tua cruz por mim, enquanto eu me queixo de uma pequena provação; perdoa-me.", "Ajuda-me a ser forte e a carregar com amor a minha cruz de cada dia.", "Jesus, ajuda-me a carregar a minha cruz de cada dia sem reclamar e sem perder a esperança.", "Quando eu cair nas minhas fraquezas, dá-me a graça de levantar logo e recomeçar contigo.", "Coloca no meu caminho pessoas boas para me ajudar, e faz de mim um apoio para quem precisa.", "Dá força a quem carrega cruzes pesadas de doença, luto ou desemprego."]}, {"profunda": ["Chegando ao lugar chamado Calvário, crucificaram Jesus e os malfeitores, um à direita e outro à esquerda. Jesus dizia: “Pai, perdoa-lhes, porque não sabem o que fazem.” Os soldados repartiram suas vestes, lançando sortes. O povo estava ali, olhando, e os chefes zombavam: “Salvou os outros; salve-se a si mesmo, se é o Cristo de Deus!”", "Um dos malfeitores o insultava, mas o outro o repreendeu: “Nós sofremos com justiça, mas este nada fez de mal.” E disse: “Jesus, lembra-te de mim quando entrares no teu Reino.” Jesus lhe respondeu: “Em verdade te digo: hoje estarás comigo no Paraíso.”", "Junto à cruz de Jesus estavam sua mãe, a irmã dela, Maria de Cléofas, e Maria Madalena. Vendo sua mãe e, perto dela, o discípulo que amava, Jesus disse a ela: “Mulher, eis aí o teu filho.” Depois disse ao discípulo: “Eis aí a tua mãe.” E desde aquela hora o discípulo a recebeu em sua casa.", "Do meio-dia às três da tarde, houve trevas sobre toda a terra, porque o sol se escureceu. Jesus clamou: “Tenho sede.” Tendo provado o vinagre, disse: “Está consumado.” E, com um grande grito: “Pai, em tuas mãos entrego o meu espírito.” Inclinando a cabeça, expirou. O véu do Templo se rasgou ao meio."], "pedidos": ["Jesus, perdoa-me como perdoaste o bom ladrão que se arrependeu na última hora; lembra-te de mim no teu Reino e dá-me um coração contrito, para que eu também ouça: “hoje estarás comigo no Paraíso.”", "Senhor, tu morreste injustamente por minha culpa, minha tão grande culpa.", "Envergonho-me dos meus pecados e quero não mais cometê-los.", "Que morra em mim todo mal e tudo o que fere o teu coração.", "Senhor, tu morreste injustamente por minha culpa, minha tão grande culpa: envergonho-me dos meus pecados.", "Morreste inocente por minha culpa; envergonho-me dos meus pecados e quero abandoná-los.", "Jesus, aos pés da tua cruz entrego as minhas culpas, os meus medos e todas as pessoas que amo.", "Ensina-me a perdoar de verdade quem me feriu, assim como perdoaste na cruz.", "Recebe no teu amor os nossos familiares e amigos falecidos, dando a eles o descanso eterno.", "Obrigado por me amares até o fim e nunca desistires de mim."]}, {"profunda": ["Passado o sábado, ao amanhecer do primeiro dia da semana, Maria Madalena e a outra Maria foram ver o sepulcro. De repente, houve um grande terremoto: um anjo do Senhor desceu do céu, rolou a pedra e sentou-se sobre ela. Seu aspecto era como o relâmpago, e suas vestes brancas como a neve. Os guardas, tomados de medo, ficaram como mortos.", "O anjo disse às mulheres: “Não tenhais medo. Sei que procurais Jesus, o crucificado. Não está aqui, ressuscitou, como havia dito. Vinde ver o lugar onde ele estava. Ide depressa e dizei aos seus discípulos que ele ressuscitou dos mortos.”", "Maria Madalena ficou chorando junto ao sepulcro. Viu Jesus em pé, mas não o reconheceu, pensando que fosse o jardineiro. Jesus lhe disse: “Maria!” Ela se voltou e exclamou: “Rabuni!”, que quer dizer Mestre. Ele lhe disse: “Vai a meus irmãos e dize-lhes: subo para meu Pai e vosso Pai, meu Deus e vosso Deus.” Ela foi anunciar aos discípulos: “Vi o Senhor!”"], "pedidos": ["Jesus ressuscitado, agradeço-te por teres vencido a morte e chamado Madalena pelo nome; chama-me também, e faz de mim um santo que vive como quem já ressuscitou.", "O Senhor ressuscitou! Aleluia! Ressuscita também a minha alma, para que, a partir de hoje, eu viva uma vida nova em ti.", "Chama-me pelo nome, Senhor, toda vez que eu me sentir perdido.", "Chama-me pelo meu nome, Senhor, toda vez que eu me sentir perdido ou sem esperança.", "O Senhor ressuscitou! Aleluia! Ressuscita também a minha alma e dá-me uma vida nova.", "Jesus ressuscitado, renova a esperança dentro de mim e tira toda tristeza sem sentido do meu coração.", "Ajuda-me a acreditar que, contigo, toda sexta-feira de dor tem um domingo de vitória.", "Leva a luz da tua ressurreição para dentro da minha família e para os meus projetos.", "Dá-me coragem para viver uma vida nova, deixando para trás o homem velho do pecado."]}, {"profunda": ["Durante quarenta dias, Jesus apareceu aos discípulos e lhes falou do Reino de Deus. Reunidos, perguntaram-lhe: “Senhor, é agora que vais restaurar o reino de Israel?” Ele respondeu: “Não vos cabe saber os tempos que o Pai determinou. Mas recebereis uma força, a do Espírito Santo, que descerá sobre vós, e sereis minhas testemunhas em Jerusalém, em toda a Judeia e Samaria e até os confins da terra.”", "Levou-os até perto de Betânia e, erguendo as mãos, abençoou-os. Enquanto os abençoava, afastou-se deles e foi elevado ao céu. Uma nuvem o ocultou aos olhos deles. Eles ficaram com os olhos fixos no céu, quando dois homens vestidos de branco lhes disseram: “Homens da Galileia, por que ficais olhando para o céu? Esse Jesus, que foi levado para o céu, virá do mesmo modo como o vistes partir.”", "Os discípulos se prostraram diante dele e voltaram a Jerusalém com grande alegria, e estavam sempre no Templo, louvando e bendizendo a Deus."], "pedidos": ["Jesus, agradeço-te por subires ao Pai para nos preparar lugar e por ficares conosco todos os dias; concede-me a santidade de buscar as coisas do alto sem deixar de servir na terra.", "Senhor, tu cumpriste tua missão aqui na terra e voltaste ao Pai. Guia nossos corações para que um dia também estejamos contigo no céu.", "Faz de mim uma testemunha tua onde eu estiver.", "Faz de mim uma testemunha viva e corajosa do teu amor onde quer que eu esteja.", "Tu voltaste para o Pai; guia o meu coração, para que um dia eu esteja contigo no céu.", "Faze de mim uma testemunha tua, onde quer que eu esteja.", "Senhor, ajuda-me a olhar para o céu e não me prender apenas às preocupações passageiras deste mundo.", "Dá-me força para ser tua testemunha em casa, no trabalho e com os amigos.", "Que eu viva cada dia com os pés no chão, fazendo o bem, mas com o coração voltado para Ti.", "Abençoa minha caminhada para que um dia eu também chegue à casa do Pai."]}, {"profunda": ["Quando chegou o dia de Pentecostes, todos estavam reunidos no mesmo lugar, com Maria, a mãe de Jesus. De repente, veio do céu um ruído, como o soprar de um vento forte, e encheu toda a casa onde se encontravam. Apareceram-lhes línguas como de fogo, que se repartiram e pousaram sobre cada um deles. Todos ficaram cheios do Espírito Santo e começaram a falar em outras línguas, conforme o Espírito lhes concedia que falassem.", "Havia em Jerusalém judeus piedosos vindos de todas as nações. Ouvindo o ruído, a multidão se reuniu, confusa, porque cada um os ouvia falar na sua própria língua. Admirados, perguntavam: “Não são galileus todos esses que falam? Como os ouvimos falar cada um em nossa língua materna, anunciando as maravilhas de Deus?”", "Pedro, de pé com os Onze, levantou a voz e anunciou a todos que Jesus, o crucificado, Deus o fez Senhor e Cristo. Naquele dia, cerca de três mil pessoas foram batizadas e acrescentadas à Igreja."], "pedidos": ["Espírito Santo, agradeço-te por habitares em mim e conduzires a Igreja; vem com o teu fogo, torna-me santo e corajoso para dar testemunho de Jesus.", "Vem, Espírito Santo, e acende em mim o fogo do teu amor.", "Ressuscita também os corações de quem se sente morto, de quem perdeu a esperança. Dá-lhes um sopro novo.", "Vem, Espírito Santo, e acende no meu coração o fogo divino do teu amor.", "Ressuscita os corações daqueles que perderam a esperança, dando-lhes um novo sopro de vida espiritual.", "Ressuscita a esperança dos que se sentem mortos; sopra um vento novo sobre eles.", "Vem, Espírito Santo, renova a minha fé, acende o amor no meu coração e tira todo medo de mim.", "Dá-me sabedoria para falar as palavras certas e paciência para ouvir quem precisa.", "Derrama os teus dons sobre a Igreja, sobre o Papa, os bispos, os padres e toda a minha comunidade.", "Une a minha família no amor e afasta toda briga, mágoa ou desânimo."]}, {"profunda": ["A Escritura não descreve o fim da vida terrena de Maria; a Igreja o proclama pela Tradição, definida como dogma em 1950: Maria, terminado o curso de sua vida, foi elevada em corpo e alma à glória do céu. Os textos bíblicos iluminam esse mistério.", "Maria já cantara no Magnificat: “O Poderoso fez em mim maravilhas: santo é o seu nome!” Aquela que carregou o Filho de Deus em seu ventre, que o acompanhou até o pé da cruz e que perseverou em oração com os apóstolos no Cenáculo não conheceu a corrupção do sepulcro. O Salmo canta: “À tua direita está a rainha, adornada de ouro de Ofir.” E o Apocalipse mostra: “Um grande sinal apareceu no céu: uma mulher vestida de sol, com a lua debaixo dos pés e sobre a cabeça uma coroa de doze estrelas.”", "Com corpo glorioso, Maria foi recebida por seu Filho na alegria do Pai, primeira discípula a participar plenamente da vitória de Cristo sobre a morte, sinal de esperança para todos os que creem."], "pedidos": ["Deus Pai, agradeço-te por teres levado Maria em corpo e alma à glória, sinal da nossa ressurreição; por sua intercessão, concede-me a santidade para um dia estar contigo.", "Mãe, ensina-me a guardar no coração as coisas de Deus.", "Faz-me viver de tal modo que um dia eu também chegue ao céu.", "Mãe Santíssima, ensina-me a guardar e meditar as coisas de Deus no silêncio do meu coração.", "Faze-me viver de tal modo na graça divina que um dia eu também alcance a glória do céu.", "Mãe, ensina-me a guardar as palavras do Senhor no meu coração.", "Faze que eu viva de tal modo que, um dia, possa também alcançar o céu.", "Virgem Maria, nossa Mãe querida, olha por mim lá do céu e guia os meus passos no caminho do bem.", "Ensina-me a viver uma vida simples e fiel a Deus para que um dia eu esteja contigo na glória.", "Cobre a minha família com o teu manto de proteção, livrando-nos de todo perigo do corpo e da alma.", "Na hora da minha partida deste mundo, vem me buscar e me leva até Jesus."]}, {"profunda": ["A coroação de Maria, como a Assunção, repousa na fé da Igreja e é iluminada pela Palavra de Deus. O anjo a saudou: “Alegra-te, cheia de graça, o Senhor está contigo!” Isabel exclamou: “Bendita és tu entre as mulheres!” E a própria Maria profetizou: “Doravante todas as gerações me chamarão bem-aventurada.”", "A Mãe do Rei dos reis, Jesus, cujo reino não terá fim, participa de sua realeza. O Apocalipse contempla a mulher vestida de sol, coroada de doze estrelas, e o Salmo celebra a rainha ao lado do rei. Maria é rainha não pelo poder, mas pelo serviço humilde: a serva do Senhor é coroada como Mãe e intercessora de todos os que Jesus lhe confiou aos pés da cruz.", "O céu inteiro a aclama: Rainha dos anjos, dos patriarcas, dos profetas, dos apóstolos, dos mártires e de todos os santos."], "pedidos": ["Santíssima Trindade, agradeço-vos por terdes coroado Maria e a dado por Mãe; Maria, Rainha do céu, alcança-me a santidade e a perseverança final para receber contigo a coroa da glória.", "Maria, coroada Mãe de Deus e minha, minha mãe e rainha, intercede por mim, cuida de mim e guarda-me de todo mal.", "Mãe, cuida dos pobres, dos desempregados, dos doentes e das almas do purgatório.", "Protege-nos dos perigos deste mundo.", "Mãe, cuida dos pobres, dos doentes, dos aflitos e das almas do purgatório, protegendo-nos dos perigos deste mundo.", "Rainha minha, intercede por mim, guarda-me e defende-me de todo mal.", "Cuida dos pobres, dos desempregados, dos doentes e das almas do purgatório; protege-nos neste caminho.", "Rainha do céu e da terra, intercede junto a Jesus pelas intenções mais difíceis que trago no coração.", "Abençoa o nosso Brasil e o mundo inteiro com paz, justiça e fraternidade.", "Ajuda-me a perseverar na oração do Santo Terço todos os dias da minha vida.", "Que Jesus reine para sempre na minha casa, no meu trabalho e no meu coração."]}];
+const SANTOS = ["Nossa Senhora Aparecida", "Nossa Senhora de Fátima", "Nossa Senhora de Lourdes", "Nossa Senhora das Graças", "Nossa Senhora do Carmo", "Nossa Senhora Auxiliadora", "São José", "São Miguel Arcanjo", "Santa Teresinha do Menino Jesus", "São Francisco de Assis", "Santo Antônio de Pádua", "São Padre Pio de Pietrelcina", "Santa Rita de Cássia", "São Bento", "Santa Clara de Assis", "São João Paulo II"];
+const D={
+m:[
+/* ---------- GOZOSOS ---------- */
+{g:0,t:"A Anunciação",r:"Lucas 1, 26–38",
+x:[["s","Nazaré, na Galileia. Maria tinha cerca de 14 anos."],
+["n","Na pequena vila de Nazaré, Maria, jovem prometida em casamento a José, cuidava da casa e fiava lã. Um dia, o anjo Gabriel entrou e a saudou: “Alegra-te, cheia de graça, o Senhor está contigo.” Maria assustou-se e ficou a pensar naquelas palavras. Gabriel a acalmou e disse que ela conceberia um filho pelo Espírito Santo, sem homem. Como sinal, anunciou que Isabel, já idosa, também esperava um filho. Maria respondeu com confiança total, e naquele instante o Verbo de Deus fez-se carne."],
+["q","Gabriel: “O Espírito Santo virá sobre ti e o poder do Altíssimo te cobrirá com a sua sombra. Nada é impossível para Deus.”"],
+["q","Maria: “Eis aqui a serva do Senhor; faça-se em mim a tua palavra.”"]],
+p:["Senhor, abençoa as mães que esperam um filho, com alegria ou com medo.","Quero dizer “sim” à tua vontade, mesmo quando eu não entender tudo."]},
+{g:0,t:"A Visitação",r:"Lucas 1, 39–56",
+x:[["s","Montanhas da Judeia, casa de Isabel e Zacarias."],
+["n","Maria partiu depressa para ajudar a sua prima Isabel, já idosa e grávida. Ao chegar e saudá-la, o menino saltou no ventre de Isabel, que ficou cheia do Espírito Santo: “Bendita és tu entre as mulheres, e bendito é o fruto do teu ventre! Donde me vem a honra de visitar a mãe do meu Senhor?” Maria louvou a Deus por olhar para a sua humildade, e ficou cerca de três meses a servir."],
+["q","“A minha alma engrandece o Senhor, e o meu espírito exulta em Deus, meu Salvador, porque olhou para a humildade da sua serva.”"]],
+p:["Senhor, que eu me ponha a servir o próximo, sem esperar ser chamado.","Que a minha alegria de ter Jesus contagie quem está cansado ao meu lado."]},
+{g:0,t:"O Nascimento de Jesus",r:"Lucas 2, 1–20",
+x:[["s","Belém, numa noite fria. José e Maria viajaram por causa do censo de César Augusto."],
+["n","Como a cidade estava cheia, não encontraram lugar na hospedaria e abrigaram-se numa gruta onde ficavam os animais. Ali Maria deu à luz o primeiro filho, envolveu-o em panos e o deitou numa manjedoura com palha. Naquela noite, anjos apareceram a pastores no campo e anunciaram: “Nasceu hoje o Salvador, Cristo o Senhor.” Os pastores correram até a gruta e, ao verem o Menino, guardavam no coração tudo o que tinham ouvido."],
+["q","“Glória a Deus nas alturas, e paz na terra aos homens por ele amados.”"]],
+p:["Senhor, nasce também no meu coração, ainda que ele seja pobre e desarrumado.","Abençoa as famílias que não têm onde morar e os recém-nascidos do mundo inteiro."]},
+{g:0,t:"A Apresentação no Templo",r:"Lucas 2, 22–40",
+x:[["s","Templo de Jerusalém, quarenta dias após o nascimento."],
+["n","José e Maria levaram o Menino ao Templo e ofereceram duas rolas, o sacrifício das famílias pobres. O velho Simeão, que esperava a consolação de Israel, tomou Jesus nos braços e disse que já podia ir em paz, pois os seus olhos viam a salvação. Avisou Maria de que uma espada trespassaria o seu coração. A profetisa Ana, que ali rezava e jejuava, também agradeceu a Deus pelo Menino."],
+["q","Simeão: “Luz para iluminar as nações, e glória do vosso povo Israel.”"]],
+p:["Senhor, eu te apresento a minha família e a minha vida; faze delas o que quiseres.","Dá-me a serenidade de Maria diante do que eu não posso mudar."]},
+{g:0,t:"O Encontro de Jesus no Templo",r:"Lucas 2, 41–52",
+x:[["s","Templo de Jerusalém, quando Jesus tinha doze anos."],
+["n","No retorno da festa da Páscoa, José e Maria caminharam um dia inteiro antes de perceberem que Jesus faltava. Voltaram aflitos a Jerusalém e, depois de três dias, o encontraram no Templo, sentado no meio dos mestres, ouvindo-os e fazendo perguntas que admiravam a todos. Maria disse-lhe, triste: “Filho, por que fizeste isto conosco? Teu pai e eu estávamos aflitos te procurando.” Jesus respondeu: “Vocês não sabiam que eu devo estar na casa do meu Pai?” Então voltou com eles para Nazaré e era obediente a eles."]],
+p:["Quando me afasto de ti, Senhor, faze que eu volte depressa para o teu encontro.","Ajuda os pais que sofrem por um filho perdido, e acolhe os que se afastaram da fé."]},
+/* ---------- LUMINOSOS ---------- */
+{g:1,t:"O Batismo no Jordão",r:"Mateus 3, 13–17",
+x:[["s","Rio Jordão, por volta dos trinta anos de Jesus."],
+["n","Jesus chegou à beira do rio onde João Batista batizava com água. João queria impedir: “Sou eu quem precisa ser batizado por ti.” Mas Jesus respondeu que assim se cumpriria toda a justiça de Deus. Quando saiu da água em oração, os céus se abriram e o Espírito Santo desceu sobre ele como uma pomba. E uma voz do céu falou: “Este é o meu Filho amado, que me dá muita alegria.”"],
+["q","Voz do Pai: “Este é o meu Filho amado; ouvi-o.”"]],
+p:["João batizava com água; batiza-me também com o teu Espírito Santo, Senhor.","Renova em mim a graça do meu batismo e faz de mim uma nova criatura."]},
+{g:1,t:"As Bodas de Caná",r:"João 2, 1–11",
+x:[["s","Caná da Galileia, numa festa de casamento."],
+["n","No meio da festa, acabou-se o vinho. Maria percebeu antes de todos e disse a Jesus: “Eles não têm mais vinho.” Ela disse depois aos serventes: “Fazei tudo o que ele vos disser.” Jesus mandou encher de água as seis talhas de pedra usadas nas purificações e levar um pouco ao responsável pela festa. A água havia se transformado em vinho melhor do que todos os servidos antes. Foi o primeiro sinal de Jesus, e os seus discípulos creram nele."],
+["q","Maria: “Fazei tudo o que ele vos disser.”"]],
+p:["Senhor, como transformaste a água em vinho, transforma também o meu coração.","Maria, leva a Jesus as faltas da minha casa, da minha família e do meu trabalho."]},
+{g:1,t:"O Anúncio do Reino",r:"Marcos 1, 14–15; Mateus 5, 1–12",
+x:[["s","Cidades e montes da Galileia, durante a vida pública de Jesus."],
+["n","Jesus percorreu a Galileia ensinando, curando os doentes e acolhendo os pecadores. No monte, diante da multidão sentada na grama, ensinou o caminho novo: “Bem-aventurados os pobres em espírito, os mansos, os misericordiosos, os puros de coração e os que promovem a paz.” Chamou doze apóstolos para continuarem a sua missão e pregou: “O Reino de Deus está próximo. Convertei-vos e crede no Evangelho.”"],
+["q","“Bem-aventurados os pobres em espírito, porque deles é o Reino dos Céus.”"]],
+p:["Senhor, quero me converter e viver para te agradar aqui, para um dia estar contigo no céu.","Perdoa os meus pecados e dá-me coragem de recomeçar."]},
+{g:1,t:"A Transfiguração",r:"Mateus 17, 1–9",
+x:[["s","Monte Tabor, pouco antes da Paixão."],
+["n","Jesus subiu ao monte com Pedro, Tiago e João. Enquanto rezava, o seu rosto brilhou como o sol e as suas vestes ficaram brancas como a luz. Moisés e Elias apareceram falando com ele. Pedro, assustado, quis levantar três tendas. Uma nuvem luminosa os cobriu, e dela saiu a voz do Pai: “Este é o meu Filho amado; ouvi-o.” Os discípulos caíram por terra, mas Jesus os tocou e disse: “Levantai-vos e não temais.”"]],
+p:["Senhor, nas minhas noites escuras, lembra-me da luz que vem de ti.","Ensina-me a ouvir-te de verdade, mais do que a falar."]},
+{g:1,t:"A Instituição da Eucaristia",r:"Lucas 22, 14–20",
+x:[["s","Cenáculo em Jerusalém, noite da Quinta-Feira Santa."],
+["n","Na última ceia com os doze, Jesus lavou os pés dos discípulos para servir. Depois tomou o pão, deu graças, partiu-o e disse: “Isto é o meu Corpo, que se dá por vós; fazei isto em memória de mim.” Tomou também o cálice de vinho: “Este é o meu Sangue da nova aliança, derramado para o perdão dos pecados.” Assim ele instituiu a Eucaristia e o sacerdócio."],
+["q","“Fazei isto em memória de mim.”"]],
+p:["Senhor, dá-me deste pão e deste cálice, pois quero viver em união contigo.","Senhor, não sou digno de que entres em minha casa; mas dize só uma palavra e serei salvo."]},
+/* ---------- DOLOROSOS ---------- */
+{g:2,t:"A Agonia no Horto",r:"Mateus 26, 36–46",
+x:[["s","Horto das Oliveiras (Getsêmani), na madrugada da Paixão."],
+["n","Depois da ceia, Jesus foi ao horto com três discípulos. Sentiu tristeza mortal e, afastando-se, prostrou-se em oração: “Pai, se possível, passa de mim este cálice; contudo, não seja feita a minha vontade, mas a tua.” O suor lhe descia como gotas de sangue. Voltou três vezes e encontrou os discípulos dormindo: “Não pudestes vigiar uma hora comigo? Vigiai e orai, para não cairdes em tentação.” Então chegou Judas, com uma multidão armada, e o traiu com um beijo."]],
+p:["Senhor, quando me chamaste eu estava dormindo; perdoa-me.","Dá-me um coração que vigie e reze contigo, principalmente quando o medo chegar."]},
+{g:2,t:"A Flagelação",r:"João 19, 1",
+x:[["s","Pretório de Pilatos, manhã da Sexta-Feira Santa."],
+["n","Pilatos não encontrava culpa em Jesus, mas, temendo a multidão, mandou açoitá-lo. Jesus foi amarrado a uma coluna e golpeado com um chicote de tiras de couro com pontas de chumbo e osso. Os soldados zombavam enquanto cada golpe feria o seu corpo inocente. Tudo isso aconteceu por nós, pelos nossos pecados."]],
+p:["Senhor, o teu corpo foi maltratado por mim; perdoa-me, meu Deus.","Tem piedade de todos os que hoje sofrem violência e injustiça."]},
+{g:2,t:"A Coroação de Espinhos",r:"Mateus 27, 27–31",
+x:[["s","Pátio do Pretório, logo após a flagelação."],
+["n","Os soldados vestiram Jesus com um manto roxo, trançaram uma coroa de espinhos e a cravaram na sua cabeça, puseram-lhe uma cana na mão e se ajoelhavam zombando: “Salve, Rei dos Judeus!” Cuspiam nele e batiam-lhe com a cana. Depois Pilatos o mostrou ao povo: “Eis o homem!” Mesmo assim Jesus calou-se, em silêncio pelo nosso amor."]],
+p:["Arrependo-me, Senhor, da dor que causei ao teu coração.","Tira de mim o orgulho e a zombaria; ensina-me a respeitar quem sofre."]},
+{g:2,t:"Jesus Carregando a Cruz",r:"Lucas 23, 26–32",
+x:[["s","Ruas de Jerusalém até o monte Gólgota."],
+["n","Exausto pelos açoites e pela noite sem dormir, Jesus carregou a cruz pelas ruas e logo não pôde mais com ela. Os soldados obrigaram Simão de Cirene a ajudar. Na estrada, mulheres choravam por ele; Jesus as consolou: “Filhas de Jerusalém, não choreis por mim; chorai por vós mesmas e pelos vossos filhos.” Ele subia devagar, sob o peso da madeira, até fora dos muros da cidade."]],
+p:["Tu carregaste a tua cruz por mim, enquanto eu me queixo de uma pequena provação; perdoa-me.","Ajuda-me a ser forte e a carregar com amor a minha cruz de cada dia."]},
+{g:2,t:"A Cruz e a Morte de Jesus",r:"João 19, 18–37",
+x:[["s","Gólgota, fora de Jerusalém, com trevas cobrindo a terra do meio-dia às três horas."],
+["n","Jesus foi pregado na cruz entre dois ladrões. Acima da sua cabeça puseram a inscrição: “Jesus Nazareno, Rei dos Judeus.” Os soldados sortearam a sua túnica. Ao pé da cruz estavam Maria, sua mãe, e o discípulo João. Um dos ladrões arrependeu-se, e Jesus prometeu-lhe o Paraíso. Por volta das três horas da tarde, Jesus deu um forte grito e entregou o espírito; o véu do Templo rasgou-se e a terra tremeu. O centurião disse: “Verdadeiramente este homem era Filho de Deus.”"],
+["q","“Pai, nas tuas mãos entrego o meu espírito.”"]],
+p:["Morreste inocente por minha culpa; envergonho-me dos meus pecados e quero abandoná-los.","Que morra em mim todo o mal e tudo o que fere o teu coração, Senhor."]},
+/* ---------- GLORIOSOS ---------- */
+{g:3,t:"A Ressurreição",r:"Mateus 28, 1–10",
+x:[["s","Sepulcro no jardim de José de Arimateia, madrugada do terceiro dia."],
+["n","No primeiro dia da semana, bem cedo, as mulheres foram ao sepulcro com aromas. Ocorreu um grande terremoto: um anjo removeu a pedra e sentou-se sobre ela. O sepulcro estava vazio; os panos ficaram dobrados ali dentro. O anjo disse: “Não temais; ele ressuscitou, como havia dito.” Depois Jesus apareceu a Maria Madalena no jardim e chamou-a pelo nome. A esperança venceu a morte."],
+["q","“Não temais! Ele não está aqui; ressuscitou.”"]],
+p:["O Senhor ressuscitou! Aleluia! Ressuscita também a minha alma e dá-me uma vida nova.","Chama-me pelo nome, Senhor, toda vez que eu me sentir perdido."]},
+{g:3,t:"A Ascensão",r:"Atos 1, 1–11",
+x:[["s","Monte das Oliveiras, quarenta dias depois da ressurreição."],
+["n","Durante quarenta dias Jesus apareceu aos discípulos e ensinou-lhes o Reino de Deus. No Monte das Oliveiras disse: “Recebereis a força do Espírito Santo e sereis minhas testemunhas até os confins da terra.” Abençoou-os com as mãos erguidas e subiu, envolto numa nuvem. Enquanto olhavam para o céu, anjos disseram que ele voltaria. Os discípulos voltaram a Jerusalém cheios de alegria."]],
+p:["Tu voltaste para o Pai; guia o meu coração, para que um dia eu esteja contigo no céu.","Faze de mim uma testemunha tua, onde quer que eu esteja."]},
+{g:3,t:"Pentecostes",r:"Atos 2, 1–41",
+x:[["s","Cenáculo e ruas de Jerusalém, cinquenta dias após a Páscoa."],
+["n","Os discípulos e Maria estavam reunidos em oração. De repente, veio do céu um ruído como de vento impetuoso que encheu toda a casa, e apareceram como línguas de fogo sobre cada um. Ficaram cheios do Espírito Santo e começaram a falar das maravilhas de Deus nas línguas das pessoas ali presentes. Pedro, antes tímido, pregou com força, e três mil pessoas receberam o batismo naquele dia. A Igreja nasceu."]],
+p:["Vem, Espírito Santo, acende em mim o fogo do teu amor.","Ressuscita a esperança dos que se sentem mortos; sopra um vento novo sobre eles."]},
+{g:3,t:"A Assunção de Maria",r:"Lucas 1, 48; Apocalipse 12, 1",
+x:[["s","Fim da vida terrena de Maria, elevada por Deus à glória."],
+["n","Ao terminar a sua caminhada na terra, a Santíssima Virgem Maria, preservada sem pecado, foi levada ao céu em corpo e alma pelo poder de Deus. O seu corpo não conheceu a corrupção do sepulcro, porque ela fora a morada viva do Filho de Deus. Entre os anjos e os apóstolos, ela agora brilha como Mãe do Senhor e nossa Mãe, intercedendo por nós."],
+["q","“De agora em diante, todas as gerações vão me chamar de bem-aventurada, porque o Todo-Poderoso fez em mim grandes coisas.”"]],
+p:["Mãe, ensina-me a guardar as palavras do Senhor no meu coração.","Faze que eu viva de tal modo que, um dia, possa também alcançar o céu."]},
+{g:3,t:"A Coroação de Maria",r:"Apocalipse 12, 1; Salmo 45, 10",
+x:[["s","Céu, junto à Santíssima Trindade."],
+["n","Exaltada acima dos anjos e dos santos, Maria foi coroada Rainha do céu e da terra. Na tradição do povo de Deus, a mãe do rei intercede junto ao trono; assim Maria, unida a Cristo Rei, intercede sem cessar pela Igreja e por todos os homens. O Apocalipse a viu: uma mulher vestida de sol, com a lua aos pés e uma coroa de doze estrelas na cabeça."]],
+p:["Rainha minha, intercede por mim, guarda-me e defende-me de todo mal.","Cuida dos pobres, dos desempregados, dos doentes e das almas do purgatório; protege-nos neste caminho."]}
+/*DATA2*/
+]
+};
+D.pre = {"dia": [["Em nome do Pai", "Pelo sinal da Santa Cruz, livrai-nos, Deus, nosso Senhor, dos nossos inimigos. Em nome do Pai, e do Filho, e do Espírito Santo. Amém."], ["Na presença de Deus", "Creio, meu Deus, que estou na vossa presença. Vós me vedes e me amais. Eu Vos adoro de coração e Vos agradeço por este novo dia. Peço-Vos perdão dos meus pecados e a graça de viver segundo a vossa vontade. Amém."], ["Oferecimento do dia", "Adoro-Vos, meu Deus, e amo-Vos de todo o coração. Agradeço-Vos por me haverdes criado, feito cristão e guardado durante a noite. Ofereço-Vos todas as ações deste dia; fazei que sejam conforme a vossa santa vontade e para vossa maior glória. Guardai-me do pecado e de todo mal. A vossa graça fique sempre comigo e com todos os que amo. Amém."], ["Santo Anjo da Guarda", "Santo Anjo do Senhor, meu zeloso guardador, se a ti me confiou a piedade divina, sempre me rege, me guarda, me governa e me ilumina. Amém."], ["Consagração do dia a Maria", "Maria, minha querida e terna Mãe, colocai a vossa mão sobre a minha cabeça. Guardai a minha mente, o meu coração e os meus sentidos, para que eu não cometa o pecado. Santificai os meus pensamentos, palavras e ações, para que hoje eu possa passar bem o dia agradando a vós e ao vosso Jesus. Amém."], ["Vinde, Espírito Santo", "Vinde, Espírito Santo, enchei os corações dos vossos fiéis e acendei neles o fogo do vosso amor. Enviai o vosso Espírito e tudo será criado, e renovareis a face da terra. Oremos: Ó Deus, que instruístes os corações dos vossos fiéis com a luz do Espírito Santo, fazei que apreciemos retamente todas as coisas segundo o mesmo Espírito e gozemos sempre da sua consolação. Por Cristo, Senhor nosso. Amém."], ["Antes de ler a Palavra", "Senhor Jesus, abre os meus olhos e o meu coração para a tua Palavra. Que o Evangelho de hoje seja luz no meu caminho e alimento para a minha alma; que eu não o entenda só com a cabeça, mas o viva no amor. Amém."]], "ora": [["Oferecimento do Rosário", "Divino Jesus, nós Vos oferecemos este terço que vamos rezar, meditando os mistérios da vossa Redenção. Concedei-nos, por intercessão da Virgem Maria, Mãe de Deus e nossa Mãe, as virtudes necessárias para bem rezá-lo e a graça de ganharmos as indulgências desta santa devoção."], ["Creio", "Creio em Deus Pai todo-poderoso, criador do céu e da terra. E em Jesus Cristo, seu único Filho, nosso Senhor, que foi concebido pelo Espírito Santo, nasceu da Virgem Maria, padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado; desceu à mansão dos mortos; ressuscitou ao terceiro dia, subiu aos céus e está sentado à direita de Deus Pai todo-poderoso, de onde há de vir a julgar os vivos e os mortos. Creio no Espírito Santo, na Santa Igreja Católica, na comunhão dos santos, na remissão dos pecados, na ressurreição da carne e na vida eterna. Amém."], ["Pai-Nosso", "Pai nosso, que estais nos céus, santificado seja o vosso nome; venha a nós o vosso Reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém."], ["Três Ave-Marias", "Para aumentar a fé, rezamos uma Ave-Maria. Para aumentar a esperança, rezamos uma Ave-Maria. Para aumentar a caridade, rezamos uma Ave-Maria."], ["Ave-Maria", "Ave, Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres, e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém."], ["Glória ao Pai", "Glória ao Pai, e ao Filho, e ao Espírito Santo. Como era no princípio, agora e sempre, e por todos os séculos dos séculos. Amém."], ["Ó meu Jesus", "Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem."], ["Como rezar cada mistério", "Em cada mistério reze-se um Pai-Nosso, dez Ave-Marias e um Glória ao Pai. Você pode tocar a conta discreta no canto inferior direito, usar o microfone para contar automaticamente cada Ave-Maria ou deslizar para avançar."]], "med": [["Glória ao Pai", "Glória ao Pai, e ao Filho, e ao Espírito Santo. Como era no princípio, agora e sempre, e por todos os séculos dos séculos. Amém."], ["Ó meu Jesus", "Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem."], ["Santo / Aparição", "ROGAI_DYNAMIC"], ["Ação de graças", "Infinitas graças Vos damos, Soberana Rainha, pelos benefícios que todos os dias recebemos das vossas mãos. Dignai-vos, agora e para sempre, tomar-nos debaixo do vosso poderoso amparo."], ["Salve-Rainha", "Salve, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve! A vós bradamos, os degredados filhos de Eva; a vós suspiramos, gemendo e chorando neste vale de lágrimas. Eia, pois, advogada nossa, esses vossos olhos misericordiosos a nós volvei; e depois deste desterro mostrai-nos Jesus, bendito fruto do vosso ventre, ó clemente, ó piedosa, ó doce sempre Virgem Maria. Rogai por nós, Santa Mãe de Deus, para que sejamos dignos das promessas de Cristo. Amém."]], "fim": [["Oração do Rosário", "Oremos: Ó Deus, cujo Filho Unigênito, por sua vida, morte e ressurreição, nos alcançou os prêmios da vida eterna, concedei-nos, Vos pedimos, que, meditando estes mistérios do Santíssimo Rosário da Bem-Aventurada Virgem Maria, imitemos o que contêm e alcancemos o que prometem. Por Cristo, Senhor nosso. Amém."], ["Suas intenções", "Neste momento de silêncio, apresente ao Senhor as intenções do seu terço: a Igreja, a sua família, os doentes, os falecidos, as almas do purgatório e todas as pessoas que Deus colocou no seu caminho."], ["Obrigado, meu Deus", "Obrigado, meu Deus, por este rosário rezado, pela vossa Palavra meditada e pelas graças deste dia. Abençoai a minha família, guardai-me no vosso amor e concedei-me a perseverança no bem. Em nome do Pai, e do Filho, e do Espírito Santo. Amém."], ["Lembrai-vos", "Lembrai-vos, ó piíssima Virgem Maria, que nunca se ouviu dizer que algum dos que recorreram à vossa proteção fosse por Vós desamparado. Animado de igual confiança, a Vós recorro como a Mãe, e, gemendo sob o peso dos meus pecados, me prostro a vossos pés. Não desprezeis as minhas súplicas, ó Mãe do Filho de Deus, mas dignai-vos ouvir-me e alcançar o que vos rogo. Amém."], ["Ato de Contrição", "Senhor, eu me arrependo sinceramente de todo o mal que pratiquei e do bem que deixei de fazer. Pecando, eu Vos ofendi, meu Deus e sumo bem, digno de ser amado sobre todas as coisas. Prometo, ajudado pela vossa graça, fazer penitência, não mais pecar e fugir das ocasiões de pecado. Senhor, pela vossa Paixão e morte, tende piedade de mim. Amém."], ["Alma de Cristo", "Alma de Cristo, santificai-me. Corpo de Cristo, salvai-me. Sangue de Cristo, inebriai-me. Água do lado de Cristo, lavai-me. Paixão de Cristo, confortai-me. Ó bom Jesus, ouvi-me. Dentro das vossas chagas, escondei-me. Não permitais que eu me separe de Vós. Do espírito maligno, defendei-me. Na hora da minha morte, chamai-me e mandai-me ir para Vós, para que com os vossos santos Vos louve por todos os séculos. Amém."], ["Fé, esperança e caridade", "Creio firmemente em um só Deus, Pai, Filho e Espírito Santo, e em Jesus Cristo, seu Filho feito homem, que padeceu, morreu e ressuscitou por nós. Espero, meu Deus, com firme confiança, que pelos merecimentos de Jesus Cristo me dareis a salvação eterna. Amo-Vos, meu Deus, de todo o coração e sobre todas as coisas, e ao meu próximo como a mim mesmo, por amor de Vós. Amém."], ["São Miguel Arcanjo", "São Miguel Arcanjo, defendei-nos no combate, sede o nosso refúgio contra as maldades e ciladas do demônio. Ordene-lhe Deus, instantemente o pedimos; e vós, príncipe da milícia celeste, pela virtude divina, precipitai no inferno a Satanás e a todos os espíritos malignos que andam pelo mundo para perder as almas. Amém."], ["Oração da noite", "Adoro-Vos, meu Deus, e amo-Vos de todo o coração. Agradeço-Vos por me guardardes durante este dia. Perdoai-me o mal que hoje cometi e, se algum bem fiz, aceitai-o. Guardai-me durante o repouso e livrai-me de todo perigo. A vossa graça fique sempre comigo e com todos os que amo. Amém."], ["Despedida antes de dormir", "Santo Anjo do Senhor, meu zeloso guardador, sempre me rege, me guarda, me governa e me ilumina durante esta noite. Jesus, Maria e José, em vossas mãos entrego o meu descanso. Amém."]]};
+
+const IMG_MAIN = {"dia": "assets/img/imagem_00_oracao_manha_01.jpg", "ora": "assets/img/imagem_00_preparacao_01.jpg", "m0": "assets/img/imagem_01_gozoso1_anunciacao_01.jpg", "m1": "assets/img/imagem_02_gozoso2_visitacao_01.jpg", "m2": "assets/img/imagem_03_gozoso3_nascimento_01.jpg", "m3": "assets/img/imagem_04_gozoso4_apresentacao_01.jpg", "m4": "assets/img/imagem_05_gozoso5_encontro_templo_01.jpg", "m5": "assets/img/imagem_06_luminoso1_batismo_01.jpg", "m6": "assets/img/imagem_07_luminoso2_bodas_cana_01.jpg", "m7": "assets/img/imagem_08_luminoso3_anuncio_reino_01.jpg", "m8": "assets/img/imagem_09_luminoso4_transfiguracao_01.jpg", "m9": "assets/img/imagem_10_luminoso5_eucaristia_01.jpg", "m10": "assets/img/imagem_11_doloroso1_agonia_horto_01.jpg", "m11": "assets/img/imagem_12_doloroso2_flagelacao_01.jpg", "m12": "assets/img/imagem_13_doloroso3_coroacao_espinhos_01.jpg", "m13": "assets/img/imagem_14_doloroso4_carregando_cruz_01.jpg", "m14": "assets/img/imagem_15_doloroso5_crucificacao_morte_01.jpg", "m15": "assets/img/imagem_16_glorioso1_ressurreicao_01.jpg", "m16": "assets/img/imagem_17_glorioso2_ascensao_01.jpg", "m17": "assets/img/imagem_18_glorioso3_pentecostes_01.jpg", "m18": "assets/img/imagem_19_glorioso4_assuncao_01.jpg", "m19": "assets/img/imagem_20_glorioso5_coroacao_maria_01.jpg", "med": "assets/img/imagem_21_salve_rainha_01.jpg", "fim": "assets/img/imagem_22_oracoes_finais_01.jpg"};
+const IMG_RESERVAS = {"dia": ["assets/img/imagem_00_oracao_manha_02.jpg", "assets/img/imagem_00_oracao_manha_03.jpg", "assets/img/imagem_00_oracao_manha_04.jpg"], "m0": ["assets/img/imagem_01_gozoso1_anunciacao_02.jpg", "assets/img/imagem_01_gozoso1_anunciacao_03.jpg", "assets/img/imagem_01_gozoso1_anunciacao_04.jpg", "assets/img/imagem_01_gozoso1_anunciacao_05.jpg"], "m1": ["assets/img/imagem_02_gozoso2_visitacao_02.jpg", "assets/img/imagem_02_gozoso2_visitacao_03.jpg", "assets/img/imagem_02_gozoso2_visitacao_04.jpg", "assets/img/imagem_02_gozoso2_visitacao_05.jpg"], "m2": ["assets/img/imagem_03_gozoso3_nascimento_02.jpg", "assets/img/imagem_03_gozoso3_nascimento_03.jpg", "assets/img/imagem_03_gozoso3_nascimento_04.jpg", "assets/img/imagem_03_gozoso3_nascimento_05.jpg"], "m3": ["assets/img/imagem_04_gozoso4_apresentacao_02.jpg", "assets/img/imagem_04_gozoso4_apresentacao_03.jpg", "assets/img/imagem_04_gozoso4_apresentacao_04.jpg", "assets/img/imagem_04_gozoso4_apresentacao_05.jpg"], "m4": ["assets/img/imagem_05_gozoso5_encontro_templo_02.jpg", "assets/img/imagem_05_gozoso5_encontro_templo_03.jpg", "assets/img/imagem_05_gozoso5_encontro_templo_04.jpg"], "m5": ["assets/img/imagem_06_luminoso1_batismo_02.jpg", "assets/img/imagem_06_luminoso1_batismo_03.jpg", "assets/img/imagem_06_luminoso1_batismo_04.jpg"], "m6": ["assets/img/imagem_07_luminoso2_bodas_cana_02.jpg", "assets/img/imagem_07_luminoso2_bodas_cana_03.jpg", "assets/img/imagem_07_luminoso2_bodas_cana_04.jpg"], "m7": ["assets/img/imagem_08_luminoso3_anuncio_reino_02.jpg", "assets/img/imagem_08_luminoso3_anuncio_reino_03.jpg", "assets/img/imagem_08_luminoso3_anuncio_reino_04.jpg"], "m8": ["assets/img/imagem_09_luminoso4_transfiguracao_02.jpg", "assets/img/imagem_09_luminoso4_transfiguracao_03.jpg", "assets/img/imagem_09_luminoso4_transfiguracao_04.jpg"], "m9": ["assets/img/imagem_10_luminoso5_eucaristia_02.jpg", "assets/img/imagem_10_luminoso5_eucaristia_03.jpg", "assets/img/imagem_10_luminoso5_eucaristia_04.jpg"], "m10": ["assets/img/imagem_11_doloroso1_agonia_horto_02.jpg", "assets/img/imagem_11_doloroso1_agonia_horto_03.jpg", "assets/img/imagem_11_doloroso1_agonia_horto_04.jpg"], "m11": ["assets/img/imagem_12_doloroso2_flagelacao_02.jpg", "assets/img/imagem_12_doloroso2_flagelacao_03.jpg", "assets/img/imagem_12_doloroso2_flagelacao_04.jpg"], "m12": ["assets/img/imagem_13_doloroso3_coroacao_espinhos_02.jpg", "assets/img/imagem_13_doloroso3_coroacao_espinhos_03.jpg", "assets/img/imagem_13_doloroso3_coroacao_espinhos_04.jpg"], "m13": ["assets/img/imagem_14_doloroso4_carregando_cruz_02.jpg", "assets/img/imagem_14_doloroso4_carregando_cruz_03.jpg", "assets/img/imagem_14_doloroso4_carregando_cruz_04.jpg"], "m14": ["assets/img/imagem_15_doloroso5_crucificacao_morte_02.jpg", "assets/img/imagem_15_doloroso5_crucificacao_morte_03.jpg", "assets/img/imagem_15_doloroso5_crucificacao_morte_04.jpg"], "m15": ["assets/img/imagem_16_glorioso1_ressurreicao_02.jpg", "assets/img/imagem_16_glorioso1_ressurreicao_03.jpg", "assets/img/imagem_16_glorioso1_ressurreicao_04.jpg"], "m16": ["assets/img/imagem_17_glorioso2_ascensao_02.jpg", "assets/img/imagem_17_glorioso2_ascensao_03.jpg", "assets/img/imagem_17_glorioso2_ascensao_04.jpg"], "m17": ["assets/img/imagem_18_glorioso3_pentecostes_02.jpg", "assets/img/imagem_18_glorioso3_pentecostes_03.jpg", "assets/img/imagem_18_glorioso3_pentecostes_04.jpg"], "m18": ["assets/img/imagem_19_glorioso4_assuncao_02.jpg", "assets/img/imagem_19_glorioso4_assuncao_03.jpg", "assets/img/imagem_19_glorioso4_assuncao_04.jpg"], "m19": ["assets/img/imagem_20_glorioso5_coroacao_maria_02.jpg", "assets/img/imagem_20_glorioso5_coroacao_maria_03.jpg", "assets/img/imagem_20_glorioso5_coroacao_maria_04.jpg", "assets/img/imagem_20_glorioso5_coroacao_maria_05.jpg"], "med": ["assets/img/imagem_21_salve_rainha_02.jpg", "assets/img/imagem_21_salve_rainha_03.jpg"], "fim": ["assets/img/imagem_22_oracoes_finais_02.jpg"]};
+
+
+/**
+ * ============================================================================
+ * SANTO ROSÁRIO — ARQUITETURA ORIENTADA A OBJETOS (POO)
+ * ============================================================================
+ * Classes principais:
+ *  - PersonalizadorDB : persistência local (IndexedDB) de imagens e músicas por tela
+ *  - GerenciadorAudio : música de fundo + SFX + fallback suave em TODAS as telas
+ *  - ParticulasCanvas : partículas sutis por grupo de mistérios
+ *  - LocutorVoz       : leitura em voz humana/aparelho + reconhecimento da Ave-Maria
+ *  - Tela             : classe base com suporte unificado a fundo, música e voz
+ *  - TelaMisterio     : subclasse dos 20 submistérios (Rápida/Profunda + pedidos)
+ *  - TelaJaculatoria  : subclasse entre submistérios (Glória ao Pai, Ó meu Jesus, Santo)
+ *  - TelaOracao       : subclasse para Manhã/Liturgia, Preparação, Salve-Rainha e Fim
+ *  - SantoRosarioApp  : controlador principal de estado, navegação, UI e gestos
+ * ============================================================================
+ */
+
+class PersonalizadorDB {
+  constructor() {
+    this.dbPromise = new Promise(resolve => {
+      if (!window.indexedDB) return resolve(null);
+      const req = indexedDB.open('rosario_custom_db', 1);
+      req.onupgradeneeded = e => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains('midia')) db.createObjectStore('midia');
+      };
+      req.onsuccess = e => resolve(e.target.result);
+      req.onerror = () => resolve(null);
+    });
+  }
+
+  async salvar(chave, blob) {
+    const db = await this.dbPromise;
+    if (!db) return false;
+    return new Promise(res => {
+      const tx = db.transaction('midia', 'readwrite');
+      tx.objectStore('midia').put(blob, chave);
+      tx.oncomplete = () => res(true);
+      tx.onerror = () => res(false);
+    });
+  }
+
+  async obter(chave) {
+    const db = await this.dbPromise;
+    if (!db) return null;
+    return new Promise(res => {
+      const tx = db.transaction('midia', 'readonly');
+      const req = tx.objectStore('midia').get(chave);
+      req.onsuccess = () => res(req.result || null);
+      req.onerror = () => res(null);
+    });
+  }
+
+  async remover(chave) {
+    const db = await this.dbPromise;
+    if (!db) return false;
+    return new Promise(res => {
+      const tx = db.transaction('midia', 'readwrite');
+      tx.objectStore('midia').delete(chave);
+      tx.oncomplete = () => res(true);
+      tx.onerror = () => res(false);
+    });
+  }
+}
+
+class GerenciadorAudio {
+  constructor(app) {
+    this.app = app;
+    this.AC = null;
+    this.MG = null;
+    this.EG = null;
+    this.musicaAtualChave = '';
+    this._musicaToken = 0;
+    this.musicaEl = null;
+    this._musicaViaFallback = false;
+    this.loopEls = {};
+    this.evPool = {};
+    this.fxTimer = null;
+    this._synthNodes = [];
+    this._synthTimer = null;
+
+    this.SFX = {
+      wind:['wind',.06], birds:['birds',.08], dove:['dove',.16], wings:['wings',.18],
+      water:['water',.08], sheep:['sheep',.16], fire:['fire',.08],
+      cricket:['cricket',.14], heart:['heart',.28], whip:['whip',.48], nail:['nail',.45],
+      creak:['creak',.22], rooster:['rooster',.18], thunder1:['thunder1',.50], thunder2:['thunder2',.45],
+      bell1:['bell1',.24], bell2:['bell2',.22], drops:['drops',.16],
+      baby_cry:['baby_cry',.14], angel_shimmer:['angel_shimmer',.12]
+    };
+    this.LOOP_AMBIENTE = {
+      0: ['birds','wind'],
+      1: ['water','birds','wind'],
+      2: ['wind'],
+      3: ['wind','birds'],
+      4: ['wind']
+    };
+    this.EVFX = [
+      ['angel_shimmer','wind','wings','birds'], ['birds','wind'], ['baby_cry','angel_shimmer','sheep','fire'],
+      ['dove','bell1'], ['creak','bell1'],
+      ['water','wings','angel_shimmer','drops'], ['water','birds'], ['birds','wind'],
+      ['angel_shimmer','bell1','wind'], ['fire','bell1'],
+      ['cricket','wind','heart'], ['whip','heart'], ['creak','wind'],
+      ['creak','heart','wind'], ['nail','thunder1','thunder2','heart'],
+      ['angel_shimmer','birds','bell1'], ['angel_shimmer','wind','birds','bell2'],
+      ['wind','fire','wings'], ['angel_shimmer','birds','bell2'], ['angel_shimmer','bell1','bell2','wings','birds']
+    ];
+  }
+
+  inicializar() {
+    if (!this.AC) {
+      this.AC = new (window.AudioContext || window.webkitAudioContext)();
+      this.MG = this.AC.createGain();
+      this.MG.gain.value = this.app.estado.m ? ((this.app.estado.volM ?? 20) / 100) * 0.52 : 0;
+      this.MG.connect(this.AC.destination);
+
+      this.EG = this.AC.createGain();
+      this.EG.gain.value = this.app.estado.e ? ((this.app.estado.volE ?? 10) / 100) * 0.85 : 0;
+      this.EG.connect(this.AC.destination);
+    }
+    if (this.AC.state === 'suspended') this.AC.resume();
+  }
+
+  /** Reproduz música de fundo de QUALQUER tela (personalizada > assets/music/<chave>.mp3 > sintetizador suave) */
+  async tocarMusicaTela(tela, fadeSeg = 2.2) {
+    if (!this.AC || !tela) return;
+    const chaveTrack = tela.chaveMusica || tela.id;
+    const chaveCustom = `aud_${tela.id}`;
+    const chaveGrupo = `aud_${chaveTrack}`;
+
+    const token = ++this._musicaToken;
+    let srcUrl = `assets/music/${chaveTrack}.mp3`;
+    let temCustom = false;
+
+    if (this.app.personalizador) {
+      const b1 = await this.app.personalizador.obter(chaveCustom);
+      const b2 = b1 || (chaveCustom !== chaveGrupo ? await this.app.personalizador.obter(chaveGrupo) : null);
+      if (token !== this._musicaToken) return;
+      if (b2) {
+        srcUrl = URL.createObjectURL(b2);
+        temCustom = true;
+      }
+    }
+
+    const idUnico = temCustom ? `${tela.id}_custom` : chaveTrack;
+    if (this.musicaAtualChave === idUnico && (this.musicaEl || this._synthNodes.length)) return;
+
+    this.pararMusica(false);
+    this._musicaToken = token;
+    this.musicaAtualChave = idUnico;
+
+    const a = new Audio(srcUrl);
+    a.loop = true;
+    a.playbackRate = 0.88;
+    a.preservesPitch = true;
+
+    let fallbackAtivado = false;
+    const ativarFallback = () => {
+      if (fallbackAtivado || token !== this._musicaToken) return;
+      fallbackAtivado = true;
+      this.musicaEl = null;
+      this._musicaGainNode = null;
+      this._tocarSintetizadorSuave(tela.grupo ?? 4);
+    };
+    a.onerror = ativarFallback;
+    this._musicaViaFallback = false;
+
+    try {
+      const src = this.AC.createMediaElementSource(a);
+      const gn = this.AC.createGain();
+      gn.gain.setValueAtTime(0, this.AC.currentTime);
+      gn.gain.linearRampToValueAtTime(1, this.AC.currentTime + fadeSeg);
+      src.connect(gn);
+      gn.connect(this.MG);
+      this._musicaGainNode = gn;
+    } catch (e) {
+      this._musicaViaFallback = true;
+      this._musicaGainNode = null;
+      a.volume = this.app.estado.m ? ((this.app.estado.volM ?? 25) / 100) * 0.52 : 0;
+    }
+
+    this.musicaEl = a;
+    a.play().catch(ativarFallback);
+  }
+
+  /** Transição suave (crossfade): música anterior vai sumindo devagar enquanto a próxima sobe devagar */
+  async transicionarMusicaCrossfade(proximaTela, duracaoSeg = 5.5) {
+    if (!this.AC || !proximaTela) return;
+    const elAntigo = this.musicaEl;
+    const gnAntigo = this._musicaGainNode;
+    if (elAntigo) {
+      if (gnAntigo) {
+        const agora = this.AC.currentTime;
+        try {
+          gnAntigo.gain.cancelScheduledValues(agora);
+          gnAntigo.gain.setValueAtTime(gnAntigo.gain.value, agora);
+          gnAntigo.gain.linearRampToValueAtTime(0.0001, agora + duracaoSeg);
+        } catch (_) {}
+      } else {
+        const stepMs = 100, steps = Math.max(1, (duracaoSeg * 1000) / stepMs), v0 = elAntigo.volume;
+        let k = 0;
+        const iv = setInterval(() => {
+          k++; elAntigo.volume = Math.max(0, v0 * (1 - k / steps));
+          if (k >= steps) clearInterval(iv);
+        }, stepMs);
+      }
+      setTimeout(() => { try { elAntigo.pause(); } catch (_) {} }, duracaoSeg * 1000 + 150);
+      this.musicaEl = null;
+      this._musicaGainNode = null;
+      this.musicaAtualChave = '';
+    }
+    await this.tocarMusicaTela(proximaTela, duracaoSeg);
+  }
+
+  _tocarSintetizadorSuave(g = 4) {
+    if (!this.AC) return;
+    this._pararSintetizador();
+    const MU = [
+      {bpm:48, chords:[[62,66,69],[57,61,64],[59,62,66],[55,59,62]], pad:.045},
+      {bpm:60, chords:[[67,71,74],[62,66,71],[64,67,71],[62,66,71]], pad:.04},
+      {bpm:40, chords:[[50,53,57],[48,53,56],[45,50,53],[43,47,50]], pad:.035},
+      {bpm:52, chords:[[60,64,67],[55,59,62],[57,60,64],[60,64,67]], pad:.04},
+      {bpm:46, chords:[[60,64,67],[57,60,64],[53,57,60],[55,59,62]], pad:.036}
+    ];
+    const m = MU[g] || MU[4];
+    const mf = n => 440 * Math.pow(2, (n - 69) / 12);
+    const t0 = this.AC.currentTime + 0.05;
+    const pg = this.AC.createGain();
+    pg.gain.setValueAtTime(0, t0);
+    pg.gain.linearRampToValueAtTime(1, t0 + 2.6);
+    const lp = this.AC.createBiquadFilter();
+    lp.type = 'lowpass'; lp.frequency.value = 600;
+    pg.connect(lp); lp.connect(this.MG);
+    this._synthNodes = [pg, lp];
+    const spb = 60 / m.bpm;
+    let nx = t0 + 0.1, bar = 0;
+    const step = () => {
+      if (!this.AC) return;
+      m.chords[bar % 4].forEach(n => {
+        const o = this.AC.createOscillator(), gn = this.AC.createGain();
+        o.type = 'sine'; o.frequency.value = mf(n);
+        gn.gain.setValueAtTime(0, nx);
+        gn.gain.linearRampToValueAtTime(m.pad, nx + spb * 1.5);
+        gn.gain.linearRampToValueAtTime(0.0001, nx + spb * 4);
+        o.connect(gn); gn.connect(pg);
+        o.start(nx); o.stop(nx + spb * 4 + 0.2);
+        this._synthNodes.push(o, gn);
+      });
+      bar++; nx += spb * 4;
+    };
+    step();
+    this._synthTimer = setInterval(step, spb * 4 * 1000);
+  }
+
+  _pararSintetizador() {
+    clearInterval(this._synthTimer);
+    this._synthNodes.forEach(n => { try { n.stop ? n.stop() : n.disconnect(); } catch (e) {} });
+    this._synthNodes = [];
+  }
+
+  pararMusica(invalidarToken = true) {
+    if (invalidarToken) this._musicaToken++;
+    this.musicaAtualChave = '';
+    this._pararSintetizador();
+    if (this.musicaEl) { try { this.musicaEl.pause(); } catch (e) {} this.musicaEl = null; }
+  }
+
+  iniciarLoopsAmbiente(grupo = 4) {
+    this.pararLoopsAmbiente();
+    if (!this.app.estado.e || !this.AC) return;
+    (this.LOOP_AMBIENTE[grupo] || []).forEach(nome => {
+      let a = this.loopEls[nome];
+      if (!a) {
+        a = new Audio(`assets/sfx/${this.SFX[nome][0]}.mp3`);
+        a.loop = true;
+        try {
+          const src = this.AC.createMediaElementSource(a), gn = this.AC.createGain();
+          gn.gain.value = this.SFX[nome][1];
+          src.connect(gn); gn.connect(this.EG);
+        } catch (e) {}
+        this.loopEls[nome] = a;
+      }
+      a.volume = this.SFX[nome][1];
+      a.play().catch(() => {});
+    });
+  }
+
+  pararLoopsAmbiente() {
+    Object.values(this.loopEls).forEach(a => { try { a.pause(); } catch (e) {} });
+  }
+
+  tocarSfx(nome) {
+    if (!this.app.estado.e || !this.AC || !this.SFX[nome]) return;
+    const volE = (this.app.estado.volE ?? 10) / 100;
+    if (volE <= 0) return;
+    // Garante apenas 1 efeito por vez
+    if (this._sfxAtivo && !this._sfxAtivo.paused) {
+      try { this._sfxAtivo.pause(); this._sfxAtivo.currentTime = 0; } catch (_) {}
+    }
+    const f = this.SFX[nome];
+    let a = this.evPool[nome];
+    if (!a) { a = new Audio(`assets/sfx/${f[0]}.mp3`); this.evPool[nome] = a; }
+    a.volume = Math.min(1, f[1] * volE * 2.2);
+    a.currentTime = 0;
+    this._sfxAtivo = a;
+    a.play().catch(() => {});
+  }
+
+  agendarSfx(tela) {
+    clearTimeout(this.fxTimer);
+    if (!tela || tela.tipo !== 'misterio') return;
+    const lista = this.EVFX[tela.indiceMisterio] || [];
+    let ultimoSfx = '';
+    const tick = () => {
+      if (this.app.estado.e && (this.app.estado.volE ?? 10) > 0 && lista.length) {
+        const cands = lista.length > 1 ? lista.filter(x => x !== ultimoSfx) : lista;
+        const esc = cands[Math.floor(Math.random() * cands.length)];
+        ultimoSfx = esc;
+        this.tocarSfx(esc);
+      }
+      this.fxTimer = setTimeout(tick, 10000);
+    };
+    this.fxTimer = setTimeout(tick, 3000);
+  }
+
+  atualizarVolumeMusica(ativo) {
+    const alvo = ativo ? ((this.app.estado.volM ?? 20) / 100) * 0.52 : 0;
+    if (this.MG && this.AC) this.MG.gain.setTargetAtTime(alvo, this.AC.currentTime, 0.06);
+    if (this.musicaEl && this._musicaViaFallback) this.musicaEl.volume = alvo;
+  }
+
+  atualizarVolumeEfeitos(ativo, telaAtual) {
+    const volE = (this.app.estado.volE ?? 10) / 100;
+    const alvo = (ativo && volE > 0) ? volE * 0.85 : 0;
+    if (this.EG && this.AC) this.EG.gain.setTargetAtTime(alvo, this.AC.currentTime, 0.06);
+    if (this._sfxAtivo && !ativo) { try { this._sfxAtivo.pause(); } catch (_) {} }
+    if (!ativo || volE <= 0) this.pararLoopsAmbiente();
+    else if (this.AC && telaAtual) this.iniciarLoopsAmbiente(telaAtual.grupo);
+  }
+}
+
+class ParticulasCanvas {
+  constructor(canvas) {
+    this.cv = canvas; this.x = canvas.getContext('2d');
+    this.ps = []; this.mode = 4; this.ci = -1; this.lt = 0;
+    this.RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this._redimensionar();
+    addEventListener('resize', () => this._redimensionar());
+    this._prepararSprites();
+    requestAnimationFrame(t => this._tick(t));
+  }
+
+  _redimensionar() { this.cv.width = innerWidth; this.cv.height = innerHeight; }
+  _mk(w, h, fn) { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); return c; }
+
+  _prepararSprites() {
+    const R = Math.random;
+    const pet = (a, b) => this._mk(80, 86, g => {
+      const r = g.createRadialGradient(40,52,3,40,46,42); r.addColorStop(0,a); r.addColorStop(1,b);
+      g.fillStyle = r; g.beginPath(); g.moveTo(40,4); g.bezierCurveTo(76,26,70,74,40,82); g.bezierCurveTo(10,74,4,26,40,4); g.fill();
+    });
+    const leaf = (a, b) => this._mk(70, 70, g => {
+      const r = g.createLinearGradient(8,8,62,62); r.addColorStop(0,a); r.addColorStop(1,b);
+      g.fillStyle = r; g.beginPath(); g.moveTo(8,62); g.bezierCurveTo(12,18,48,8,62,10); g.bezierCurveTo(58,48,30,64,8,62); g.fill();
+    });
+    this.drop = this._mk(26, 64, g => {
+      const gr = g.createLinearGradient(0,0,0,64); gr.addColorStop(0,'rgba(150,10,22,.15)'); gr.addColorStop(1,'rgba(190,26,38,.85)');
+      g.fillStyle = gr; g.beginPath(); g.moveTo(13,2); g.bezierCurveTo(24,26,22,50,13,60); g.bezierCurveTo(4,50,2,26,13,2); g.fill();
+    });
+    this.cloud = this._mk(300, 130, g => {
+      for (let i = 0; i < 16; i++) {
+        const cx = 30+R()*240, cy = 40+R()*55, r = 26+R()*38, q = g.createRadialGradient(cx,cy,0,cx,cy,r);
+        q.addColorStop(0,'rgba(255,255,255,.45)'); q.addColorStop(1,'rgba(220,232,250,0)');
+        g.fillStyle = q; g.fillRect(cx-r,cy-r,r*2,r*2);
+      }
+    });
+    this.mote = this._mk(40, 40, g => {
+      const q = g.createRadialGradient(20,20,0,20,20,20); q.addColorStop(0,'rgba(255,240,190,.85)'); q.addColorStop(1,'rgba(255,220,140,0)');
+      g.fillStyle = q; g.fillRect(0,0,40,40);
+    });
+    this.SP = [[pet('#ffe1ea','#e58aa8'), pet('#fff4f7','#f2b6c8')], [leaf('#fff2ae','#cf9a22'), leaf('#e8f3c8','#9ab96a')], [this.drop], [this.cloud]];
+  }
+
+  definirCena(mode, ci) { this.mode = mode; this.ci = ci; this.ps = []; }
+
+  _tick(t) {
+    const dt = Math.min(.05, (t - this.lt) / 1000 || 0); this.lt = t;
+    const W = this.cv.width, H = this.cv.height, x = this.x, R = Math.random, sp = r => R() < r * dt;
+    x.clearRect(0, 0, W, H);
+    if (!this.RM) {
+      if (this.mode === 0 && sp(.5)) this.ps.push({k:'p',i:R()*2|0,x:R()*W,y:-50,vy:32+R()*26,vx:-12-R()*14,s:28+R()*30,r:R()*6,w:R()*6,f:R()*6,a:.5+R()*.35});
+      if (this.mode === 1) {
+        if (sp(.35)) this.ps.push({k:'e',x:R()*W,y:H+10,vy:-(10+R()*16),s:10+R()*20,w:R()*6});
+        if (sp(.12)) this.ps.push({k:'l',i:R()*2|0,x:R()*W+40,y:-40,vy:26+R()*18,vx:-34-R()*22,s:26+R()*20,r:R()*6,w:R()*6});
+      }
+      if (this.mode === 2 && sp(.07)) this.ps.push({k:'b',x:W*.08+R()*W*.84,y:-10,vy:18+R()*22,len:0});
+      if (this.mode === 3) {
+        if (sp(.05)) this.ps.push({k:'c',x:-360,y:R()*H*.42,v:8+R()*8,s:.9+R()*.7});
+        if (sp(.3)) this.ps.push({k:'e',x:R()*W,y:H+10,vy:-(12+R()*18),s:12+R()*22,w:R()*6});
+      }
+      if (this.mode === 4 && sp(.22)) this.ps.push({k:'e',x:R()*W,y:H+10,vy:-(8+R()*12),s:10+R()*18,w:R()*6});
+    }
+    this.ps = this.ps.filter(q => {
+      if (q.k === 'p' || q.k === 'l') {
+        q.w += dt*1.6; q.f += dt*2.2; q.x += (q.vx||0)*dt + Math.sin(q.w)*24*dt; q.y += q.vy*dt; q.r += dt*(Math.sin(q.w)*.9+.4);
+        x.save(); x.globalAlpha = q.a || .68; x.translate(q.x, q.y); x.rotate(q.r); x.scale(1, .35 + .65*Math.abs(Math.cos(q.f)));
+        x.drawImage(this.SP[this.mode][q.i], -q.s/2, -q.s/2, q.s, q.s); x.restore();
+        return q.y < H + 80 && q.x > -120;
+      }
+      if (q.k === 'e') {
+        q.y += q.vy*dt; q.x += Math.sin(q.w||0)*8*dt; x.globalAlpha = .48;
+        x.drawImage(this.mote, q.x-q.s/2, q.y-q.s/2, q.s, q.s); x.globalAlpha = 1;
+        return q.y > -60;
+      }
+      if (q.k === 'b') {
+        q.vy += dt*22; q.y += q.vy*dt; q.len = Math.min(q.len + q.vy*dt*1.2, 220);
+        const g = x.createLinearGradient(0, q.y-q.len, 0, q.y);
+        g.addColorStop(0,'rgba(110,0,8,0)'); g.addColorStop(1,'rgba(160,12,24,.72)');
+        x.strokeStyle = g; x.lineWidth = 4; x.lineCap = 'round';
+        x.beginPath(); x.moveTo(q.x, q.y-q.len); x.lineTo(q.x, q.y); x.stroke();
+        return q.y - q.len < H;
+      }
+      if (q.k === 'c') {
+        q.x += q.v*dt; x.globalAlpha = .45;
+        x.drawImage(this.cloud, q.x, q.y, 300*q.s*1.4, 130*q.s*1.4); x.globalAlpha = 1;
+        return q.x < W + 160;
+      }
+      return false;
+    });
+    requestAnimationFrame(nt => this._tick(nt));
+  }
+}
+
+class LocutorVoz {
+  constructor(app) {
+    this.app = app;
+    this.vt = null;
+    this.rec = null;
+    this.vozEl = null;
+    this._amemTimer = null;
+    this._ultimoIdxContado = -1;
+    this._ultimoEvento = 0;
+    this._pausadoPorFala = false;
+    this._filaFala = [];
+    this._falaToken = 0;
+    if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
+      speechSynthesis.onvoiceschanged = () => this._vozPT();
+    }
+  }
+
+  _vozPT() {
+    const vs = speechSynthesis.getVoices() || [];
+    const pts = vs.filter(z => /^pt[-_]BR/i.test(z.lang));
+    const pool = pts.length ? pts : vs.filter(z => /^pt/i.test(z.lang));
+    if (!pool.length) return null;
+    if (this.app.estado.v === 2) {
+      const pref = pool.find(z => /antonio|daniel|felipe|ricardo|thiago|natural|neural|wavenet/i.test(z.name));
+      if (pref) return pref;
+    }
+    return pool.find(z => /google|natural|neural|francisca|antonio|luciana/i.test(z.name)) || pool[0];
+  }
+
+  _garantirPontuacao(txt) {
+    const t = txt.replace(/^PEÇO AO SENHOR/i, 'Peço ao Senhor:').replace(/\s+/g, ' ').trim();
+    if (!t) return '';
+    return /[.!?:;…]$/.test(t) ? t : t + '.';
+  }
+
+  _falarProximoDaFila(token) {
+    if (token !== this._falaToken || !this._filaFala.length) return;
+    const item = this._filaFala.shift();
+    const v = this._vozPT();
+    const vMode = this.app.estado.v;
+    const pitch = vMode === 2 ? 0.88 : vMode === 3 ? 1.04 : 0.96;
+    const rate = [0.88, 1.00, 1.15][this.app.estado.vSpd ?? 1] || 1.00;
+    const u = new SpeechSynthesisUtterance(item.texto);
+    u.lang = 'pt-BR';
+    if (v) u.voice = v;
+    u.pitch = pitch;
+    u.rate = rate;
+    u.volume = Math.max(0, Math.min(1, (this.app.estado.volV ?? 10) / 100));
+    const avancar = () => {
+      if (token !== this._falaToken) return;
+      this.vt = setTimeout(() => this._falarProximoDaFila(token), item.pausa || 650);
+    };
+    u.onend = avancar;
+    u.onerror = avancar;
+    speechSynthesis.speak(u);
+    speechSynthesis.resume();
+  }
+
+  pararFala() {
+    this._falaToken = (this._falaToken || 0) + 1;
+    this._filaFala = [];
+    clearTimeout(this.vt);
+    if (this.vozEl) {
+      try { this.vozEl.pause(); this.vozEl.currentTime = 0; } catch (_) {}
+      this.vozEl = null;
+    }
+    try { speechSynthesis.cancel(); } catch (_) {}
+  }
+
+  _tocarAudioHumano(url, onFallback, onDone) {
+    const token = this._falaToken;
+    const a = new Audio(url);
+    const spds = [0.90, 1.05, 1.20];
+    a.playbackRate = spds[this.app.estado.vSpd ?? 1] || 1.05;
+    a.preservesPitch = true;
+    a.volume = Math.max(0, Math.min(1, (this.app.estado.volV ?? 10) / 100));
+    let falhou = false;
+    const fallback = () => {
+      if (falhou || token !== this._falaToken) return;
+      falhou = true;
+      this.vozEl = null;
+      if (onFallback) onFallback();
+    };
+    a.onerror = fallback;
+    a.onended = () => {
+      if (this.vozEl === a) this.vozEl = null;
+      if (onDone) onDone();
+    };
+    this.vozEl = a;
+    a.play().catch(fallback);
+  }
+
+  falarTela(tela) {
+    this.pararFala();
+    const vMode = this.app.estado.v;
+    if (!vMode || !tela || !tela.elementoDOM || !tela.permiteLocucao()) return;
+
+    const falarSintetizador = () => {
+      const ehOracaoFixa = tela.omiteTitulosNaVoz();
+      const sel = ehOracaoFixa ? '.tx h4, .tx p' : '.tx h2, .tx h3, .tx h4, .tx p';
+      const nodes = [...tela.elementoDOM.querySelectorAll(sel)].filter(n => {
+        const txt = n.textContent.trim();
+        return txt.length > 1 && !n.closest('.mtog');
+      });
+      const fila = [];
+      nodes.forEach(n => {
+        const tag = n.tagName.toLowerCase();
+        const bruto = this._garantirPontuacao(n.textContent);
+        if (!bruto) return;
+        if (tag === 'h2') {
+          fila.push({ texto: bruto, pausa: 900 });
+        } else if (tag === 'h3' || tag === 'h4') {
+          fila.push({ texto: bruto, pausa: 700 });
+        } else if (n.querySelector('small') && n.textContent === n.querySelector('small').textContent) {
+          fila.push({ texto: bruto, pausa: 800 });
+        } else {
+          const frases = bruto.match(/[^.!?:;]+[.!?:;]*/g) || [bruto];
+          frases.forEach((f, idx) => {
+            const limpo = f.trim();
+            if (limpo) fila.push({ texto: limpo, pausa: idx === frases.length - 1 ? (ehOracaoFixa ? 2000 : 750) : 420 });
+          });
+        }
+      });
+      if (!fila.length) return;
+      this._filaFala = fila;
+      const token = this._falaToken;
+      this.vt = setTimeout(() => this._falarProximoDaFila(token), 450);
+    };
+
+    const arq = tela.obterArquivoVoz();
+    if (vMode === 1 && arq) {
+      this._tocarAudioHumano(arq, falarSintetizador);
+    } else {
+      falarSintetizador();
+    }
+  }
+
+  falarSegundaParteAveMaria(onDone) {
+    this.pararFala();
+    this._pausadoPorFala = true;
+    const falarSint = () => {
+      const u = new SpeechSynthesisUtterance('Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém.');
+      u.lang = 'pt-BR';
+      const v = this._vozPT(); if (v) u.voice = v;
+      const vMode = this.app.estado.v;
+      u.pitch = vMode === 2 ? 0.88 : vMode === 3 ? 1.04 : 0.96;
+      u.rate = [0.88, 1.00, 1.15][this.app.estado.vSpd ?? 1] || 1.00;
+      u.volume = Math.max(0, Math.min(1, (this.app.estado.volV ?? 10) / 100));
+      u.onend = () => { this._pausadoPorFala = false; if (onDone) onDone(); };
+      u.onerror = () => { this._pausadoPorFala = false; if (onDone) onDone(); };
+      speechSynthesis.speak(u);
+    };
+    if (this.app.estado.v === 1) {
+      this._tocarAudioHumano('assets/voice/ave2.mp3', falarSint, () => {
+        this._pausadoPorFala = false;
+        if (onDone) onDone();
+      });
+    } else {
+      falarSint();
+    }
+  }
+
+  atualizarVolumeVoz() {
+    const vol = Math.max(0, Math.min(1, (this.app.estado.volV ?? 10) / 100));
+    if (this.vozEl) this.vozEl.volume = vol;
+  }
+
+  resetarCiclo() {
+    clearTimeout(this._amemTimer);
+    this._amemTimer = null;
+    this._ultimoIdxContado = -1;
+    this._pausadoPorFala = false;
+    this._micHist = [];
+  }
+
+  _setStatusMic(txt) {
+    this._micStatusTxt = txt;
+    const el = document.querySelector('#bmic');
+    if (el) el.textContent = txt;
+  }
+
+  iniciarReconhecimento() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!this.app.estado.mic) { this.pararReconhecimento(); this._setStatusMic('🎙 Microfone: desligado'); return; }
+    const seguro = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    if (!seguro) { this._setStatusMic('🎙 Mic: abra via localhost ou HTTPS'); return; }
+    if (!SR) { this._setStatusMic('🎙 Mic: não suportado neste navegador'); return; }
+    this._querRec = true;
+    if (this._recAtivo) return;
+    try {
+      const rec = new SR();
+      rec.lang = 'pt-BR';
+      rec.continuous = true;
+      rec.interimResults = true;
+      this.rec = rec;
+      rec.onstart = () => {
+        this._recAtivo = true;
+        this._ultimoIdxContado = -1;
+        this._setStatusMic('🎙 Microfone: ouvindo');
+      };
+      rec.onresult = e => {
+        if (this._pausadoPorFala) return;
+        const agora = Date.now();
+        const inicio = Math.max(0, e.resultIndex ?? (e.results.length - 1));
+        let trecho = '';
+        let idx = e.results.length - 1;
+        for (let i = inicio; i < e.results.length; i++) {
+          const res = e.results[i];
+          if (!res) continue;
+          const txt = [...res].map(r => (r.transcript || '')).join(' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+          if (txt.trim()) { trecho += ' ' + txt; idx = i; }
+        }
+        const t = trecho.trim();
+        if (!t) return;
+        this._micHist = (this._micHist || []).filter(x => agora - x.ts < 14000);
+        this._micHist.push({ t, ts: agora });
+        const janela = this._micHist.map(x => x.t).join(' ');
+        const resumo = t.length > 26 ? '…' + t.slice(-26) : t;
+        this._setStatusMic(`🎙 Ouvi: "${resumo}"`);
+        const tela = this.app.telas[this.app.cur];
+        if (!tela) return;
+
+        // Telas intermediárias (Glória/Jaculatória e Salve-Rainha)
+        if (tela.tipo === 'gloria' || tela.tipo === 'med') {
+          if (idx !== this._ultimoIdxContado && !this._amemTimer && (agora - this._ultimoEvento > 4000) && /(?:o|oh)?\s*meu jesus|fogo do inferno|rogai por nos|\b(?:amem|amen|a mim)\b/.test(t)) {
+            this._ultimoIdxContado = idx;
+            this._ultimoEvento = agora;
+            this._amemTimer = setTimeout(() => {
+              this._amemTimer = null;
+              if (this.app.telas[this.app.cur] === tela) {
+                const n = this.app.nxi();
+                if (n >= 0) this.app.irPara(n);
+              }
+            }, 3000);
+          }
+          return;
+        }
+
+        // Na tela de Mistério: exige "na hora da nossa morte" (na janela recente de 14s) + "amém" + 3s
+        if (tela instanceof TelaMisterio) {
+          const temMorte = /(?:hora da nossa morte|nossa morte|da nossa morte|hora da morte|hora de nossa morte|agora e na hora)/.test(janela);
+          const temAmem = /\b(?:amem|amen|alem|a mem|a mim)\b/.test(t);
+          if (temMorte && temAmem && idx !== this._ultimoIdxContado && !this._amemTimer && (agora - this._ultimoEvento > 4500)) {
+            this._ultimoIdxContado = idx;
+            this._micHist = [];
+            this._setStatusMic('🎙 Mic: "Amém" ouvido (+3s)...');
+            const cntTxt = document.querySelector('#cntTxt');
+            if (cntTxt) cntTxt.textContent = `${Math.min(10, (this.app.estado.counts[tela.chaveContagem()] || 0))}/10 · Amém (+3s)...`;
+            this._amemTimer = setTimeout(() => {
+              this._amemTimer = null;
+              this._ultimoEvento = Date.now();
+              if (this.app.telas[this.app.cur] === tela) {
+                this._setStatusMic('🎙 Microfone: ouvindo');
+                this.app.avancarAveMaria(false);
+              }
+            }, 3000);
+          }
+        }
+      };
+      rec.onerror = ev => {
+        if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
+          this._querRec = false;
+          this._recAtivo = false;
+          this._setStatusMic('🎙 Mic: permissão negada');
+        }
+      };
+      rec.onend = () => {
+        this._recAtivo = false;
+        if (this._querRec && this.app.estado.mic) {
+          setTimeout(() => { if (this._querRec) this.iniciarReconhecimento(); }, 450);
+        }
+      };
+      rec.start();
+    } catch (e) {
+      this._recAtivo = false;
+      this._setStatusMic('🎙 Mic: erro ao iniciar');
+    }
+  }
+
+  pararReconhecimento() {
+    this._querRec = false;
+    this._recAtivo = false;
+    clearTimeout(this._amemTimer);
+    this._amemTimer = null;
+    if (this.rec) { try { this.rec.stop(); } catch (e) {} }
+    this.rec = null;
+  }
+}
+
+/** Classe base Tela: todas as telas suportam fundo animado, música de fundo, efeitos e locução */
+class Tela {
+  constructor({ id, tipo, grupo = 4, chaveMusica, chaveVoz, corPrincipal, corSecundaria, caminhoImagem, imagensVariantes = [], ehFull = true, app }) {
+    this.id = id;
+    this.tipo = tipo;
+    this.grupo = grupo;
+    this.chaveMusica = chaveMusica || tipo || id;
+    this.chaveVoz = chaveVoz || tipo || id;
+    this.corPrincipal = corPrincipal;
+    this.corSecundaria = corSecundaria;
+    this.caminhoImagem = caminhoImagem;
+    this.imagens = [caminhoImagem, ...imagensVariantes];
+    this.ehFull = ehFull;
+    this.imgIdx = 0;
+    this._camadaAtiva = 1;
+    this._rotTimer = null;
+    this.customizada = false;
+    this.app = app;
+    this.elementoDOM = null;
+  }
+
+  obterTituloBarra() { return ''; }
+  obterArquivoVoz() { return this.chaveVoz ? `assets/voice/${this.chaveVoz}.mp3` : null; }
+  permiteLocucao() { return true; }
+  omiteTitulosNaVoz() { return true; }
+  usaMicrofone() { return false; }
+
+  construirElemento(container) {
+    const e = document.createElement('div');
+    const extraCls = this.tipo === 'gloria' ? ` gloria-screen gloria-g${this.grupo}` : '';
+    e.className = 'pg' + (this.ehFull ? ' full' : '') + (this.tipo === 'med' ? ' top' : '') + extraCls;
+    e.style.setProperty('--c', this.corPrincipal);
+    e.style.setProperty('--c2', this.corSecundaria);
+    const bgStyle = this.caminhoImagem ? `background-image:url('${this.caminhoImagem}')` : 'background-image:none';
+    e.innerHTML =
+      `<div class="bg" style="${bgStyle}"></div>` +
+      `<div class="bg2"></div>` +
+      `<div class="grade" style="background:${this.corPrincipal}"></div>` +
+      `<div class="glow"></div>` +
+      `<div class="sh${this.tipo === 'med' ? ' top' : ''}"></div>` +
+      `<div class="tx">${this.renderizarConteudo()}</div>`;
+    container.appendChild(e);
+    this.elementoDOM = e;
+    this.vincularEventos();
+    return e;
+  }
+
+  trocarImagemSuave(novoIdx) {
+    if (this.customizada || !this.elementoDOM || !this.imagens.length) return;
+    const alvoIdx = Math.max(0, Math.min(this.imagens.length - 1, novoIdx));
+    if (alvoIdx === this.imgIdx) return;
+    const url = this.imagens[alvoIdx];
+    const probe = new Image();
+    probe.onload = () => {
+      if (this.customizada || !this.elementoDOM) return;
+      this.imgIdx = alvoIdx;
+      const b1 = this.elementoDOM.querySelector('.bg');
+      const b2 = this.elementoDOM.querySelector('.bg2');
+      if (!b1 || !b2) return;
+      if (this._camadaAtiva === 1) {
+        b2.style.backgroundImage = `url('${url}')`;
+        b2.style.opacity = '1'; b1.style.opacity = '0'; this._camadaAtiva = 2;
+      } else {
+        b1.style.backgroundImage = `url('${url}')`;
+        b1.style.opacity = '1'; b2.style.opacity = '0'; this._camadaAtiva = 1;
+      }
+    };
+    probe.src = url;
+  }
+
+  iniciarRotacaoImagem() {
+    this.pararRotacaoImagem();
+    // Mistérios não alternam por tempo; alternam apenas por conta de Ave-Maria com microfone ativo
+    if (this.tipo === 'misterio' || this.customizada || this.imagens.length <= 1) return;
+    this._rotTimer = setInterval(() => {
+      if (this.customizada || !this.elementoDOM || this.app.telas[this.app.cur] !== this) return;
+      this.trocarImagemSuave((this.imgIdx + 1) % this.imagens.length);
+    }, 30000);
+  }
+
+  pararRotacaoImagem() {
+    clearInterval(this._rotTimer);
+    this._rotTimer = null;
+  }
+
+  renderizarConteudo() { return ''; }
+  vincularEventos() {}
+
+  atualizarConteudo() {
+    if (!this.elementoDOM) return;
+    const tx = this.elementoDOM.querySelector('.tx');
+    if (tx) { tx.innerHTML = this.renderizarConteudo(); this.vincularEventos(); }
+  }
+
+  definirPosicao(offset, dx = 0) {
+    if (this.elementoDOM) this.elementoDOM.style.transform = `translateX(calc(${offset * 100}% + ${dx}px))`;
+  }
+
+  /** Comportamento padrão unificado: TODAS as telas tocam música de fundo e ambiente */
+  aoEntrar() {
+    this.app.audio.tocarMusicaTela(this);
+    this.app.audio.iniciarLoopsAmbiente(this.grupo);
+    this.app.audio.agendarSfx(this);
+  }
+}
+
+class TelaMisterio extends Tela {
+  constructor(opts) {
+    super({ ...opts, ehFull: false, chaveMusica: `m${opts.indiceMisterio}` });
+    this.indiceMisterio = opts.indiceMisterio;
+    this.dadosRapida = opts.dadosRapida;
+    this.dadosProfunda = opts.dadosProfunda;
+    this.pedidosPool = opts.pedidosPool || [];
+    this.pedidosSorteados = this.sortearPedidos();
+  }
+
+  obterTituloBarra() { return `Mistério ${(this.indiceMisterio % 5) + 1} · ${this.app.GN[this.grupo]}`; }
+  obterArquivoVoz() {
+    const suf = this.app.estado.medMode === 'profunda' ? 'p' : 'r';
+    return `assets/voice/m${this.indiceMisterio}_${suf}.mp3`;
+  }
+  omiteTitulosNaVoz() { return false; }
+  usaMicrofone() { return true; }
+
+  sortearPedidos() {
+    if (!this.pedidosPool.length) return [];
+    const emb = [...this.pedidosPool].sort(() => Math.random() - 0.5);
+    return emb.slice(0, Math.min(this.pedidosPool.length, Math.random() < 0.5 ? 1 : 2));
+  }
+
+  chaveContagem() { return `${this.grupo}-${this.indiceMisterio % 5}`; }
+
+  renderizarConteudo() {
+    const isProf = this.app.estado.medMode === 'profunda';
+    const tog =
+      `<div class="mtog">` +
+      `<button type="button" class="${!isProf ? 'on' : ''}" data-med="rapida">Meditação Rápida</button>` +
+      `<button type="button" class="${isProf ? 'on' : ''}" data-med="profunda">Meditação Profunda</button>` +
+      `</div>`;
+    const corpo = isProf
+      ? `<div class="med-prof">` + this.dadosProfunda.map(par => `<p class="n">${par}</p>`).join('') + `</div>`
+      : this.dadosRapida.x.map(l => `<p class="${l[0]}">${l[1]}</p>`).join('');
+    const peds = this.pedidosSorteados.map(q => `<p class="ped"><small>PEÇO AO SENHOR</small>${q}</p>`).join('');
+    return `<h2>${this.dadosRapida.t}</h2><p><small>${this.dadosRapida.r.toUpperCase()}</small></p>${tog}${corpo}${peds}`;
+  }
+
+  vincularEventos() {
+    if (!this.elementoDOM) return;
+    this.elementoDOM.querySelectorAll('.mtog button').forEach(btn => {
+      btn.onclick = ev => { ev.stopPropagation(); this.app.definirModoMeditacao(btn.dataset.med); };
+    });
+  }
+
+  atualizarImagemPorContagem() {
+    if (!this.app.estado.mic || this.customizada) return;
+    const c = this.app.estado.counts[this.chaveContagem()] || 0;
+    const alvo = c >= 6 ? 2 : c >= 3 ? 1 : 0;
+    this.trocarImagemSuave(alvo);
+  }
+
+  aoEntrar() {
+    super.aoEntrar();
+    this.atualizarImagemPorContagem();
+    if (this.indiceMisterio === 14) setTimeout(() => this.app.audio.tocarSfx('thunder1'), 2200);
+    if (this.indiceMisterio === 17) setTimeout(() => this.app.audio.tocarSfx('fire'), 1600);
+  }
+}
+
+/** TelaJaculatoria: exibida entre cada submistério (sem imagem padrão, gradiente do grupo + crossfade musical) */
+class TelaJaculatoria extends Tela {
+  constructor(opts) {
+    super({ ...opts, tipo: 'gloria', chaveMusica: 'gloria', chaveVoz: 'gloria', caminhoImagem: '', imagensVariantes: [], ehFull: true });
+    this.santoAleatorio = opts.santoAleatorio || 'Nossa Senhora Aparecida';
+    this.subNumero = opts.subNumero || 1;
+  }
+
+  obterTituloBarra() { return `Glória e Jaculatórias · ${this.app.GN[this.grupo]}`; }
+  obterArquivoVoz() { return null; }
+  permiteLocucao() { return false; }
+  usaMicrofone() { return true; }
+
+  aoEntrar() {
+    const prox = this.app.telas[this.app.cur + 1];
+    if (prox) this.app.audio.transicionarMusicaCrossfade(prox, 5.5);
+    else this.app.audio.tocarMusicaTela(this);
+    this.app.audio.iniciarLoopsAmbiente(this.grupo);
+    this.app.audio.agendarSfx(this);
+  }
+
+  renderizarConteudo() {
+    return `<h2>Glória ao Pai e Jaculatórias</h2>` +
+      `<h3>Glória ao Pai</h3><p>Glória ao Pai, ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.</p>` +
+      `<h3>Ó meu Jesus</h3><p>Ó meu Jesus, perdoai-nos e livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem da vossa misericórdia.</p>` +
+      `<h3>Intercessão</h3><p class="q">${this.santoAleatorio}, rogai por nós!<br>Divino Jesus, iluminai-nos.</p>` +
+      `<button class="am" id="btnAmem">AMÉM · PRÓXIMO MISTÉRIO</button>`;
+  }
+
+  vincularEventos() {
+    const btn = this.elementoDOM && this.elementoDOM.querySelector('#btnAmem');
+    if (btn) btn.onclick = () => this.app.irPara(this.app.cur + 1);
+  }
+}
+
+class TelaOracao extends Tela {
+  constructor(opts) {
+    super({ ...opts, ehFull: true });
+    this.blocos = opts.blocos || [];
+    this.santoAleatorio = opts.santoAleatorio || 'Nossa Senhora Aparecida';
+  }
+
+  obterTituloBarra() {
+    if (this.tipo === 'dia') return 'Manhã e Palavra do dia';
+    if (this.tipo === 'ora') return 'Preparação do terço';
+    if (this.tipo === 'med') return `Salve-Rainha · ${this.app.GN[this.grupo]}`;
+    return 'Orações finais';
+  }
+  usaMicrofone() { return this.tipo === 'med'; }
+
+  renderizarConteudo() {
+    const pr = l => l.map(x => {
+      if (x[1] === 'ROGAI_DYNAMIC') {
+        return `<h3>Intercessão</h3><p class="q">${this.santoAleatorio}, rogai por nós!</p>`;
+      }
+      return `<h3>${x[0]}</h3><p>${x[1]}</p>`;
+    }).join('');
+
+    if (this.tipo === 'dia') {
+      return `<h2>Oração da Manhã e Palavra do Dia</h2>` + pr(this.blocos) +
+        `<h3>Liturgia do Dia</h3><div id="ev"><p class="s">Carregando o Evangelho e as leituras de hoje…</p></div>`;
+    }
+    if (this.tipo === 'ora') return `<h2>Preparar o Santo Terço</h2>` + pr(this.blocos);
+    if (this.tipo === 'med') return `<h2>Salve-Rainha</h2>` + pr(this.blocos) + `<button class="am" id="btnAmem">AMÉM!</button>`;
+    return `<h2>Orações Finais e Ação de Graças</h2>` + pr(this.blocos);
+  }
+
+  vincularEventos() {
+    const btn = this.elementoDOM && this.elementoDOM.querySelector('#btnAmem');
+    if (btn) btn.onclick = () => this.app.irPara(this.app.cur + 1);
+  }
+
+  aoEntrar() {
+    super.aoEntrar();
+    if (this.tipo === 'dia') this.carregarLiturgiaDia();
+  }
+
+  async carregarLiturgiaDia() {
+    const el = this.elementoDOM && this.elementoDOM.querySelector('#ev');
+    if (!el) return;
+    const d = new Date(), k = 'liturgia_pt_' + d.toDateString();
+    const renderLit = o => {
+      let out = o.liturgia ? `<p><small>${o.liturgia.toUpperCase()}</small></p>` : '';
+      if (o.primeiraLeitura) out += `<div class="lit-sec"><h4>1ª Leitura · ${o.primeiraLeitura.referencia || ''}</h4><p>${o.primeiraLeitura.texto}</p></div>`;
+      if (o.salmo) {
+        out += `<div class="lit-sec"><h4>Salmo · ${o.salmo.referencia || ''}</h4>` +
+          (o.salmo.refrao ? `<p class="q">${o.salmo.refrao}</p>` : '') +
+          `<p>${o.salmo.texto}</p></div>`;
+      }
+      if (o.segundaLeitura && o.segundaLeitura.texto) out += `<div class="lit-sec"><h4>2ª Leitura · ${o.segundaLeitura.referencia || ''}</h4><p>${o.segundaLeitura.texto}</p></div>`;
+      if (o.evangelho) out += `<div class="lit-sec"><h4>Evangelho · ${o.evangelho.referencia || ''}</h4><p>${o.evangelho.texto}</p></div>`;
+      out += `<p class="s">Guarde estas palavras no coração ao iniciar o Santo Terço.</p>`;
+      el.innerHTML = out;
+    };
+
+    try {
+      const cached = localStorage.getItem(k);
+      if (cached) { renderLit(JSON.parse(cached)); return; }
+
+      let data = null;
+      try {
+        const res = await fetch('https://liturgia.up.railway.app/v2/');
+        if (res.ok) {
+          const j = await res.json();
+          const l1 = j.leituras && j.leituras.primeiraLeitura && j.leituras.primeiraLeitura[0];
+          const sl = j.leituras && j.leituras.salmo && j.leituras.salmo[0];
+          const l2 = j.leituras && j.leituras.segundaLeitura && j.leituras.segundaLeitura[0];
+          const ev = j.leituras && j.leituras.evangelho && j.leituras.evangelho[0];
+          if (ev && ev.texto) data = { liturgia: j.liturgia || '', primeiraLeitura: l1, salmo: sl, segundaLeitura: l2, evangelho: ev };
+        }
+      } catch (_) {}
+
+      if (!data) {
+        const res1 = await fetch('https://liturgia.up.railway.app/');
+        if (res1.ok) {
+          const j1 = await res1.json();
+          if (j1.evangelho && j1.evangelho.texto) data = j1;
+        }
+      }
+
+      if (!data) throw new Error('offline');
+      try { localStorage.setItem(k, JSON.stringify(data)); } catch (_) {}
+      renderLit(data);
+      if (this.app.estado.v > 0 && this.app.cur === 0) this.app.locutor.falarTela(this);
+    } catch (e) {
+      el.innerHTML = `<p class="s">Sem conexão com a internet neste momento para baixar o texto da Liturgia de hoje. Você pode rezar o Santo Terço normalmente offline.</p>`;
+    }
+  }
+}
+
+class SantoRosarioApp {
+  constructor() {
+    this.GN = ["Gozosos", "Luminosos", "Dolorosos", "Gloriosos"];
+    this.C = ["#ff9ebb", "#ffd76a", "#9c2236", "#9fd3ff"];
+    this.A = ["#ffd9e6", "#ffe9b0", "#e8a0a8", "#cfe8ff"];
+    this.X = {
+      dia: ["#e8c98a", "#f0dfb8"],
+      ora: ["#f0c98a", "#f6e6bd"],
+      med: ["#9fc6f0", "#d8e9fb"],
+      fim: ["#f0b96a", "#ffe3b0"]
+    };
+    this.estado = Object.assign(
+      { m: 1, e: 1, v: 1, vSpd: 1, mic: 1, fs: 17, volM: 20, volE: 10, volV: 10, medMode: 'rapida', counts: {} },
+      JSON.parse(localStorage.getItem('rosario3') || '{}')
+    );
+    if (this.estado.v > 0) this.estado.v = 1;
+    const hojeStr = new Date().toDateString();
+    if (this.estado.countsDate !== hojeStr) {
+      this.estado.counts = {};
+      this.estado.countsDate = hojeStr;
+    }
+
+    this.rootEl = document.querySelector('#app');
+    this.personalizador = new PersonalizadorDB();
+    this.audio = new GerenciadorAudio(this);
+    this.particulas = new ParticulasCanvas(document.querySelector('#fx'));
+    this.locutor = new LocutorVoz(this);
+    this._volTimers = { m: null, e: null, v: null };
+
+    this.telas = this._criarTelas();
+    this.telas.forEach(t => t.construirElemento(this.rootEl));
+    this.cur = -1;
+
+    this._vincularControles();
+    this._vincularGestos();
+    this.atualizarLabels();
+    this.irPara(0);
+    this._aplicarImagensCustomizadas();
+  }
+
+  _sortearSanto() {
+    return SANTOS[Math.floor(Math.random() * SANTOS.length)];
+  }
+
+  async _aplicarImagensCustomizadas() {
+    for (const t of this.telas) {
+      const chave = `img_${t.id}`;
+      const blob = await this.personalizador.obter(chave);
+      if (blob && t.elementoDOM) {
+        const bg = t.elementoDOM.querySelector('.bg');
+        t.customizada = true;
+        t.pararRotacaoImagem();
+        if (bg) bg.style.backgroundImage = `url('${URL.createObjectURL(blob)}')`;
+      }
+    }
+  }
+
+  async _baixarAudiosOffline() {
+    const btn = document.querySelector('#boff');
+    if (!('caches' in window) || !location.protocol.startsWith('http')) {
+      if (btn) btn.textContent = '📥 Disponível via link/PWA';
+      return;
+    }
+    const urls = [];
+    for (let i = 0; i < 20; i++) urls.push(`assets/music/m${i}.mp3`);
+    ['dia','ora','gloria','med','fim'].forEach(k => urls.push(`assets/music/${k}.mp3`));
+    Object.values(this.audio.SFX).forEach(s => urls.push(`assets/sfx/${s[0]}.mp3`));
+    ['ave2','dia','ora','med','fim'].forEach(v => urls.push(`assets/voice/${v}.mp3`));
+    for (let i = 0; i < 20; i++) { urls.push(`assets/voice/m${i}_r.mp3`); urls.push(`assets/voice/m${i}_p.mp3`); }
+    try {
+      const cache = await caches.open('rosario-v2');
+      let ok = 0;
+      for (const u of urls) {
+        if (btn) btn.textContent = `📥 Salvando ${++ok}/${urls.length}...`;
+        try { await cache.add(u); } catch (_) {}
+      }
+      if (btn) btn.textContent = '✅ Áudios salvos offline!';
+    } catch (e) {
+      if (btn) btn.textContent = '📥 Erro ao salvar offline';
+    }
+  }
+
+  salvarEstado() {
+    try { localStorage.setItem('rosario3', JSON.stringify(this.estado)); } catch (e) {}
+  }
+
+  _criarTelas() {
+    const telas = [];
+    const s0 = [3, 0, 2, 3, 1, 2, 0][new Date().getDay()];
+
+    telas.push(new TelaOracao({
+      id: 'dia', tipo: 'dia', grupo: 4, chaveMusica: 'dia', chaveVoz: 'dia',
+      corPrincipal: this.X.dia[0], corSecundaria: this.X.dia[1],
+      caminhoImagem: IMG_MAIN.dia, imagensVariantes: IMG_RESERVAS['dia'] || [],
+      blocos: D.pre.dia, app: this
+    }));
+
+    telas.push(new TelaOracao({
+      id: 'ora', tipo: 'ora', grupo: 4, chaveMusica: 'ora', chaveVoz: 'ora',
+      corPrincipal: this.X.ora[0], corSecundaria: this.X.ora[1],
+      caminhoImagem: IMG_MAIN.ora,
+      blocos: D.pre.ora, app: this
+    }));
+
+    for (let j = 0; j < 4; j++) {
+      const g = (s0 + j) % 4;
+      for (let n = 0; n < 5; n++) {
+        const idxM = g * 5 + n;
+        telas.push(new TelaMisterio({
+          id: `m${idxM}`, tipo: 'misterio', grupo: g, indiceMisterio: idxM,
+          corPrincipal: this.C[g], corSecundaria: this.A[g],
+          caminhoImagem: IMG_MAIN[`m${idxM}`],
+          imagensVariantes: IMG_RESERVAS[`m${idxM}`] || [],
+          dadosRapida: D.m[idxM],
+          dadosProfunda: EXTRA_DATA[idxM].profunda,
+          pedidosPool: EXTRA_DATA[idxM].pedidos,
+          app: this
+        }));
+
+        // Entre cada submistério (1->2, 2->3, 3->4, 4->5): Glória ao Pai, Ó meu Jesus e Santo(a) rogai por nós
+        if (n < 4) {
+          telas.push(new TelaJaculatoria({
+            id: `gloria_${idxM}`, grupo: g, subNumero: n + 1,
+            corPrincipal: this.C[g], corSecundaria: this.A[g],
+            santoAleatorio: this._sortearSanto(),
+            app: this
+          }));
+        }
+      }
+
+      // A cada 5 submistérios (1 mistério completo): tela de Salve-Rainha para transição entre mistérios
+      telas.push(new TelaOracao({
+        id: `med_${g}`, tipo: 'med', grupo: g, chaveMusica: 'med', chaveVoz: 'med',
+        corPrincipal: this.X.med[0], corSecundaria: this.X.med[1],
+        caminhoImagem: IMG_MAIN.med,
+        imagensVariantes: IMG_RESERVAS['med'] || [],
+        blocos: D.pre.med, santoAleatorio: this._sortearSanto(), app: this
+      }));
+    }
+
+    telas.push(new TelaOracao({
+      id: 'fim', tipo: 'fim', grupo: 4, chaveMusica: 'fim', chaveVoz: 'fim',
+      corPrincipal: this.X.fim[0], corSecundaria: this.X.fim[1],
+      caminhoImagem: IMG_MAIN.fim, imagensVariantes: IMG_RESERVAS['fim'] || [],
+      blocos: D.pre.fim, app: this
+    }));
+
+    return telas;
+  }
+
+  definirModoMeditacao(mode) {
+    if (this.estado.medMode === mode) return;
+    this.estado.medMode = mode;
+    this.salvarEstado();
+    this.telas.forEach(t => { if (t instanceof TelaMisterio) t.atualizarConteudo(); });
+    if (this.telas[this.cur] instanceof TelaMisterio && this.estado.v > 0) this.locutor.falarTela(this.telas[this.cur]);
+  }
+
+  nxi() { return this.telas.length ? (this.cur + 1) % this.telas.length : -1; }
+  pvi() { return this.cur > 0 ? this.cur - 1 : -1; }
+
+  posicionar(dx = 0) {
+    const n = this.nxi(), v = this.pvi();
+    this.telas.forEach((t, i) => {
+      const o = i === this.cur ? 0 : i === n ? 1 : i === v ? -1 : (i < this.cur ? -3 : 3);
+      t.definirPosicao(o, dx);
+    });
+  }
+
+  irPara(n) {
+    if (n < 0 || n >= this.telas.length) return;
+    const adj = this.cur < 0 || n === this.nxi() || n === this.pvi();
+    if (!adj) this.rootEl.classList.add('nt');
+    this.cur = n;
+    this.posicionar();
+    if (!adj) { this.rootEl.offsetWidth; this.rootEl.classList.remove('nt'); }
+    this.entrarTelaAtual();
+  }
+
+  entrarTelaAtual() {
+    const t = this.telas[this.cur];
+    const g = t.tipo === 'misterio' || t.tipo === 'gloria' ? t.grupo : 4;
+    const ci = t.tipo === 'misterio' ? t.indiceMisterio : -1;
+    this.particulas.definirCena(g, ci);
+    this.telas.forEach(x => x.pararRotacaoImagem());
+    t.iniciarRotacaoImagem();
+    this.locutor.resetarCiclo();
+    this.rootEl.classList.remove('hide');
+    document.querySelector('#pn').classList.remove('on');
+    this._fecharBarrasVolume();
+    document.querySelector('#gName').textContent = t.obterTituloBarra();
+
+    if (this.audio.AC) t.aoEntrar();
+    else if (t.tipo === 'dia') t.carregarLiturgiaDia();
+
+    const bp = document.querySelector('#navPrev'), bn = document.querySelector('#navNext');
+    if (bp) bp.classList.toggle('off', this.pvi() < 0);
+    if (bn) bn.classList.toggle('off', this.nxi() < 0);
+
+    this.renderizarContador(t);
+    this.locutor.falarTela(t);
+    if (t.usaMicrofone() && this.estado.mic) this.locutor.iniciarReconhecimento();
+    else this.locutor.pararReconhecimento();
+  }
+
+  renderizarContador(tela) {
+    const wrap = document.querySelector('#cnt');
+    if (!(tela instanceof TelaMisterio)) { wrap.style.display = 'none'; return; }
+    const key = tela.chaveContagem();
+    wrap.style.display = 'flex';
+    const c = Math.min(10, this.estado.counts[key] || 0);
+    document.querySelector('#cntTxt').textContent = `${c}/10 Ave-Marias`;
+    document.querySelector('#beads').innerHTML = Array.from({ length: 10 }, (_, i) => `<span class="bd${i < c ? ' on' : ''}"></span>`).join('');
+  }
+
+  avancarAveMaria(falarResposta = true) {
+    const t = this.telas[this.cur];
+    if (!(t instanceof TelaMisterio)) return;
+    const key = t.chaveContagem();
+    const atual = this.estado.counts[key] || 0;
+    if (atual >= 10 && !falarResposta) return;
+    const novo = atual >= 10 ? 1 : atual + 1;
+    this.estado.counts[key] = novo;
+    this.salvarEstado();
+    this.renderizarContador(t);
+    t.atualizarImagemPorContagem();
+    if (falarResposta && this.estado.v > 0) this.locutor.falarSegundaParteAveMaria();
+    if (novo >= 10) {
+      setTimeout(() => {
+        if (this.telas[this.cur] === t) {
+          const n = this.nxi();
+          if (n >= 0) this.irPara(n);
+        }
+      }, 2500);
+    }
+  }
+
+  atualizarLabels() {
+    const vm = this.estado.volM ?? 20, ve = this.estado.volE ?? 10, vv = this.estado.volV ?? 10;
+    const spds = ['Lenta', 'Normal', 'Rápida'];
+    document.querySelector('#bm').textContent = '♪ Música: ' + (this.estado.m && vm > 0 ? `${vm}%` : 'silenciada');
+    document.querySelector('#be').textContent = '✦ Efeitos: ' + (this.estado.e && ve > 0 ? `${ve}%` : 'silenciados');
+    document.querySelector('#bv').textContent = '🔊 Locutor: ' + (this.estado.v > 0 && vv > 0 ? `${vv}%` : 'desligado');
+    document.querySelector('#bvSpd').textContent = '⏩ Velocidade: ' + (spds[this.estado.vSpd ?? 1] || 'Normal');
+    document.querySelector('#bmic').textContent = this.estado.mic ? (this.locutor._micStatusTxt || '🎙 Microfone: ligado') : '🎙 Microfone: desligado';
+    document.documentElement.style.setProperty('--fs', this.estado.fs + 'px');
+
+    const sM = document.querySelector('#volM'), lM = document.querySelector('#volMLbl');
+    if (sM) sM.value = vm; if (lM) lM.textContent = vm + '%';
+    const sE = document.querySelector('#volE'), lE = document.querySelector('#volELbl');
+    if (sE) sE.value = ve; if (lE) lE.textContent = ve + '%';
+    const sV = document.querySelector('#volV'), lV = document.querySelector('#volVLbl');
+    if (sV) sV.value = vv; if (lV) lV.textContent = vv + '%';
+  }
+
+  _fecharBarrasVolume() {
+    clearTimeout(this._volTimers.m);
+    clearTimeout(this._volTimers.e);
+    clearTimeout(this._volTimers.v);
+    document.querySelector('#volMBar').classList.remove('on');
+    document.querySelector('#volEBar').classList.remove('on');
+    document.querySelector('#volVBar').classList.remove('on');
+  }
+
+  _agendarFecharBarra(tipo, ms = 900) {
+    clearTimeout(this._volTimers[tipo]);
+    const sel = tipo === 'm' ? '#volMBar' : tipo === 'e' ? '#volEBar' : '#volVBar';
+    this._volTimers[tipo] = setTimeout(() => {
+      document.querySelector(sel).classList.remove('on');
+    }, ms);
+  }
+
+  _garantirAudioIniciado() {
+    if (!this.audio.AC) {
+      this.audio.inicializar();
+      this.telas[this.cur].aoEntrar();
+    } else if (this.audio.AC.state === 'suspended') {
+      this.audio.AC.resume();
+    }
+  }
+
+  _vincularControles() {
+    document.querySelector('#mb').onclick = () => {
+      this._fecharBarrasVolume();
+      document.querySelector('#pn').classList.toggle('on');
+    };
+
+    const vincularVol = (btnSel, barSel, inputSel, key, onValor) => {
+      const bar = document.querySelector(barSel), inp = document.querySelector(inputSel);
+      document.querySelector(btnSel).onclick = () => {
+        this._garantirAudioIniciado();
+        ['#volMBar', '#volEBar', '#volVBar'].forEach(s => { if (s !== barSel) document.querySelector(s).classList.remove('on'); });
+        const abriu = !bar.classList.contains('on');
+        bar.classList.toggle('on', abriu);
+        if (abriu) clearTimeout(this._volTimers[key]);
+      };
+      inp.oninput = e => {
+        this._garantirAudioIniciado();
+        clearTimeout(this._volTimers[key]);
+        onValor(Number(e.target.value));
+        this.salvarEstado(); this.atualizarLabels();
+      };
+      ['pointerup', 'touchend', 'change'].forEach(ev => inp.addEventListener(ev, () => this._agendarFecharBarra(key, 800)));
+    };
+    vincularVol('#bm', '#volMBar', '#volM', 'm', v => {
+      this.estado.volM = v; this.estado.m = v > 0 ? 1 : 0; this.audio.atualizarVolumeMusica(this.estado.m);
+    });
+    vincularVol('#be', '#volEBar', '#volE', 'e', v => {
+      this.estado.volE = v; this.estado.e = v > 0 ? 1 : 0; this.audio.atualizarVolumeEfeitos(this.estado.e, this.telas[this.cur]);
+    });
+    vincularVol('#bv', '#volVBar', '#volV', 'v', v => {
+      this.estado.volV = v;
+      if (v > 0 && this.estado.v === 0) { this.estado.v = 1; this.locutor.falarTela(this.telas[this.cur]); }
+      else if (v === 0) { this.estado.v = 0; this.locutor.pararFala(); }
+      this.locutor.atualizarVolumeVoz();
+    });
+
+    document.querySelector('#bvSpd').onclick = () => {
+      this._garantirAudioIniciado();
+      this.estado.vSpd = ((this.estado.vSpd ?? 1) + 1) % 3;
+      this.salvarEstado(); this.atualizarLabels();
+      const spds = [0.90, 1.05, 1.20];
+      if (this.locutor.vozEl) this.locutor.vozEl.playbackRate = spds[this.estado.vSpd] || 1.05;
+      else if (this.estado.v > 0) this.locutor.falarTela(this.telas[this.cur]);
+    };
+    document.querySelector('#bmic').onclick = () => {
+      this.estado.mic = !this.estado.mic; this.salvarEstado(); this.atualizarLabels();
+      const t = this.telas[this.cur];
+      if (this.estado.mic && t.usaMicrofone()) this.locutor.iniciarReconhecimento();
+      else this.locutor.pararReconhecimento();
+    };
+    document.querySelector('#fm').onclick = () => { this.estado.fs = Math.max(14, this.estado.fs - 1); this.salvarEstado(); this.atualizarLabels(); };
+    document.querySelector('#fp').onclick = () => { this.estado.fs = Math.min(25, this.estado.fs + 1); this.salvarEstado(); this.atualizarLabels(); };
+    document.querySelector('#bi').onclick = () => { this._garantirAudioIniciado(); this.irPara(0); };
+    document.querySelector('#navPrev').onclick = e => { e.stopPropagation(); this._garantirAudioIniciado(); const p = this.pvi(); if (p >= 0) this.irPara(p); };
+    document.querySelector('#navNext').onclick = e => { e.stopPropagation(); this._garantirAudioIniciado(); const n = this.nxi(); if (n >= 0) this.irPara(n); };
+    document.querySelector('#boff').onclick = () => this._baixarAudiosOffline();
+
+    // Personalização unificada: imagem e música para TODAS as telas
+    const modal = document.querySelector('#persModal');
+    document.querySelector('#bpers').onclick = () => {
+      document.querySelector('#pn').classList.remove('on');
+      this._fecharBarrasVolume();
+      const t = this.telas[this.cur];
+      document.querySelector('#persTitle').textContent = 'Personalizar: ' + (t instanceof TelaMisterio ? t.dadosRapida.t : t.obterTituloBarra());
+      document.querySelector('#lblAud').style.display = 'block';
+      modal.classList.add('on');
+    };
+    document.querySelector('#persClose').onclick = () => modal.classList.remove('on');
+    document.querySelector('#inImg').onchange = async e => {
+      const file = e.target.files && e.target.files[0]; if (!file) return;
+      const t = this.telas[this.cur];
+      await this.personalizador.salvar(`img_${t.id}`, file);
+      const url = URL.createObjectURL(file);
+      const bg = t.elementoDOM && t.elementoDOM.querySelector('.bg');
+      t.customizada = true;
+      t.pararRotacaoImagem();
+      if (bg) bg.style.backgroundImage = `url('${url}')`;
+      e.target.value = ''; modal.classList.remove('on');
+    };
+    document.querySelector('#inAud').onchange = async e => {
+      const file = e.target.files && e.target.files[0]; if (!file) return;
+      const t = this.telas[this.cur];
+      await this.personalizador.salvar(`aud_${t.id}`, file);
+      this.audio.pararMusica();
+      this._garantirAudioIniciado();
+      this.audio.tocarMusicaTela(t);
+      e.target.value = ''; modal.classList.remove('on');
+    };
+    document.querySelector('#persReset').onclick = async () => {
+      const t = this.telas[this.cur];
+      await this.personalizador.remover(`img_${t.id}`);
+      await this.personalizador.remover(`aud_${t.id}`);
+      const bg = t.elementoDOM && t.elementoDOM.querySelector('.bg');
+      t.customizada = false;
+      if (bg) bg.style.backgroundImage = t.caminhoImagem ? `url('${t.caminhoImagem}')` : 'none';
+      if (this.telas[this.cur] === t) t.iniciarRotacaoImagem();
+      this.audio.pararMusica();
+      if (this.audio.AC) this.audio.tocarMusicaTela(t);
+      modal.classList.remove('on');
+    };
+  }
+
+  _vincularGestos() {
+    let sx, sy, dx = 0, dr = 0, lk = 0;
+    this.rootEl.addEventListener('pointerdown', e => {
+      this._garantirAudioIniciado();
+      document.querySelector('#pn').classList.remove('on');
+      this._fecharBarrasVolume();
+      sx = e.clientX; sy = e.clientY; dx = 0; dr = 1; lk = 0;
+    });
+    this.rootEl.addEventListener('pointermove', e => {
+      if (!dr) return;
+      const a = e.clientX - sx, b = e.clientY - sy;
+      if (!lk) {
+        if (Math.abs(a) > 12 && Math.abs(a) > Math.abs(b) * 1.4) lk = 1;
+        else if (Math.abs(b) > 12) dr = 0;
+      }
+      if (lk) { dx = a; this.rootEl.classList.add('nt'); this.posicionar(dx); }
+    });
+    const up = e => {
+      if (!dr) return; dr = 0; this.rootEl.classList.remove('nt');
+      if (lk) {
+        lk = 0;
+        if (dx < -60 && this.nxi() >= 0) this.irPara(this.nxi());
+        else if (dx > 60 && this.pvi() >= 0) this.irPara(this.pvi());
+        else this.posicionar();
+      } else if (e.type === 'pointerup' && Math.abs(e.clientX - sx) < 8 && !e.target.closest('a,button,.mtog')) {
+        this.rootEl.classList.toggle('hide');
+      }
+    };
+    this.rootEl.addEventListener('pointerup', up);
+    this.rootEl.addEventListener('pointercancel', up);
+    addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { const n = this.nxi(); if (n >= 0) this.irPara(n); }
+      if (e.key === 'ArrowLeft') { const p = this.pvi(); if (p >= 0) this.irPara(p); }
+    });
+  }
+}
+
+new SantoRosarioApp();
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});
+}
+</script>
+</body>
+</html>
