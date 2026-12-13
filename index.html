@@ -66,7 +66,7 @@ html,body{height:100%;overflow:hidden;background:#070605;color:#f3ead9;font-fami
 .pg.gloria-g3{background:linear-gradient(155deg,#274766 0%,#83b2dc 52%,#f4efe0 100%)}
 .pg.gloria-screen .sh{background:linear-gradient(rgba(6,5,4,.30) 0%,rgba(6,5,4,.44) 55%,rgba(6,5,4,.70) 100%)}
 @keyframes fadeIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
-#cnt{position:fixed;left:50%;bottom:calc(6px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:7px;opacity:.42;font-size:11px;letter-spacing:.08em;color:#f0d9a8;pointer-events:none}
+#cnt{display:none!important}
 #cnt .beads{display:flex;gap:3px}
 #cnt .bd{width:6px;height:6px;border-radius:50%;background:#f0d9a8}
 #cnt .bd.on{background:#fff2c8;box-shadow:0 0 5px #f0d9a8}
@@ -665,7 +665,7 @@ class LocutorVoz {
   falarTela(tela) {
     this.pararFala();
     const vMode = this.app.estado.v;
-    if (!vMode || !tela || !tela.elementoDOM || !tela.permiteLocucao()) return;
+    if (!vMode || !tela || !tela.elementoDOM || tela.tipo === 'gloria' || !tela.permiteLocucao()) return;
 
     const falarSintetizador = () => {
       const ehOracaoFixa = tela.omiteTitulosNaVoz();
@@ -782,7 +782,7 @@ class LocutorVoz {
         const agora = Date.now();
         this._consumido = this._consumido || {};
         this._parcialPorIdx = this._parcialPorIdx || {};
-        this._histAnterior = (this._histAnterior || []).filter(x => agora - x.ts < 20000);
+        this._histAnterior = (this._histAnterior || []).filter(x => agora - x.ts < 12000);
         const inicio = Math.max(0, e.resultIndex ?? (e.results.length - 1));
         let trechoNovo = '';
         const comprimentos = {};
@@ -790,7 +790,7 @@ class LocutorVoz {
           const res = e.results[i];
           if (!res) continue;
           const bruto = (res[0] && res[0].transcript) || '';
-          const txt = bruto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+          const txt = bruto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
           comprimentos[i] = txt.length;
           let cons = this._consumido[i] || 0;
           if (txt.length < cons) cons = 0;
@@ -804,15 +804,15 @@ class LocutorVoz {
         if (!t) return;
         const partesRecentes = [
           ...this._histAnterior.map(x => x.t),
-          ...Object.keys(this._parcialPorIdx).sort((a, b) => a - b).map(k => this._parcialPorIdx[k]).filter(x => agora - x.ts < 20000).map(x => x.t)
+          ...Object.keys(this._parcialPorIdx).sort((a, b) => a - b).map(k => this._parcialPorIdx[k]).filter(x => agora - x.ts < 12000).map(x => x.t)
         ];
         const janela = partesRecentes.join(' ');
         const tela = this.app.telas[this.app.cur];
         if (!tela || !(tela instanceof TelaMisterio)) return;
 
-        // Na tela de Mistério: ao ouvir "hora da nossa morte", incrementa instantaneamente
-        const temMorte = /(?:hora da nossa morte|nossa morte|da nossa morte|hora da morte|hora de nossa morte)/.test(janela);
-        if (temMorte && (agora - this._ultimoEvento > 2500)) {
+        // Na tela de Mistério: ao ouvir "ave maria", soma instantaneamente (sem esperar)
+        const temAveMaria = /\b(?:ave\s*maria|avemaria)\b/.test(janela);
+        if (temAveMaria && (agora - this._ultimoEvento > 700)) {
           Object.keys(comprimentos).forEach(k => { this._consumido[k] = comprimentos[k]; });
           this._parcialPorIdx = {};
           this._histAnterior = [];
@@ -830,7 +830,10 @@ class LocutorVoz {
       rec.onend = () => {
         this._recAtivo = false;
         if (this._querRec && this.app.estado.mic) {
-          setTimeout(() => { if (this._querRec) this.iniciarReconhecimento(); }, 120);
+          setTimeout(() => {
+            if (!this._querRec || !this.app.estado.mic || this._recAtivo) return;
+            try { rec.start(); } catch (_) { this.iniciarReconhecimento(); }
+          }, 20);
         }
       };
       rec.start();
@@ -1348,12 +1351,7 @@ class SantoRosarioApp {
 
   renderizarContador(tela) {
     const wrap = document.querySelector('#cnt');
-    if (!(tela instanceof TelaMisterio)) { wrap.style.display = 'none'; return; }
-    const key = tela.chaveContagem();
-    wrap.style.display = 'flex';
-    const c = Math.min(10, this.estado.counts[key] || 0);
-    document.querySelector('#cntTxt').textContent = `${c}/10 Ave-Marias`;
-    document.querySelector('#beads').innerHTML = Array.from({ length: 10 }, (_, i) => `<span class="bd${i < c ? ' on' : ''}"></span>`).join('');
+    if (wrap) wrap.style.display = 'none';
   }
 
   avancarAveMaria(falarResposta = true) {
